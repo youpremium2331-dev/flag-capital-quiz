@@ -1,0 +1,136 @@
+package com.moongyeong.flagcapitalquiz.quiz
+
+import com.moongyeong.flagcapitalquiz.data.Country
+import com.moongyeong.flagcapitalquiz.data.CountryBank
+import kotlin.random.Random
+
+/** 게임 모드 3가지. */
+enum class GameMode(
+    val title: String,
+    val icon: String,
+    val description: String,
+    val prompt: String
+) {
+    /** 국기만 보이고 4지선다로 나라 이름을 맞힌다. */
+    FLAG_TO_COUNTRY("국기 맞추기", "🚩", "국기를 보고 나라 이름 맞히기", "이 국기는 어느 나라일까요?"),
+
+    /** 나라 이름만 보이고 4지선다로 국기를 맞힌다. */
+    COUNTRY_TO_FLAG("나라 이름 맞추기", "🌍", "나라 이름을 보고 국기 맞히기", "이 나라는 어느 국기일까요?"),
+
+    /** 나라 이름과 국기가 둘 다 보이고 4지선다로 수도 이름을 맞힌다. */
+    FLAG_TO_CAPITAL("수도 맞추기", "🏛️", "국기와 나라를 보고 수도 맞히기", "이 나라의 수도는 어디일까요?");
+
+    /** 보기 하나에 적히는 글자. 국기 맞추기(나라 이름 → 국기) 모드는 국기를 그리므로 null. */
+    fun optionText(country: Country): String? = when (this) {
+        FLAG_TO_COUNTRY -> country.ko
+        COUNTRY_TO_FLAG -> null
+        FLAG_TO_CAPITAL -> country.capitalKo
+    }
+
+    /** 정답·오답을 구분하는 데 쓰는 값. 같은 단계 안에서 겹치지 않는다. */
+    fun answerKey(country: Country): String = when (this) {
+        FLAG_TO_COUNTRY -> country.ko
+        COUNTRY_TO_FLAG -> country.code
+        FLAG_TO_CAPITAL -> country.capitalKo
+    }
+}
+
+/** 문제 하나. [options] 는 4개이고 [answerIndex] 가 정답이다. */
+data class Question(
+    val country: Country,
+    val options: List<Country>,
+    val answerIndex: Int
+) {
+    val correct: Country get() = options[answerIndex]
+}
+
+/**
+ * 문제 만들기. Android 클래스에 의존하지 않아 JVM 단위 테스트가 가능하다.
+ * - 한 판에 [QUESTION_COUNT]문제, 같은 판에서 같은 나라는 두 번 나오지 않는다.
+ * - 오답 보기 3개는 **같은 단계**의 다른 나라에서 뽑는다(수도 모드에서는 다른 나라의 수도).
+ * - 보기 순서는 섞는다.
+ */
+object QuizEngine {
+    const val QUESTION_COUNT = CountryBank.QUESTION_COUNT
+    const val OPTION_COUNT = CountryBank.OPTION_COUNT
+
+    fun buildQuiz(
+        mode: GameMode,
+        level: Int,
+        random: Random,
+        count: Int = QUESTION_COUNT
+    ): List<Question> {
+        val pool = CountryBank.level(level)
+        require(pool.size >= OPTION_COUNT) {
+            "level $level has only ${pool.size} countries"
+        }
+        val targets = pool.shuffled(random).take(minOf(count, pool.size))
+        return targets.map { buildQuestion(mode, it, pool, random) }
+    }
+
+    fun buildQuestion(
+        mode: GameMode,
+        target: Country,
+        pool: List<Country>,
+        random: Random
+    ): Question {
+        val correctKey = mode.answerKey(target)
+        val distractors = pool
+            .filter { it.code != target.code }
+            .filter { mode.answerKey(it) != correctKey }
+            .distinctBy { mode.answerKey(it) }
+            .shuffled(random)
+            .take(OPTION_COUNT - 1)
+        check(distractors.size == OPTION_COUNT - 1) {
+            "not enough distractors for ${target.code} in level ${target.level}"
+        }
+        val options = (listOf(target) + distractors).shuffled(random)
+        return Question(
+            country = target,
+            options = options,
+            answerIndex = options.indexOfFirst { it.code == target.code }
+        )
+    }
+}
+
+/** 한 판의 진행 상태와 채점. */
+class QuizRun(
+    val mode: GameMode,
+    val level: Int,
+    val questions: List<Question>
+) {
+    private val chosen = IntArray(questions.size) { -1 }
+
+    var current: Int = 0
+        private set
+
+    val total: Int get() = questions.size
+    val question: Question get() = questions[current]
+    val chosenIndex: Int get() = chosen[current]
+    val answered: Boolean get() = chosen[current] >= 0
+    val isLast: Boolean get() = current == questions.lastIndex
+    val finished: Boolean get() = chosen.all { it >= 0 }
+
+    val score: Int get() = chosen.indices.count { chosen[it] == questions[it].answerIndex }
+
+    /** 틀린 문제와 내가 고른 보기 번호. */
+    val wrongAnswers: List<Pair<Question, Int>>
+        get() = chosen.indices
+            .filter { chosen[it] >= 0 && chosen[it] != questions[it].answerIndex }
+            .map { questions[it] to chosen[it] }
+
+    /** 답을 고른다. 이미 답했거나 보기 범위 밖이면 null. 맞히면 true, 틀리면 false. */
+    fun choose(option: Int): Boolean? {
+        if (answered) return null
+        if (option !in question.options.indices) return null
+        chosen[current] = option
+        return option == question.answerIndex
+    }
+
+    /** 다음 문제로 넘어간다. 마지막 문제였으면 false. */
+    fun advance(): Boolean {
+        if (!answered || isLast) return false
+        current++
+        return true
+    }
+}

@@ -1,0 +1,2775 @@
+{
+ "ad": {
+  "cEn": [
+   "Andorra"
+  ],
+  "cKo": [
+   "안도라"
+  ],
+  "capEn": [
+   "Andorra la Vella"
+  ],
+  "capKo": [
+   "안도라라벨랴"
+  ]
+ },
+ "ae": {
+  "cEn": [
+   "United Arab Emirates"
+  ],
+  "cKo": [
+   "아랍에미리트"
+  ],
+  "capEn": [
+   "Abu Dhabi"
+  ],
+  "capKo": [
+   "아부다비"
+  ]
+ },
+ "af": {
+  "cEn": [
+   "Afghanistan"
+  ],
+  "cKo": [
+   "아프가니스탄"
+  ],
+  "capEn": [
+   "Kabul"
+  ],
+  "capKo": [
+   "카불"
+  ]
+ },
+ "ag": {
+  "cEn": [
+   "Antigua and Barbuda"
+  ],
+  "cKo": [
+   "앤티가 바부다"
+  ],
+  "capEn": [
+   "St. John's"
+  ],
+  "capKo": [
+   "세인트존스"
+  ]
+ },
+ "al": {
+  "cEn": [
+   "Albania"
+  ],
+  "cKo": [
+   "알바니아"
+  ],
+  "capEn": [
+   "Tirana"
+  ],
+  "capKo": [
+   "티라나"
+  ]
+ },
+ "am": {
+  "cEn": [
+   "Armenia"
+  ],
+  "cKo": [
+   "아르메니아"
+  ],
+  "capEn": [
+   "Yerevan"
+  ],
+  "capKo": [
+   "예레반"
+  ]
+ },
+ "ao": {
+  "cEn": [
+   "Angola"
+  ],
+  "cKo": [
+   "앙골라"
+  ],
+  "capEn": [
+   "Luanda"
+  ],
+  "capKo": [
+   "루안다"
+  ]
+ },
+ "ar": {
+  "cEn": [
+   "Argentina"
+  ],
+  "cKo": [
+   "아르헨티나"
+  ],
+  "capEn": [
+   "Buenos Aires"
+  ],
+  "capKo": [
+   "부에노스아이레스"
+  ]
+ },
+ "at": {
+  "cEn": [
+   "Austria"
+  ],
+  "cKo": [
+   "오스트리아"
+  ],
+  "capEn": [
+   "Vienna"
+  ],
+  "capKo": [
+   "빈"
+  ]
+ },
+ "au": {
+  "cEn": [
+   "Australia"
+  ],
+  "cKo": [
+   "오스트레일리아"
+  ],
+  "capEn": [
+   "Canberra"
+  ],
+  "capKo": [
+   "캔버라"
+  ]
+ },
+ "az": {
+  "cEn": [
+   "Azerbaijan"
+  ],
+  "cKo": [
+   "아제르바이잔"
+  ],
+  "capEn": [
+   "Baku"
+  ],
+  "capKo": [
+   "바쿠"
+  ]
+ },
+ "ba": {
+  "cEn": [
+   "Bosnia and Herzegovina"
+  ],
+  "cKo": [
+   "보스니아 헤르체고비나"
+  ],
+  "capEn": [
+   "Sarajevo"
+  ],
+  "capKo": [
+   "사라예보"
+  ]
+ },
+ "bb": {
+  "cEn": [
+   "Barbados"
+  ],
+  "cKo": [
+   "바베이도스"
+  ],
+  "capEn": [
+   "Bridgetown"
+  ],
+  "capKo": [
+   "브리지타운"
+  ]
+ },
+ "bd": {
+  "cEn": [
+   "Bangladesh"
+  ],
+  "cKo": [
+   "방글라데시"
+  ],
+  "capEn": [
+   "Dhaka"
+  ],
+  "capKo": [
+   "다카"
+  ]
+ },
+ "be": {
+  "cEn": [
+   "Belgium"
+  ],
+  "cKo": [
+   "벨기에"
+  ],
+  "capEn": [
+   "Brussels"
+  ],
+  "capKo": [
+   "브뤼셀"
+  ]
+ },
+ "bf": {
+  "cEn": [
+   "Burkina Faso"
+  ],
+  "cKo": [
+   "부르키나파소"
+  ],
+  "capEn": [
+   "Ouagadougou"
+  ],
+  "capKo": [
+   "와가두구"
+  ]
+ },
+ "bg": {
+  "cEn": [
+   "Bulgaria"
+  ],
+  "cKo": [
+   "불가리아"
+  ],
+  "capEn": [
+   "Sofia"
+  ],
+  "capKo": [
+   "소피아"
+  ]
+ },
+ "bh": {
+  "cEn": [
+   "Bahrain"
+  ],
+  "cKo": [
+   "바레인"
+  ],
+  "capEn": [
+   "Manama"
+  ],
+  "capKo": [
+   "마나마"
+  ]
+ },
+ "bi": {
+  "cEn": [
+   "Burundi"
+  ],
+  "cKo": [
+   "부룬디"
+  ],
+  "capEn": [
+   "Gitega"
+  ],
+  "capKo": [
+   "기테가"
+  ]
+ },
+ "bj": {
+  "cEn": [
+   "Benin"
+  ],
+  "cKo": [
+   "베냉"
+  ],
+  "capEn": [
+   "Porto-Novo"
+  ],
+  "capKo": [
+   "포르토노보"
+  ]
+ },
+ "bn": {
+  "cEn": [
+   "Brunei"
+  ],
+  "cKo": [
+   "브루나이"
+  ],
+  "capEn": [
+   "Bandar Seri Begawan"
+  ],
+  "capKo": [
+   "반다르스리브가완"
+  ]
+ },
+ "bo": {
+  "cEn": [
+   "Bolivia"
+  ],
+  "cKo": [
+   "볼리비아"
+  ],
+  "capEn": [
+   "La Paz",
+   "Sucre"
+  ],
+  "capKo": [
+   "라파스",
+   "수크레"
+  ]
+ },
+ "br": {
+  "cEn": [
+   "Brazil"
+  ],
+  "cKo": [
+   "브라질"
+  ],
+  "capEn": [
+   "Brasília"
+  ],
+  "capKo": [
+   "브라질리아"
+  ]
+ },
+ "bs": {
+  "cEn": [
+   "The Bahamas"
+  ],
+  "cKo": [
+   "바하마"
+  ],
+  "capEn": [
+   "Nassau"
+  ],
+  "capKo": [
+   "나소"
+  ]
+ },
+ "bt": {
+  "cEn": [
+   "Bhutan"
+  ],
+  "cKo": [
+   "부탄"
+  ],
+  "capEn": [
+   "Thimphu"
+  ],
+  "capKo": [
+   "팀부"
+  ]
+ },
+ "bw": {
+  "cEn": [
+   "Botswana"
+  ],
+  "cKo": [
+   "보츠와나"
+  ],
+  "capEn": [
+   "Gaborone"
+  ],
+  "capKo": [
+   "가보로네"
+  ]
+ },
+ "by": {
+  "cEn": [
+   "Belarus"
+  ],
+  "cKo": [
+   "벨라루스"
+  ],
+  "capEn": [
+   "Minsk"
+  ],
+  "capKo": [
+   "민스크"
+  ]
+ },
+ "bz": {
+  "cEn": [
+   "Belize"
+  ],
+  "cKo": [
+   "벨리즈"
+  ],
+  "capEn": [
+   "Belmopan"
+  ],
+  "capKo": [
+   "벨모판"
+  ]
+ },
+ "ca": {
+  "cEn": [
+   "Canada"
+  ],
+  "cKo": [
+   "캐나다"
+  ],
+  "capEn": [
+   "Ottawa"
+  ],
+  "capKo": [
+   "오타와"
+  ]
+ },
+ "cd": {
+  "cEn": [
+   "Democratic Republic of the Congo"
+  ],
+  "cKo": [
+   "콩고 민주 공화국"
+  ],
+  "capEn": [
+   "Kinshasa"
+  ],
+  "capKo": [
+   "킨샤사"
+  ]
+ },
+ "cf": {
+  "cEn": [
+   "Central African Republic"
+  ],
+  "cKo": [
+   "중앙아프리카 공화국"
+  ],
+  "capEn": [
+   "Bangui"
+  ],
+  "capKo": [
+   "방기"
+  ]
+ },
+ "cg": {
+  "cEn": [
+   "Republic of the Congo"
+  ],
+  "cKo": [
+   "콩고 공화국"
+  ],
+  "capEn": [
+   "Brazzaville"
+  ],
+  "capKo": [
+   "브라자빌"
+  ]
+ },
+ "ch": {
+  "cEn": [
+   "Switzerland"
+  ],
+  "cKo": [
+   "스위스"
+  ],
+  "capEn": [
+   "Bern"
+  ],
+  "capKo": [
+   "베른"
+  ]
+ },
+ "ci": {
+  "cEn": [
+   "Ivory Coast"
+  ],
+  "cKo": [
+   "코트디부아르"
+  ],
+  "capEn": [
+   "Yamoussoukro"
+  ],
+  "capKo": [
+   "야무수크로"
+  ]
+ },
+ "cl": {
+  "cEn": [
+   "Chile"
+  ],
+  "cKo": [
+   "칠레"
+  ],
+  "capEn": [
+   "Santiago"
+  ],
+  "capKo": [
+   "산티아고"
+  ]
+ },
+ "cm": {
+  "cEn": [
+   "Cameroon"
+  ],
+  "cKo": [
+   "카메룬"
+  ],
+  "capEn": [
+   "Yaoundé"
+  ],
+  "capKo": [
+   "야운데"
+  ]
+ },
+ "cn": {
+  "cEn": [
+   "People's Republic of China"
+  ],
+  "cKo": [
+   "중화인민공화국"
+  ],
+  "capEn": [
+   "Beijing"
+  ],
+  "capKo": [
+   "베이징시"
+  ]
+ },
+ "co": {
+  "cEn": [
+   "Colombia"
+  ],
+  "cKo": [
+   "콜롬비아"
+  ],
+  "capEn": [
+   "Bogotá"
+  ],
+  "capKo": [
+   "보고타"
+  ]
+ },
+ "cr": {
+  "cEn": [
+   "Costa Rica"
+  ],
+  "cKo": [
+   "코스타리카"
+  ],
+  "capEn": [
+   "San José"
+  ],
+  "capKo": [
+   "산호세"
+  ]
+ },
+ "cu": {
+  "cEn": [
+   "Cuba"
+  ],
+  "cKo": [
+   "쿠바"
+  ],
+  "capEn": [
+   "Havana"
+  ],
+  "capKo": [
+   "아바나"
+  ]
+ },
+ "cv": {
+  "cEn": [
+   "Cape Verde"
+  ],
+  "cKo": [
+   "카보베르데"
+  ],
+  "capEn": [
+   "Praia"
+  ],
+  "capKo": [
+   "프라이아"
+  ]
+ },
+ "cy": {
+  "cEn": [
+   "Cyprus"
+  ],
+  "cKo": [
+   "키프로스섬",
+   "키프로스"
+  ],
+  "capEn": [
+   "Nicosia"
+  ],
+  "capKo": [
+   "니코시아"
+  ]
+ },
+ "cz": {
+  "cEn": [
+   "Czech Republic"
+  ],
+  "cKo": [
+   "체코"
+  ],
+  "capEn": [
+   "Prague"
+  ],
+  "capKo": [
+   "프라하"
+  ]
+ },
+ "de": {
+  "cEn": [
+   "Germany"
+  ],
+  "cKo": [
+   "독일"
+  ],
+  "capEn": [
+   "Berlin"
+  ],
+  "capKo": [
+   "베를린"
+  ]
+ },
+ "dj": {
+  "cEn": [
+   "Djibouti"
+  ],
+  "cKo": [
+   "지부티"
+  ],
+  "capEn": [
+   "Djibouti"
+  ],
+  "capKo": [
+   "지부티"
+  ]
+ },
+ "dk": {
+  "cEn": [
+   "Denmark"
+  ],
+  "cKo": [
+   "덴마크"
+  ],
+  "capEn": [
+   "Copenhagen"
+  ],
+  "capKo": [
+   "코펜하겐"
+  ]
+ },
+ "dm": {
+  "cEn": [
+   "Dominica"
+  ],
+  "cKo": [
+   "도미니카 연방"
+  ],
+  "capEn": [
+   "Roseau"
+  ],
+  "capKo": [
+   "로조"
+  ]
+ },
+ "do": {
+  "cEn": [
+   "Dominican Republic"
+  ],
+  "cKo": [
+   "도미니카 공화국"
+  ],
+  "capEn": [
+   "Santo Domingo"
+  ],
+  "capKo": [
+   "산토도밍고"
+  ]
+ },
+ "dz": {
+  "cEn": [
+   "Algeria"
+  ],
+  "cKo": [
+   "알제리"
+  ],
+  "capEn": [
+   "Algiers"
+  ],
+  "capKo": [
+   "알제"
+  ]
+ },
+ "ec": {
+  "cEn": [
+   "Ecuador"
+  ],
+  "cKo": [
+   "에콰도르"
+  ],
+  "capEn": [
+   "Quito"
+  ],
+  "capKo": [
+   "키토"
+  ]
+ },
+ "ee": {
+  "cEn": [
+   "Estonia"
+  ],
+  "cKo": [
+   "에스토니아"
+  ],
+  "capEn": [
+   "Tallinn"
+  ],
+  "capKo": [
+   "탈린"
+  ]
+ },
+ "eg": {
+  "cEn": [
+   "Egypt"
+  ],
+  "cKo": [
+   "이집트"
+  ],
+  "capEn": [
+   "Cairo"
+  ],
+  "capKo": [
+   "카이로"
+  ]
+ },
+ "er": {
+  "cEn": [
+   "Eritrea"
+  ],
+  "cKo": [
+   "에리트레아"
+  ],
+  "capEn": [
+   "Asmara"
+  ],
+  "capKo": [
+   "아스마라"
+  ]
+ },
+ "es": {
+  "cEn": [
+   "Spain"
+  ],
+  "cKo": [
+   "스페인"
+  ],
+  "capEn": [
+   "Madrid"
+  ],
+  "capKo": [
+   "마드리드"
+  ]
+ },
+ "et": {
+  "cEn": [
+   "Ethiopia"
+  ],
+  "cKo": [
+   "에티오피아"
+  ],
+  "capEn": [
+   "Addis Ababa"
+  ],
+  "capKo": [
+   "아디스아바바"
+  ]
+ },
+ "fi": {
+  "cEn": [
+   "Finland"
+  ],
+  "cKo": [
+   "핀란드"
+  ],
+  "capEn": [
+   "Helsinki"
+  ],
+  "capKo": [
+   "헬싱키"
+  ]
+ },
+ "fj": {
+  "cEn": [
+   "Fiji"
+  ],
+  "cKo": [
+   "피지"
+  ],
+  "capEn": [
+   "Suva"
+  ],
+  "capKo": [
+   "수바"
+  ]
+ },
+ "fm": {
+  "cEn": [
+   "Federated States of Micronesia"
+  ],
+  "cKo": [
+   "미크로네시아 연방"
+  ],
+  "capEn": [
+   "Palikir"
+  ],
+  "capKo": [
+   "팔리키르"
+  ]
+ },
+ "fr": {
+  "cEn": [
+   "France"
+  ],
+  "cKo": [
+   "프랑스"
+  ],
+  "capEn": [
+   "Paris"
+  ],
+  "capKo": [
+   "파리"
+  ]
+ },
+ "ga": {
+  "cEn": [
+   "Gabon"
+  ],
+  "cKo": [
+   "가봉"
+  ],
+  "capEn": [
+   "Libreville"
+  ],
+  "capKo": [
+   "리브르빌"
+  ]
+ },
+ "gb": {
+  "cEn": [
+   "United Kingdom"
+  ],
+  "cKo": [
+   "영국"
+  ],
+  "capEn": [
+   "London"
+  ],
+  "capKo": [
+   "런던"
+  ]
+ },
+ "gd": {
+  "cEn": [
+   "Grenada"
+  ],
+  "cKo": [
+   "그레나다"
+  ],
+  "capEn": [
+   "St. George's"
+  ],
+  "capKo": [
+   "세인트조지스"
+  ]
+ },
+ "ge": {
+  "cEn": [
+   "Georgia"
+  ],
+  "cKo": [
+   "조지아"
+  ],
+  "capEn": [
+   "Tbilisi"
+  ],
+  "capKo": [
+   "트빌리시"
+  ]
+ },
+ "gh": {
+  "cEn": [
+   "Ghana"
+  ],
+  "cKo": [
+   "가나"
+  ],
+  "capEn": [
+   "Accra"
+  ],
+  "capKo": [
+   "아크라"
+  ]
+ },
+ "gm": {
+  "cEn": [
+   "The Gambia"
+  ],
+  "cKo": [
+   "감비아"
+  ],
+  "capEn": [
+   "Banjul"
+  ],
+  "capKo": [
+   "반줄"
+  ]
+ },
+ "gn": {
+  "cEn": [
+   "Guinea"
+  ],
+  "cKo": [
+   "기니"
+  ],
+  "capEn": [
+   "Conakry"
+  ],
+  "capKo": [
+   "코나크리"
+  ]
+ },
+ "gq": {
+  "cEn": [
+   "Equatorial Guinea"
+  ],
+  "cKo": [
+   "적도 기니"
+  ],
+  "capEn": [
+   "Ciudad de la Paz"
+  ],
+  "capKo": [
+   "오얄라"
+  ]
+ },
+ "gr": {
+  "cEn": [
+   "Greece"
+  ],
+  "cKo": [
+   "그리스"
+  ],
+  "capEn": [
+   "Athens"
+  ],
+  "capKo": [
+   "아테네"
+  ]
+ },
+ "gt": {
+  "cEn": [
+   "Guatemala"
+  ],
+  "cKo": [
+   "과테말라"
+  ],
+  "capEn": [
+   "Guatemala City"
+  ],
+  "capKo": [
+   "과테말라시티"
+  ]
+ },
+ "gw": {
+  "cEn": [
+   "Guinea-Bissau"
+  ],
+  "cKo": [
+   "기니비사우"
+  ],
+  "capEn": [
+   "Bissau"
+  ],
+  "capKo": [
+   "비사우"
+  ]
+ },
+ "gy": {
+  "cEn": [
+   "Guyana"
+  ],
+  "cKo": [
+   "가이아나"
+  ],
+  "capEn": [
+   "Georgetown"
+  ],
+  "capKo": [
+   "조지타운"
+  ]
+ },
+ "hn": {
+  "cEn": [
+   "Honduras"
+  ],
+  "cKo": [
+   "온두라스"
+  ],
+  "capEn": [
+   "Tegucigalpa"
+  ],
+  "capKo": [
+   "테구시갈파"
+  ]
+ },
+ "hr": {
+  "cEn": [
+   "Croatia"
+  ],
+  "cKo": [
+   "크로아티아"
+  ],
+  "capEn": [
+   "Zagreb"
+  ],
+  "capKo": [
+   "자그레브"
+  ]
+ },
+ "ht": {
+  "cEn": [
+   "Haiti"
+  ],
+  "cKo": [
+   "아이티"
+  ],
+  "capEn": [
+   "Port-au-Prince"
+  ],
+  "capKo": [
+   "포르토프랭스"
+  ]
+ },
+ "hu": {
+  "cEn": [
+   "Hungary"
+  ],
+  "cKo": [
+   "헝가리"
+  ],
+  "capEn": [
+   "Budapest"
+  ],
+  "capKo": [
+   "부다페스트"
+  ]
+ },
+ "id": {
+  "cEn": [
+   "Indonesia"
+  ],
+  "cKo": [
+   "인도네시아"
+  ],
+  "capEn": [
+   "Jakarta"
+  ],
+  "capKo": [
+   "자카르타"
+  ]
+ },
+ "ie": {
+  "cEn": [
+   "Republic of Ireland"
+  ],
+  "cKo": [
+   "아일랜드"
+  ],
+  "capEn": [
+   "Dublin"
+  ],
+  "capKo": [
+   "더블린"
+  ]
+ },
+ "il": {
+  "cEn": [
+   "Israel"
+  ],
+  "cKo": [
+   "이스라엘"
+  ],
+  "capEn": [
+   "Jerusalem"
+  ],
+  "capKo": [
+   "예루살렘"
+  ]
+ },
+ "in": {
+  "cEn": [
+   "India"
+  ],
+  "cKo": [
+   "인도"
+  ],
+  "capEn": [
+   "New Delhi"
+  ],
+  "capKo": [
+   "뉴델리"
+  ]
+ },
+ "iq": {
+  "cEn": [
+   "Iraq"
+  ],
+  "cKo": [
+   "이라크"
+  ],
+  "capEn": [
+   "Baghdad"
+  ],
+  "capKo": [
+   "바그다드"
+  ]
+ },
+ "ir": {
+  "cEn": [
+   "Iran"
+  ],
+  "cKo": [
+   "이란"
+  ],
+  "capEn": [
+   "Tehran"
+  ],
+  "capKo": [
+   "테헤란"
+  ]
+ },
+ "is": {
+  "cEn": [
+   "Iceland"
+  ],
+  "cKo": [
+   "아이슬란드"
+  ],
+  "capEn": [
+   "Reykjavík"
+  ],
+  "capKo": [
+   "레이캬비크"
+  ]
+ },
+ "it": {
+  "cEn": [
+   "Italy"
+  ],
+  "cKo": [
+   "이탈리아"
+  ],
+  "capEn": [
+   "Rome"
+  ],
+  "capKo": [
+   "로마"
+  ]
+ },
+ "jm": {
+  "cEn": [
+   "Jamaica"
+  ],
+  "cKo": [
+   "자메이카"
+  ],
+  "capEn": [
+   "Kingston"
+  ],
+  "capKo": [
+   "킹스턴"
+  ]
+ },
+ "jo": {
+  "cEn": [
+   "Jordan"
+  ],
+  "cKo": [
+   "요르단"
+  ],
+  "capEn": [
+   "Amman"
+  ],
+  "capKo": [
+   "암만"
+  ]
+ },
+ "jp": {
+  "cEn": [
+   "Japan"
+  ],
+  "cKo": [
+   "일본"
+  ],
+  "capEn": [
+   "Tokyo"
+  ],
+  "capKo": [
+   "도쿄도"
+  ]
+ },
+ "ke": {
+  "cEn": [
+   "Kenya"
+  ],
+  "cKo": [
+   "케냐"
+  ],
+  "capEn": [
+   "Nairobi"
+  ],
+  "capKo": [
+   "나이로비"
+  ]
+ },
+ "kg": {
+  "cEn": [
+   "Kyrgyzstan"
+  ],
+  "cKo": [
+   "키르기스스탄"
+  ],
+  "capEn": [
+   "Bishkek"
+  ],
+  "capKo": [
+   "비슈케크"
+  ]
+ },
+ "kh": {
+  "cEn": [
+   "Cambodia"
+  ],
+  "cKo": [
+   "캄보디아"
+  ],
+  "capEn": [
+   "Phnom Penh"
+  ],
+  "capKo": [
+   "프놈펜"
+  ]
+ },
+ "ki": {
+  "cEn": [
+   "Kiribati"
+  ],
+  "cKo": [
+   "키리바시"
+  ],
+  "capEn": [
+   "South Tarawa"
+  ],
+  "capKo": [
+   "사우스타라와"
+  ]
+ },
+ "km": {
+  "cEn": [
+   "Comoros"
+  ],
+  "cKo": [
+   "코모로"
+  ],
+  "capEn": [
+   "Moroni"
+  ],
+  "capKo": [
+   "모로니"
+  ]
+ },
+ "kn": {
+  "cEn": [
+   "Saint Kitts and Nevis"
+  ],
+  "cKo": [
+   "세인트키츠 네비스"
+  ],
+  "capEn": [
+   "Basseterre"
+  ],
+  "capKo": [
+   "바스테르"
+  ]
+ },
+ "kp": {
+  "cEn": [
+   "North Korea"
+  ],
+  "cKo": [
+   "조선민주주의인민공화국"
+  ],
+  "capEn": [
+   "Pyongyang"
+  ],
+  "capKo": [
+   "평양시"
+  ]
+ },
+ "kr": {
+  "cEn": [
+   "South Korea"
+  ],
+  "cKo": [
+   "대한민국"
+  ],
+  "capEn": [
+   "Seoul"
+  ],
+  "capKo": [
+   "서울특별시"
+  ]
+ },
+ "kw": {
+  "cEn": [
+   "Kuwait"
+  ],
+  "cKo": [
+   "쿠웨이트"
+  ],
+  "capEn": [
+   "Kuwait City"
+  ],
+  "capKo": [
+   "쿠웨이트 시"
+  ]
+ },
+ "kz": {
+  "cEn": [
+   "Kazakhstan"
+  ],
+  "cKo": [
+   "카자흐스탄"
+  ],
+  "capEn": [
+   "Astana"
+  ],
+  "capKo": [
+   "아스타나"
+  ]
+ },
+ "la": {
+  "cEn": [
+   "Laos"
+  ],
+  "cKo": [
+   "라오스"
+  ],
+  "capEn": [
+   "Vientiane"
+  ],
+  "capKo": [
+   "비엔티안"
+  ]
+ },
+ "lb": {
+  "cEn": [
+   "Lebanon"
+  ],
+  "cKo": [
+   "레바논"
+  ],
+  "capEn": [
+   "Beirut"
+  ],
+  "capKo": [
+   "베이루트"
+  ]
+ },
+ "lc": {
+  "cEn": [
+   "Saint Lucia"
+  ],
+  "cKo": [
+   "세인트루시아"
+  ],
+  "capEn": [
+   "Castries"
+  ],
+  "capKo": [
+   "캐스트리스"
+  ]
+ },
+ "li": {
+  "cEn": [
+   "Liechtenstein"
+  ],
+  "cKo": [
+   "리히텐슈타인"
+  ],
+  "capEn": [
+   "Vaduz"
+  ],
+  "capKo": [
+   "파두츠"
+  ]
+ },
+ "lk": {
+  "cEn": [
+   "Sri Lanka"
+  ],
+  "cKo": [
+   "스리랑카"
+  ],
+  "capEn": [
+   "Colombo",
+   "Sri Jayawardenepura Kotte"
+  ],
+  "capKo": [
+   "콜롬보",
+   "스리자야와르데네푸라코테"
+  ]
+ },
+ "lr": {
+  "cEn": [
+   "Liberia"
+  ],
+  "cKo": [
+   "라이베리아"
+  ],
+  "capEn": [
+   "Monrovia"
+  ],
+  "capKo": [
+   "몬로비아"
+  ]
+ },
+ "ls": {
+  "cEn": [
+   "Lesotho"
+  ],
+  "cKo": [
+   "레소토"
+  ],
+  "capEn": [
+   "Maseru"
+  ],
+  "capKo": [
+   "마세루"
+  ]
+ },
+ "lt": {
+  "cEn": [
+   "Lithuania"
+  ],
+  "cKo": [
+   "리투아니아"
+  ],
+  "capEn": [
+   "Vilnius"
+  ],
+  "capKo": [
+   "빌뉴스"
+  ]
+ },
+ "lu": {
+  "cEn": [
+   "Luxembourg"
+  ],
+  "cKo": [
+   "룩셈부르크"
+  ],
+  "capEn": [
+   "Luxembourg"
+  ],
+  "capKo": [
+   "룩셈부르크"
+  ]
+ },
+ "lv": {
+  "cEn": [
+   "Latvia"
+  ],
+  "cKo": [
+   "라트비아"
+  ],
+  "capEn": [
+   "Riga"
+  ],
+  "capKo": [
+   "리가"
+  ]
+ },
+ "ly": {
+  "cEn": [
+   "Libya"
+  ],
+  "cKo": [
+   "리비아"
+  ],
+  "capEn": [
+   "Tripoli"
+  ],
+  "capKo": [
+   "트리폴리"
+  ]
+ },
+ "ma": {
+  "cEn": [
+   "Morocco"
+  ],
+  "cKo": [
+   "모로코"
+  ],
+  "capEn": [
+   "Rabat"
+  ],
+  "capKo": [
+   "라바트"
+  ]
+ },
+ "mc": {
+  "cEn": [
+   "Monaco"
+  ],
+  "cKo": [
+   "모나코"
+  ],
+  "capEn": [
+   "Monaco"
+  ],
+  "capKo": [
+   "모나코"
+  ]
+ },
+ "md": {
+  "cEn": [
+   "Moldova"
+  ],
+  "cKo": [
+   "몰도바"
+  ],
+  "capEn": [
+   "Chișinău"
+  ],
+  "capKo": [
+   "키시너우"
+  ]
+ },
+ "me": {
+  "cEn": [
+   "Montenegro"
+  ],
+  "cKo": [
+   "몬테네그로"
+  ],
+  "capEn": [
+   "Podgorica"
+  ],
+  "capKo": [
+   "포드고리차"
+  ]
+ },
+ "mg": {
+  "cEn": [
+   "Madagascar"
+  ],
+  "cKo": [
+   "마다가스카르"
+  ],
+  "capEn": [
+   "Antananarivo"
+  ],
+  "capKo": [
+   "안타나나리보"
+  ]
+ },
+ "mh": {
+  "cEn": [
+   "Marshall Islands"
+  ],
+  "cKo": [
+   "마셜 제도"
+  ],
+  "capEn": [
+   "Majuro"
+  ],
+  "capKo": [
+   "마주로"
+  ]
+ },
+ "mk": {
+  "cEn": [
+   "North Macedonia"
+  ],
+  "cKo": [
+   "북마케도니아"
+  ],
+  "capEn": [
+   "Skopje"
+  ],
+  "capKo": [
+   "스코페"
+  ]
+ },
+ "ml": {
+  "cEn": [
+   "Mali"
+  ],
+  "cKo": [
+   "말리"
+  ],
+  "capEn": [
+   "Bamako"
+  ],
+  "capKo": [
+   "바마코"
+  ]
+ },
+ "mm": {
+  "cEn": [
+   "Myanmar"
+  ],
+  "cKo": [
+   "미얀마"
+  ],
+  "capEn": [
+   "Naypyidaw"
+  ],
+  "capKo": [
+   "네피도"
+  ]
+ },
+ "mn": {
+  "cEn": [
+   "Mongolia"
+  ],
+  "cKo": [
+   "몽골"
+  ],
+  "capEn": [
+   "Ulaanbaatar"
+  ],
+  "capKo": [
+   "울란바타르"
+  ]
+ },
+ "mr": {
+  "cEn": [
+   "Mauritania"
+  ],
+  "cKo": [
+   "모리타니"
+  ],
+  "capEn": [
+   "Nouakchott"
+  ],
+  "capKo": [
+   "누악쇼트"
+  ]
+ },
+ "mt": {
+  "cEn": [
+   "Malta"
+  ],
+  "cKo": [
+   "몰타"
+  ],
+  "capEn": [
+   "Valletta"
+  ],
+  "capKo": [
+   "발레타"
+  ]
+ },
+ "mu": {
+  "cEn": [
+   "Mauritius"
+  ],
+  "cKo": [
+   "모리셔스"
+  ],
+  "capEn": [
+   "Port Louis"
+  ],
+  "capKo": [
+   "포트루이스"
+  ]
+ },
+ "mv": {
+  "cEn": [
+   "Maldives"
+  ],
+  "cKo": [
+   "몰디브"
+  ],
+  "capEn": [
+   "Malé"
+  ],
+  "capKo": [
+   "말레"
+  ]
+ },
+ "mw": {
+  "cEn": [
+   "Malawi"
+  ],
+  "cKo": [
+   "말라위"
+  ],
+  "capEn": [
+   "Lilongwe"
+  ],
+  "capKo": [
+   "릴롱궤"
+  ]
+ },
+ "mx": {
+  "cEn": [
+   "Mexico"
+  ],
+  "cKo": [
+   "멕시코"
+  ],
+  "capEn": [
+   "Mexico City"
+  ],
+  "capKo": [
+   "멕시코시티"
+  ]
+ },
+ "my": {
+  "cEn": [
+   "Malaysia"
+  ],
+  "cKo": [
+   "말레이시아"
+  ],
+  "capEn": [
+   "Kuala Lumpur"
+  ],
+  "capKo": [
+   "쿠알라룸푸르"
+  ]
+ },
+ "mz": {
+  "cEn": [
+   "Mozambique"
+  ],
+  "cKo": [
+   "모잠비크"
+  ],
+  "capEn": [
+   "Maputo"
+  ],
+  "capKo": [
+   "마푸투"
+  ]
+ },
+ "na": {
+  "cEn": [
+   "Namibia"
+  ],
+  "cKo": [
+   "나미비아"
+  ],
+  "capEn": [
+   "Windhoek"
+  ],
+  "capKo": [
+   "빈트후크"
+  ]
+ },
+ "ne": {
+  "cEn": [
+   "Niger"
+  ],
+  "cKo": [
+   "니제르"
+  ],
+  "capEn": [
+   "Niamey"
+  ],
+  "capKo": [
+   "니아메"
+  ]
+ },
+ "ng": {
+  "cEn": [
+   "Nigeria"
+  ],
+  "cKo": [
+   "나이지리아"
+  ],
+  "capEn": [
+   "Abuja"
+  ],
+  "capKo": [
+   "아부자"
+  ]
+ },
+ "ni": {
+  "cEn": [
+   "Nicaragua"
+  ],
+  "cKo": [
+   "니카라과"
+  ],
+  "capEn": [
+   "Managua"
+  ],
+  "capKo": [
+   "마나과"
+  ]
+ },
+ "nl": {
+  "cEn": [
+   "Kingdom of the Netherlands"
+  ],
+  "cKo": [
+   "네덜란드 왕국"
+  ],
+  "capEn": [
+   "Amsterdam"
+  ],
+  "capKo": [
+   "암스테르담"
+  ]
+ },
+ "no": {
+  "cEn": [
+   "Norway"
+  ],
+  "cKo": [
+   "노르웨이"
+  ],
+  "capEn": [
+   "Oslo"
+  ],
+  "capKo": [
+   "오슬로"
+  ]
+ },
+ "np": {
+  "cEn": [
+   "Nepal"
+  ],
+  "cKo": [
+   "네팔"
+  ],
+  "capEn": [
+   "Kathmandu"
+  ],
+  "capKo": [
+   "카트만두"
+  ]
+ },
+ "nr": {
+  "cEn": [
+   "Nauru"
+  ],
+  "cKo": [
+   "나우루"
+  ],
+  "capEn": [
+   "Yaren District"
+  ],
+  "capKo": [
+   "야렌구"
+  ]
+ },
+ "nz": {
+  "cEn": [
+   "New Zealand"
+  ],
+  "cKo": [
+   "뉴질랜드"
+  ],
+  "capEn": [
+   "Wellington"
+  ],
+  "capKo": [
+   "웰링턴"
+  ]
+ },
+ "om": {
+  "cEn": [
+   "Oman"
+  ],
+  "cKo": [
+   "오만"
+  ],
+  "capEn": [
+   "Muscat"
+  ],
+  "capKo": [
+   "무스카트"
+  ]
+ },
+ "pa": {
+  "cEn": [
+   "Panama"
+  ],
+  "cKo": [
+   "파나마"
+  ],
+  "capEn": [
+   "Panama City"
+  ],
+  "capKo": [
+   "파나마시티"
+  ]
+ },
+ "pe": {
+  "cEn": [
+   "Peru"
+  ],
+  "cKo": [
+   "페루"
+  ],
+  "capEn": [
+   "Lima"
+  ],
+  "capKo": [
+   "리마"
+  ]
+ },
+ "pg": {
+  "cEn": [
+   "Papua New Guinea"
+  ],
+  "cKo": [
+   "파푸아뉴기니"
+  ],
+  "capEn": [
+   "Port Moresby"
+  ],
+  "capKo": [
+   "포트모르즈비"
+  ]
+ },
+ "ph": {
+  "cEn": [
+   "Philippines"
+  ],
+  "cKo": [
+   "필리핀"
+  ],
+  "capEn": [
+   "Manila"
+  ],
+  "capKo": [
+   "마닐라"
+  ]
+ },
+ "pk": {
+  "cEn": [
+   "Pakistan"
+  ],
+  "cKo": [
+   "파키스탄"
+  ],
+  "capEn": [
+   "Islamabad"
+  ],
+  "capKo": [
+   "이슬라마바드"
+  ]
+ },
+ "pl": {
+  "cEn": [
+   "Poland"
+  ],
+  "cKo": [
+   "폴란드"
+  ],
+  "capEn": [
+   "Warsaw"
+  ],
+  "capKo": [
+   "바르샤바"
+  ]
+ },
+ "ps": {
+  "cEn": [
+   "Palestine"
+  ],
+  "cKo": [
+   "팔레스타인"
+  ],
+  "capEn": [
+   "Ramallah",
+   "East Jerusalem"
+  ],
+  "capKo": [
+   "라말라",
+   "동예루살렘"
+  ]
+ },
+ "pt": {
+  "cEn": [
+   "Portugal"
+  ],
+  "cKo": [
+   "포르투갈"
+  ],
+  "capEn": [
+   "Lisbon"
+  ],
+  "capKo": [
+   "리스본"
+  ]
+ },
+ "pw": {
+  "cEn": [
+   "Palau"
+  ],
+  "cKo": [
+   "팔라우"
+  ],
+  "capEn": [
+   "Ngerulmud"
+  ],
+  "capKo": [
+   "응게룰무드"
+  ]
+ },
+ "py": {
+  "cEn": [
+   "Paraguay"
+  ],
+  "cKo": [
+   "파라과이"
+  ],
+  "capEn": [
+   "Asunción"
+  ],
+  "capKo": [
+   "아순시온"
+  ]
+ },
+ "qa": {
+  "cEn": [
+   "Qatar"
+  ],
+  "cKo": [
+   "카타르"
+  ],
+  "capEn": [
+   "Doha"
+  ],
+  "capKo": [
+   "도하"
+  ]
+ },
+ "ro": {
+  "cEn": [
+   "Romania"
+  ],
+  "cKo": [
+   "루마니아"
+  ],
+  "capEn": [
+   "Bucharest"
+  ],
+  "capKo": [
+   "부쿠레슈티"
+  ]
+ },
+ "rs": {
+  "cEn": [
+   "Serbia"
+  ],
+  "cKo": [
+   "세르비아"
+  ],
+  "capEn": [
+   "Belgrade"
+  ],
+  "capKo": [
+   "베오그라드"
+  ]
+ },
+ "ru": {
+  "cEn": [
+   "Russia"
+  ],
+  "cKo": [
+   "러시아"
+  ],
+  "capEn": [
+   "Moscow"
+  ],
+  "capKo": [
+   "모스크바"
+  ]
+ },
+ "rw": {
+  "cEn": [
+   "Rwanda"
+  ],
+  "cKo": [
+   "르완다"
+  ],
+  "capEn": [
+   "Kigali"
+  ],
+  "capKo": [
+   "키갈리"
+  ]
+ },
+ "sa": {
+  "cEn": [
+   "Saudi Arabia"
+  ],
+  "cKo": [
+   "사우디아라비아"
+  ],
+  "capEn": [
+   "Riyadh"
+  ],
+  "capKo": [
+   "리야드"
+  ]
+ },
+ "sb": {
+  "cEn": [
+   "Solomon Islands"
+  ],
+  "cKo": [
+   "솔로몬 제도"
+  ],
+  "capEn": [
+   "Honiara"
+  ],
+  "capKo": [
+   "호니아라"
+  ]
+ },
+ "sc": {
+  "cEn": [
+   "Seychelles"
+  ],
+  "cKo": [
+   "세이셸"
+  ],
+  "capEn": [
+   "Victoria"
+  ],
+  "capKo": [
+   "빅토리아"
+  ]
+ },
+ "sd": {
+  "cEn": [
+   "Sudan"
+  ],
+  "cKo": [
+   "수단"
+  ],
+  "capEn": [
+   "Khartoum"
+  ],
+  "capKo": [
+   "하르툼"
+  ]
+ },
+ "se": {
+  "cEn": [
+   "Sweden"
+  ],
+  "cKo": [
+   "스웨덴"
+  ],
+  "capEn": [
+   "Stockholm"
+  ],
+  "capKo": [
+   "스톡홀름"
+  ]
+ },
+ "sg": {
+  "cEn": [
+   "Singapore"
+  ],
+  "cKo": [
+   "싱가포르"
+  ],
+  "capEn": [
+   "Singapore"
+  ],
+  "capKo": [
+   "싱가포르"
+  ]
+ },
+ "si": {
+  "cEn": [
+   "Slovenia"
+  ],
+  "cKo": [
+   "슬로베니아"
+  ],
+  "capEn": [
+   "Ljubljana"
+  ],
+  "capKo": [
+   "류블랴나"
+  ]
+ },
+ "sk": {
+  "cEn": [
+   "Slovakia"
+  ],
+  "cKo": [
+   "슬로바키아"
+  ],
+  "capEn": [
+   "Bratislava"
+  ],
+  "capKo": [
+   "브라티슬라바"
+  ]
+ },
+ "sl": {
+  "cEn": [
+   "Sierra Leone"
+  ],
+  "cKo": [
+   "시에라리온"
+  ],
+  "capEn": [
+   "Freetown"
+  ],
+  "capKo": [
+   "프리타운"
+  ]
+ },
+ "sm": {
+  "cEn": [
+   "San Marino"
+  ],
+  "cKo": [
+   "산마리노"
+  ],
+  "capEn": [
+   "San Marino"
+  ],
+  "capKo": [
+   "산마리노"
+  ]
+ },
+ "sn": {
+  "cEn": [
+   "Senegal"
+  ],
+  "cKo": [
+   "세네갈"
+  ],
+  "capEn": [
+   "Dakar"
+  ],
+  "capKo": [
+   "다카르"
+  ]
+ },
+ "so": {
+  "cEn": [
+   "Somalia"
+  ],
+  "cKo": [
+   "소말리아"
+  ],
+  "capEn": [
+   "Mogadishu"
+  ],
+  "capKo": [
+   "모가디슈"
+  ]
+ },
+ "sr": {
+  "cEn": [
+   "Suriname"
+  ],
+  "cKo": [
+   "수리남"
+  ],
+  "capEn": [
+   "Paramaribo"
+  ],
+  "capKo": [
+   "파라마리보"
+  ]
+ },
+ "ss": {
+  "cEn": [
+   "South Sudan"
+  ],
+  "cKo": [
+   "남수단"
+  ],
+  "capEn": [
+   "Juba"
+  ],
+  "capKo": [
+   "주바"
+  ]
+ },
+ "st": {
+  "cEn": [
+   "São Tomé and Príncipe"
+  ],
+  "cKo": [
+   "상투메 프린시페"
+  ],
+  "capEn": [
+   "São Tomé"
+  ],
+  "capKo": [
+   "상투메"
+  ]
+ },
+ "sv": {
+  "cEn": [
+   "El Salvador"
+  ],
+  "cKo": [
+   "엘살바도르"
+  ],
+  "capEn": [
+   "San Salvador"
+  ],
+  "capKo": [
+   "산살바도르"
+  ]
+ },
+ "sy": {
+  "cEn": [
+   "Syria"
+  ],
+  "cKo": [
+   "시리아"
+  ],
+  "capEn": [
+   "Damascus"
+  ],
+  "capKo": [
+   "다마스쿠스"
+  ]
+ },
+ "sz": {
+  "cEn": [
+   "Eswatini"
+  ],
+  "cKo": [
+   "에스와티니"
+  ],
+  "capEn": [
+   "Mbabane",
+   "Lobamba"
+  ],
+  "capKo": [
+   "음바바네",
+   "로밤바"
+  ]
+ },
+ "td": {
+  "cEn": [
+   "Chad"
+  ],
+  "cKo": [
+   "차드"
+  ],
+  "capEn": [
+   "N'Djamena"
+  ],
+  "capKo": [
+   "은자메나"
+  ]
+ },
+ "tg": {
+  "cEn": [
+   "Togo"
+  ],
+  "cKo": [
+   "토고"
+  ],
+  "capEn": [
+   "Lomé"
+  ],
+  "capKo": [
+   "로메"
+  ]
+ },
+ "th": {
+  "cEn": [
+   "Thailand"
+  ],
+  "cKo": [
+   "태국"
+  ],
+  "capEn": [
+   "Bangkok"
+  ],
+  "capKo": [
+   "방콕"
+  ]
+ },
+ "tj": {
+  "cEn": [
+   "Tajikistan"
+  ],
+  "cKo": [
+   "타지키스탄"
+  ],
+  "capEn": [
+   "Dushanbe"
+  ],
+  "capKo": [
+   "두샨베"
+  ]
+ },
+ "tl": {
+  "cEn": [
+   "Timor-Leste"
+  ],
+  "cKo": [
+   "동티모르"
+  ],
+  "capEn": [
+   "Dili"
+  ],
+  "capKo": [
+   "딜리"
+  ]
+ },
+ "tm": {
+  "cEn": [
+   "Turkmenistan"
+  ],
+  "cKo": [
+   "투르크메니스탄"
+  ],
+  "capEn": [
+   "Ashgabat"
+  ],
+  "capKo": [
+   "아시가바트"
+  ]
+ },
+ "tn": {
+  "cEn": [
+   "Tunisia"
+  ],
+  "cKo": [
+   "튀니지"
+  ],
+  "capEn": [
+   "Tunis"
+  ],
+  "capKo": [
+   "튀니스"
+  ]
+ },
+ "to": {
+  "cEn": [
+   "Tonga"
+  ],
+  "cKo": [
+   "통가"
+  ],
+  "capEn": [
+   "Nukuʻalofa"
+  ],
+  "capKo": [
+   "누쿠알로파"
+  ]
+ },
+ "tr": {
+  "cEn": [
+   "Turkey"
+  ],
+  "cKo": [
+   "튀르키예"
+  ],
+  "capEn": [
+   "Ankara"
+  ],
+  "capKo": [
+   "앙카라"
+  ]
+ },
+ "tt": {
+  "cEn": [
+   "Trinidad and Tobago"
+  ],
+  "cKo": [
+   "트리니다드 토바고"
+  ],
+  "capEn": [
+   "Port of Spain"
+  ],
+  "capKo": [
+   "포트오브스페인"
+  ]
+ },
+ "tv": {
+  "cEn": [
+   "Tuvalu"
+  ],
+  "cKo": [
+   "투발루"
+  ],
+  "capEn": [
+   "Funafuti"
+  ],
+  "capKo": [
+   "푸나푸티"
+  ]
+ },
+ "tw": {
+  "cEn": [
+   "Taiwan"
+  ],
+  "cKo": [
+   "중화민국"
+  ],
+  "capEn": [
+   "Taipei"
+  ],
+  "capKo": [
+   "타이베이시"
+  ]
+ },
+ "tz": {
+  "cEn": [
+   "Tanzania"
+  ],
+  "cKo": [
+   "탄자니아"
+  ],
+  "capEn": [
+   "Dodoma"
+  ],
+  "capKo": [
+   "도도마"
+  ]
+ },
+ "ua": {
+  "cEn": [
+   "Ukraine"
+  ],
+  "cKo": [
+   "우크라이나"
+  ],
+  "capEn": [
+   "Kyiv"
+  ],
+  "capKo": [
+   "키이우"
+  ]
+ },
+ "ug": {
+  "cEn": [
+   "Uganda"
+  ],
+  "cKo": [
+   "우간다"
+  ],
+  "capEn": [
+   "Kampala"
+  ],
+  "capKo": [
+   "캄팔라"
+  ]
+ },
+ "us": {
+  "cEn": [
+   "United States"
+  ],
+  "cKo": [
+   "미국"
+  ],
+  "capEn": [
+   "Washington, D.C."
+  ],
+  "capKo": [
+   "워싱턴 D.C."
+  ]
+ },
+ "uy": {
+  "cEn": [
+   "Uruguay"
+  ],
+  "cKo": [
+   "우루과이"
+  ],
+  "capEn": [
+   "Montevideo"
+  ],
+  "capKo": [
+   "몬테비데오"
+  ]
+ },
+ "uz": {
+  "cEn": [
+   "Uzbekistan"
+  ],
+  "cKo": [
+   "우즈베키스탄"
+  ],
+  "capEn": [
+   "Tashkent"
+  ],
+  "capKo": [
+   "타슈켄트"
+  ]
+ },
+ "va": {
+  "cEn": [
+   "Vatican City"
+  ],
+  "cKo": [
+   "바티칸 시국"
+  ],
+  "capEn": [
+   "Vatican City"
+  ],
+  "capKo": [
+   "바티칸 시국"
+  ]
+ },
+ "vc": {
+  "cEn": [
+   "Saint Vincent and the Grenadines"
+  ],
+  "cKo": [
+   "세인트빈센트 그레나딘"
+  ],
+  "capEn": [
+   "Kingstown"
+  ],
+  "capKo": [
+   "킹스타운"
+  ]
+ },
+ "ve": {
+  "cEn": [
+   "Venezuela"
+  ],
+  "cKo": [
+   "베네수엘라"
+  ],
+  "capEn": [
+   "Caracas"
+  ],
+  "capKo": [
+   "카라카스"
+  ]
+ },
+ "vn": {
+  "cEn": [
+   "Vietnam"
+  ],
+  "cKo": [
+   "베트남"
+  ],
+  "capEn": [
+   "Hanoi"
+  ],
+  "capKo": [
+   "하노이"
+  ]
+ },
+ "vu": {
+  "cEn": [
+   "Vanuatu"
+  ],
+  "cKo": [
+   "바누아투"
+  ],
+  "capEn": [
+   "Port Vila"
+  ],
+  "capKo": [
+   "포트빌라"
+  ]
+ },
+ "ws": {
+  "cEn": [
+   "Samoa"
+  ],
+  "cKo": [
+   "사모아"
+  ],
+  "capEn": [
+   "Apia"
+  ],
+  "capKo": [
+   "아피아"
+  ]
+ },
+ "xk": {
+  "cEn": [
+   "Kosovo"
+  ],
+  "cKo": [
+   "코소보"
+  ],
+  "capEn": [
+   "Pristina"
+  ],
+  "capKo": [
+   "프리슈티나"
+  ]
+ },
+ "ye": {
+  "cEn": [
+   "Yemen"
+  ],
+  "cKo": [
+   "예멘"
+  ],
+  "capEn": [
+   "Sanaa",
+   "Aden"
+  ],
+  "capKo": [
+   "사나",
+   "아덴"
+  ]
+ },
+ "za": {
+  "cEn": [
+   "South Africa"
+  ],
+  "cKo": [
+   "남아프리카 공화국"
+  ],
+  "capEn": [
+   "Cape Town",
+   "Pretoria",
+   "Bloemfontein"
+  ],
+  "capKo": [
+   "케이프타운",
+   "프리토리아",
+   "블룸폰테인"
+  ]
+ },
+ "zm": {
+  "cEn": [
+   "Zambia"
+  ],
+  "cKo": [
+   "잠비아"
+  ],
+  "capEn": [
+   "Lusaka"
+  ],
+  "capKo": [
+   "루사카"
+  ]
+ },
+ "zw": {
+  "cEn": [
+   "Zimbabwe"
+  ],
+  "cKo": [
+   "짐바브웨"
+  ],
+  "capEn": [
+   "Harare"
+  ],
+  "capKo": [
+   "하라레"
+  ]
+ }
+}

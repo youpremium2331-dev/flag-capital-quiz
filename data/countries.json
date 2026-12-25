@@ -1,0 +1,1775 @@
+[
+ {
+  "code": "ar",
+  "level": 1,
+  "ko": "아르헨티나",
+  "en": "Argentina",
+  "capKo": "부에노스아이레스",
+  "capEn": "Buenos Aires",
+  "note": ""
+ },
+ {
+  "code": "at",
+  "level": 1,
+  "ko": "오스트리아",
+  "en": "Austria",
+  "capKo": "빈",
+  "capEn": "Vienna",
+  "note": ""
+ },
+ {
+  "code": "au",
+  "level": 1,
+  "ko": "호주",
+  "en": "Australia",
+  "capKo": "캔버라",
+  "capEn": "Canberra",
+  "note": ""
+ },
+ {
+  "code": "be",
+  "level": 1,
+  "ko": "벨기에",
+  "en": "Belgium",
+  "capKo": "브뤼셀",
+  "capEn": "Brussels",
+  "note": ""
+ },
+ {
+  "code": "br",
+  "level": 1,
+  "ko": "브라질",
+  "en": "Brazil",
+  "capKo": "브라질리아",
+  "capEn": "Brasília",
+  "note": ""
+ },
+ {
+  "code": "ca",
+  "level": 1,
+  "ko": "캐나다",
+  "en": "Canada",
+  "capKo": "오타와",
+  "capEn": "Ottawa",
+  "note": ""
+ },
+ {
+  "code": "ch",
+  "level": 1,
+  "ko": "스위스",
+  "en": "Switzerland",
+  "capKo": "베른",
+  "capEn": "Bern",
+  "note": "법률상 '수도'는 없지만 베른이 사실상 수도예요."
+ },
+ {
+  "code": "cn",
+  "level": 1,
+  "ko": "중국",
+  "en": "China",
+  "capKo": "베이징",
+  "capEn": "Beijing",
+  "note": ""
+ },
+ {
+  "code": "de",
+  "level": 1,
+  "ko": "독일",
+  "en": "Germany",
+  "capKo": "베를린",
+  "capEn": "Berlin",
+  "note": ""
+ },
+ {
+  "code": "eg",
+  "level": 1,
+  "ko": "이집트",
+  "en": "Egypt",
+  "capKo": "카이로",
+  "capEn": "Cairo",
+  "note": ""
+ },
+ {
+  "code": "es",
+  "level": 1,
+  "ko": "스페인",
+  "en": "Spain",
+  "capKo": "마드리드",
+  "capEn": "Madrid",
+  "note": ""
+ },
+ {
+  "code": "fr",
+  "level": 1,
+  "ko": "프랑스",
+  "en": "France",
+  "capKo": "파리",
+  "capEn": "Paris",
+  "note": ""
+ },
+ {
+  "code": "gb",
+  "level": 1,
+  "ko": "영국",
+  "en": "United Kingdom",
+  "capKo": "런던",
+  "capEn": "London",
+  "note": ""
+ },
+ {
+  "code": "gr",
+  "level": 1,
+  "ko": "그리스",
+  "en": "Greece",
+  "capKo": "아테네",
+  "capEn": "Athens",
+  "note": ""
+ },
+ {
+  "code": "in",
+  "level": 1,
+  "ko": "인도",
+  "en": "India",
+  "capKo": "뉴델리",
+  "capEn": "New Delhi",
+  "note": ""
+ },
+ {
+  "code": "it",
+  "level": 1,
+  "ko": "이탈리아",
+  "en": "Italy",
+  "capKo": "로마",
+  "capEn": "Rome",
+  "note": ""
+ },
+ {
+  "code": "jp",
+  "level": 1,
+  "ko": "일본",
+  "en": "Japan",
+  "capKo": "도쿄",
+  "capEn": "Tokyo",
+  "note": ""
+ },
+ {
+  "code": "ke",
+  "level": 1,
+  "ko": "케냐",
+  "en": "Kenya",
+  "capKo": "나이로비",
+  "capEn": "Nairobi",
+  "note": ""
+ },
+ {
+  "code": "mx",
+  "level": 1,
+  "ko": "멕시코",
+  "en": "Mexico",
+  "capKo": "멕시코시티",
+  "capEn": "Mexico City",
+  "note": ""
+ },
+ {
+  "code": "nl",
+  "level": 1,
+  "ko": "네덜란드",
+  "en": "Netherlands",
+  "capKo": "암스테르담",
+  "capEn": "Amsterdam",
+  "note": "헌법상 수도는 암스테르담, 정부 청사는 헤이그에 있어요."
+ },
+ {
+  "code": "nz",
+  "level": 1,
+  "ko": "뉴질랜드",
+  "en": "New Zealand",
+  "capKo": "웰링턴",
+  "capEn": "Wellington",
+  "note": ""
+ },
+ {
+  "code": "pe",
+  "level": 1,
+  "ko": "페루",
+  "en": "Peru",
+  "capKo": "리마",
+  "capEn": "Lima",
+  "note": ""
+ },
+ {
+  "code": "pl",
+  "level": 1,
+  "ko": "폴란드",
+  "en": "Poland",
+  "capKo": "바르샤바",
+  "capEn": "Warsaw",
+  "note": ""
+ },
+ {
+  "code": "pt",
+  "level": 1,
+  "ko": "포르투갈",
+  "en": "Portugal",
+  "capKo": "리스본",
+  "capEn": "Lisbon",
+  "note": ""
+ },
+ {
+  "code": "ru",
+  "level": 1,
+  "ko": "러시아",
+  "en": "Russia",
+  "capKo": "모스크바",
+  "capEn": "Moscow",
+  "note": ""
+ },
+ {
+  "code": "se",
+  "level": 1,
+  "ko": "스웨덴",
+  "en": "Sweden",
+  "capKo": "스톡홀름",
+  "capEn": "Stockholm",
+  "note": ""
+ },
+ {
+  "code": "th",
+  "level": 1,
+  "ko": "태국",
+  "en": "Thailand",
+  "capKo": "방콕",
+  "capEn": "Bangkok",
+  "note": ""
+ },
+ {
+  "code": "tr",
+  "level": 1,
+  "ko": "터키",
+  "en": "Turkey",
+  "capKo": "앙카라",
+  "capEn": "Ankara",
+  "note": ""
+ },
+ {
+  "code": "us",
+  "level": 1,
+  "ko": "미국",
+  "en": "United States",
+  "capKo": "워싱턴 D.C.",
+  "capEn": "Washington, D.C.",
+  "note": ""
+ },
+ {
+  "code": "vn",
+  "level": 1,
+  "ko": "베트남",
+  "en": "Vietnam",
+  "capKo": "하노이",
+  "capEn": "Hanoi",
+  "note": ""
+ },
+ {
+  "code": "ae",
+  "level": 2,
+  "ko": "아랍에미리트",
+  "en": "United Arab Emirates",
+  "capKo": "아부다비",
+  "capEn": "Abu Dhabi",
+  "note": ""
+ },
+ {
+  "code": "cl",
+  "level": 2,
+  "ko": "칠레",
+  "en": "Chile",
+  "capKo": "산티아고",
+  "capEn": "Santiago",
+  "note": "수도는 산티아고, 입법부는 발파라이소에 있어요."
+ },
+ {
+  "code": "co",
+  "level": 2,
+  "ko": "콜롬비아",
+  "en": "Colombia",
+  "capKo": "보고타",
+  "capEn": "Bogotá",
+  "note": ""
+ },
+ {
+  "code": "cu",
+  "level": 2,
+  "ko": "쿠바",
+  "en": "Cuba",
+  "capKo": "아바나",
+  "capEn": "Havana",
+  "note": ""
+ },
+ {
+  "code": "cz",
+  "level": 2,
+  "ko": "체코",
+  "en": "Czech Republic",
+  "capKo": "프라하",
+  "capEn": "Prague",
+  "note": ""
+ },
+ {
+  "code": "dk",
+  "level": 2,
+  "ko": "덴마크",
+  "en": "Denmark",
+  "capKo": "코펜하겐",
+  "capEn": "Copenhagen",
+  "note": ""
+ },
+ {
+  "code": "et",
+  "level": 2,
+  "ko": "에티오피아",
+  "en": "Ethiopia",
+  "capKo": "아디스아바바",
+  "capEn": "Addis Ababa",
+  "note": ""
+ },
+ {
+  "code": "fi",
+  "level": 2,
+  "ko": "핀란드",
+  "en": "Finland",
+  "capKo": "헬싱키",
+  "capEn": "Helsinki",
+  "note": ""
+ },
+ {
+  "code": "hr",
+  "level": 2,
+  "ko": "크로아티아",
+  "en": "Croatia",
+  "capKo": "자그레브",
+  "capEn": "Zagreb",
+  "note": ""
+ },
+ {
+  "code": "hu",
+  "level": 2,
+  "ko": "헝가리",
+  "en": "Hungary",
+  "capKo": "부다페스트",
+  "capEn": "Budapest",
+  "note": ""
+ },
+ {
+  "code": "id",
+  "level": 2,
+  "ko": "인도네시아",
+  "en": "Indonesia",
+  "capKo": "자카르타",
+  "capEn": "Jakarta",
+  "note": ""
+ },
+ {
+  "code": "ie",
+  "level": 2,
+  "ko": "아일랜드",
+  "en": "Ireland",
+  "capKo": "더블린",
+  "capEn": "Dublin",
+  "note": ""
+ },
+ {
+  "code": "il",
+  "level": 2,
+  "ko": "이스라엘",
+  "en": "Israel",
+  "capKo": "예루살렘",
+  "capEn": "Jerusalem",
+  "note": "예루살렘은 분쟁 지역이라 국제적으로 입장이 갈리는 수도예요."
+ },
+ {
+  "code": "ir",
+  "level": 2,
+  "ko": "이란",
+  "en": "Iran",
+  "capKo": "테헤란",
+  "capEn": "Tehran",
+  "note": ""
+ },
+ {
+  "code": "is",
+  "level": 2,
+  "ko": "아이슬란드",
+  "en": "Iceland",
+  "capKo": "레이캬비크",
+  "capEn": "Reykjavík",
+  "note": ""
+ },
+ {
+  "code": "kp",
+  "level": 2,
+  "ko": "북한",
+  "en": "North Korea",
+  "capKo": "평양",
+  "capEn": "Pyongyang",
+  "note": ""
+ },
+ {
+  "code": "kr",
+  "level": 2,
+  "ko": "한국",
+  "en": "South Korea",
+  "capKo": "서울",
+  "capEn": "Seoul",
+  "note": ""
+ },
+ {
+  "code": "ma",
+  "level": 2,
+  "ko": "모로코",
+  "en": "Morocco",
+  "capKo": "라바트",
+  "capEn": "Rabat",
+  "note": ""
+ },
+ {
+  "code": "my",
+  "level": 2,
+  "ko": "말레이시아",
+  "en": "Malaysia",
+  "capKo": "쿠알라룸푸르",
+  "capEn": "Kuala Lumpur",
+  "note": "공식 수도는 쿠알라룸푸르, 행정 수도는 푸트라자야예요."
+ },
+ {
+  "code": "ng",
+  "level": 2,
+  "ko": "나이지리아",
+  "en": "Nigeria",
+  "capKo": "아부자",
+  "capEn": "Abuja",
+  "note": ""
+ },
+ {
+  "code": "no",
+  "level": 2,
+  "ko": "노르웨이",
+  "en": "Norway",
+  "capKo": "오슬로",
+  "capEn": "Oslo",
+  "note": ""
+ },
+ {
+  "code": "ph",
+  "level": 2,
+  "ko": "필리핀",
+  "en": "Philippines",
+  "capKo": "마닐라",
+  "capEn": "Manila",
+  "note": ""
+ },
+ {
+  "code": "pk",
+  "level": 2,
+  "ko": "파키스탄",
+  "en": "Pakistan",
+  "capKo": "이슬라마바드",
+  "capEn": "Islamabad",
+  "note": ""
+ },
+ {
+  "code": "qa",
+  "level": 2,
+  "ko": "카타르",
+  "en": "Qatar",
+  "capKo": "도하",
+  "capEn": "Doha",
+  "note": ""
+ },
+ {
+  "code": "ro",
+  "level": 2,
+  "ko": "루마니아",
+  "en": "Romania",
+  "capKo": "부쿠레슈티",
+  "capEn": "Bucharest",
+  "note": ""
+ },
+ {
+  "code": "sa",
+  "level": 2,
+  "ko": "사우디아라비아",
+  "en": "Saudi Arabia",
+  "capKo": "리야드",
+  "capEn": "Riyadh",
+  "note": ""
+ },
+ {
+  "code": "sg",
+  "level": 2,
+  "ko": "싱가포르",
+  "en": "Singapore",
+  "capKo": "싱가포르",
+  "capEn": "Singapore",
+  "note": "도시 국가라 나라 이름이 곧 수도 이름이에요."
+ },
+ {
+  "code": "tw",
+  "level": 2,
+  "ko": "대만",
+  "en": "Taiwan",
+  "capKo": "타이베이",
+  "capEn": "Taipei",
+  "note": ""
+ },
+ {
+  "code": "ua",
+  "level": 2,
+  "ko": "우크라이나",
+  "en": "Ukraine",
+  "capKo": "키이우",
+  "capEn": "Kyiv",
+  "note": ""
+ },
+ {
+  "code": "za",
+  "level": 2,
+  "ko": "남아프리카공화국",
+  "en": "South Africa",
+  "capKo": "프리토리아",
+  "capEn": "Pretoria",
+  "note": "수도가 3개예요. 행정 프리토리아 · 입법 케이프타운 · 사법 블룸폰테인"
+ },
+ {
+  "code": "al",
+  "level": 3,
+  "ko": "알바니아",
+  "en": "Albania",
+  "capKo": "티라나",
+  "capEn": "Tirana",
+  "note": ""
+ },
+ {
+  "code": "am",
+  "level": 3,
+  "ko": "아르메니아",
+  "en": "Armenia",
+  "capKo": "예레반",
+  "capEn": "Yerevan",
+  "note": ""
+ },
+ {
+  "code": "az",
+  "level": 3,
+  "ko": "아제르바이잔",
+  "en": "Azerbaijan",
+  "capKo": "바쿠",
+  "capEn": "Baku",
+  "note": ""
+ },
+ {
+  "code": "bg",
+  "level": 3,
+  "ko": "불가리아",
+  "en": "Bulgaria",
+  "capKo": "소피아",
+  "capEn": "Sofia",
+  "note": ""
+ },
+ {
+  "code": "by",
+  "level": 3,
+  "ko": "벨라루스",
+  "en": "Belarus",
+  "capKo": "민스크",
+  "capEn": "Minsk",
+  "note": ""
+ },
+ {
+  "code": "cy",
+  "level": 3,
+  "ko": "키프로스",
+  "en": "Cyprus",
+  "capKo": "니코시아",
+  "capEn": "Nicosia",
+  "note": ""
+ },
+ {
+  "code": "dz",
+  "level": 3,
+  "ko": "알제리",
+  "en": "Algeria",
+  "capKo": "알제",
+  "capEn": "Algiers",
+  "note": ""
+ },
+ {
+  "code": "ec",
+  "level": 3,
+  "ko": "에콰도르",
+  "en": "Ecuador",
+  "capKo": "키토",
+  "capEn": "Quito",
+  "note": ""
+ },
+ {
+  "code": "ee",
+  "level": 3,
+  "ko": "에스토니아",
+  "en": "Estonia",
+  "capKo": "탈린",
+  "capEn": "Tallinn",
+  "note": ""
+ },
+ {
+  "code": "ge",
+  "level": 3,
+  "ko": "조지아",
+  "en": "Georgia",
+  "capKo": "트빌리시",
+  "capEn": "Tbilisi",
+  "note": ""
+ },
+ {
+  "code": "iq",
+  "level": 3,
+  "ko": "이라크",
+  "en": "Iraq",
+  "capKo": "바그다드",
+  "capEn": "Baghdad",
+  "note": ""
+ },
+ {
+  "code": "kg",
+  "level": 3,
+  "ko": "키르기스스탄",
+  "en": "Kyrgyzstan",
+  "capKo": "비슈케크",
+  "capEn": "Bishkek",
+  "note": ""
+ },
+ {
+  "code": "kh",
+  "level": 3,
+  "ko": "캄보디아",
+  "en": "Cambodia",
+  "capKo": "프놈펜",
+  "capEn": "Phnom Penh",
+  "note": ""
+ },
+ {
+  "code": "kz",
+  "level": 3,
+  "ko": "카자흐스탄",
+  "en": "Kazakhstan",
+  "capKo": "아스타나",
+  "capEn": "Astana",
+  "note": "2019~2022년에는 누르술탄으로 불렸어요."
+ },
+ {
+  "code": "la",
+  "level": 3,
+  "ko": "라오스",
+  "en": "Laos",
+  "capKo": "비엔티안",
+  "capEn": "Vientiane",
+  "note": ""
+ },
+ {
+  "code": "lt",
+  "level": 3,
+  "ko": "리투아니아",
+  "en": "Lithuania",
+  "capKo": "빌뉴스",
+  "capEn": "Vilnius",
+  "note": ""
+ },
+ {
+  "code": "lu",
+  "level": 3,
+  "ko": "룩셈부르크",
+  "en": "Luxembourg",
+  "capKo": "룩셈부르크",
+  "capEn": "Luxembourg",
+  "note": "나라 이름이 곧 수도 이름이에요."
+ },
+ {
+  "code": "lv",
+  "level": 3,
+  "ko": "라트비아",
+  "en": "Latvia",
+  "capKo": "리가",
+  "capEn": "Riga",
+  "note": ""
+ },
+ {
+  "code": "md",
+  "level": 3,
+  "ko": "몰도바",
+  "en": "Moldova",
+  "capKo": "키시너우",
+  "capEn": "Chișinău",
+  "note": ""
+ },
+ {
+  "code": "mm",
+  "level": 3,
+  "ko": "미얀마",
+  "en": "Myanmar",
+  "capKo": "네피도",
+  "capEn": "Naypyidaw",
+  "note": "2005년 양곤에서 네피도로 천도했어요."
+ },
+ {
+  "code": "mn",
+  "level": 3,
+  "ko": "몽골",
+  "en": "Mongolia",
+  "capKo": "울란바타르",
+  "capEn": "Ulaanbaatar",
+  "note": ""
+ },
+ {
+  "code": "mt",
+  "level": 3,
+  "ko": "몰타",
+  "en": "Malta",
+  "capKo": "발레타",
+  "capEn": "Valletta",
+  "note": ""
+ },
+ {
+  "code": "rs",
+  "level": 3,
+  "ko": "세르비아",
+  "en": "Serbia",
+  "capKo": "베오그라드",
+  "capEn": "Belgrade",
+  "note": ""
+ },
+ {
+  "code": "si",
+  "level": 3,
+  "ko": "슬로베니아",
+  "en": "Slovenia",
+  "capKo": "류블랴나",
+  "capEn": "Ljubljana",
+  "note": ""
+ },
+ {
+  "code": "sk",
+  "level": 3,
+  "ko": "슬로바키아",
+  "en": "Slovakia",
+  "capKo": "브라티슬라바",
+  "capEn": "Bratislava",
+  "note": ""
+ },
+ {
+  "code": "tn",
+  "level": 3,
+  "ko": "튀니지",
+  "en": "Tunisia",
+  "capKo": "튀니스",
+  "capEn": "Tunis",
+  "note": ""
+ },
+ {
+  "code": "tz",
+  "level": 3,
+  "ko": "탄자니아",
+  "en": "Tanzania",
+  "capKo": "도도마",
+  "capEn": "Dodoma",
+  "note": "공식 수도는 도도마, 최대 도시는 다르에스살람이에요."
+ },
+ {
+  "code": "uy",
+  "level": 3,
+  "ko": "우루과이",
+  "en": "Uruguay",
+  "capKo": "몬테비데오",
+  "capEn": "Montevideo",
+  "note": ""
+ },
+ {
+  "code": "uz",
+  "level": 3,
+  "ko": "우즈베키스탄",
+  "en": "Uzbekistan",
+  "capKo": "타슈켄트",
+  "capEn": "Tashkent",
+  "note": ""
+ },
+ {
+  "code": "ve",
+  "level": 3,
+  "ko": "베네수엘라",
+  "en": "Venezuela",
+  "capKo": "카라카스",
+  "capEn": "Caracas",
+  "note": ""
+ },
+ {
+  "code": "af",
+  "level": 4,
+  "ko": "아프가니스탄",
+  "en": "Afghanistan",
+  "capKo": "카불",
+  "capEn": "Kabul",
+  "note": ""
+ },
+ {
+  "code": "ao",
+  "level": 4,
+  "ko": "앙골라",
+  "en": "Angola",
+  "capKo": "루안다",
+  "capEn": "Luanda",
+  "note": ""
+ },
+ {
+  "code": "ba",
+  "level": 4,
+  "ko": "보스니아 헤르체고비나",
+  "en": "Bosnia and Herzegovina",
+  "capKo": "사라예보",
+  "capEn": "Sarajevo",
+  "note": ""
+ },
+ {
+  "code": "bd",
+  "level": 4,
+  "ko": "방글라데시",
+  "en": "Bangladesh",
+  "capKo": "다카",
+  "capEn": "Dhaka",
+  "note": ""
+ },
+ {
+  "code": "bo",
+  "level": 4,
+  "ko": "볼리비아",
+  "en": "Bolivia",
+  "capKo": "수크레",
+  "capEn": "Sucre",
+  "note": "헌법상 수도는 수크레, 정부가 있는 행정 수도는 라파스예요."
+ },
+ {
+  "code": "ci",
+  "level": 4,
+  "ko": "코트디부아르",
+  "en": "Ivory Coast",
+  "capKo": "야무수크로",
+  "capEn": "Yamoussoukro",
+  "note": "공식 수도는 야무수크로, 경제 중심지는 아비장이에요."
+ },
+ {
+  "code": "cm",
+  "level": 4,
+  "ko": "카메룬",
+  "en": "Cameroon",
+  "capKo": "야운데",
+  "capEn": "Yaoundé",
+  "note": ""
+ },
+ {
+  "code": "cr",
+  "level": 4,
+  "ko": "코스타리카",
+  "en": "Costa Rica",
+  "capKo": "산호세",
+  "capEn": "San José",
+  "note": ""
+ },
+ {
+  "code": "gt",
+  "level": 4,
+  "ko": "과테말라",
+  "en": "Guatemala",
+  "capKo": "과테말라시티",
+  "capEn": "Guatemala City",
+  "note": ""
+ },
+ {
+  "code": "jo",
+  "level": 4,
+  "ko": "요르단",
+  "en": "Jordan",
+  "capKo": "암만",
+  "capEn": "Amman",
+  "note": ""
+ },
+ {
+  "code": "kw",
+  "level": 4,
+  "ko": "쿠웨이트",
+  "en": "Kuwait",
+  "capKo": "쿠웨이트",
+  "capEn": "Kuwait City",
+  "note": ""
+ },
+ {
+  "code": "lb",
+  "level": 4,
+  "ko": "레바논",
+  "en": "Lebanon",
+  "capKo": "베이루트",
+  "capEn": "Beirut",
+  "note": ""
+ },
+ {
+  "code": "lk",
+  "level": 4,
+  "ko": "스리랑카",
+  "en": "Sri Lanka",
+  "capKo": "스리자야와르데네푸라코테",
+  "capEn": "Sri Jayawardenepura Kotte",
+  "note": "콜롬보가 최대 도시이고, 공식 입법 수도는 스리자야와르데네푸라코테예요."
+ },
+ {
+  "code": "ly",
+  "level": 4,
+  "ko": "리비아",
+  "en": "Libya",
+  "capKo": "트리폴리",
+  "capEn": "Tripoli",
+  "note": ""
+ },
+ {
+  "code": "me",
+  "level": 4,
+  "ko": "몬테네그로",
+  "en": "Montenegro",
+  "capKo": "포드고리차",
+  "capEn": "Podgorica",
+  "note": ""
+ },
+ {
+  "code": "mg",
+  "level": 4,
+  "ko": "마다가스카르",
+  "en": "Madagascar",
+  "capKo": "안타나나리보",
+  "capEn": "Antananarivo",
+  "note": ""
+ },
+ {
+  "code": "mk",
+  "level": 4,
+  "ko": "북마케도니아",
+  "en": "North Macedonia",
+  "capKo": "스코페",
+  "capEn": "Skopje",
+  "note": ""
+ },
+ {
+  "code": "mz",
+  "level": 4,
+  "ko": "모잠비크",
+  "en": "Mozambique",
+  "capKo": "마푸투",
+  "capEn": "Maputo",
+  "note": ""
+ },
+ {
+  "code": "na",
+  "level": 4,
+  "ko": "나미비아",
+  "en": "Namibia",
+  "capKo": "빈트후크",
+  "capEn": "Windhoek",
+  "note": ""
+ },
+ {
+  "code": "np",
+  "level": 4,
+  "ko": "네팔",
+  "en": "Nepal",
+  "capKo": "카트만두",
+  "capEn": "Kathmandu",
+  "note": ""
+ },
+ {
+  "code": "om",
+  "level": 4,
+  "ko": "오만",
+  "en": "Oman",
+  "capKo": "무스카트",
+  "capEn": "Muscat",
+  "note": ""
+ },
+ {
+  "code": "pa",
+  "level": 4,
+  "ko": "파나마",
+  "en": "Panama",
+  "capKo": "파나마시티",
+  "capEn": "Panama City",
+  "note": ""
+ },
+ {
+  "code": "py",
+  "level": 4,
+  "ko": "파라과이",
+  "en": "Paraguay",
+  "capKo": "아순시온",
+  "capEn": "Asunción",
+  "note": ""
+ },
+ {
+  "code": "rw",
+  "level": 4,
+  "ko": "르완다",
+  "en": "Rwanda",
+  "capKo": "키갈리",
+  "capEn": "Kigali",
+  "note": ""
+ },
+ {
+  "code": "sn",
+  "level": 4,
+  "ko": "세네갈",
+  "en": "Senegal",
+  "capKo": "다카르",
+  "capEn": "Dakar",
+  "note": ""
+ },
+ {
+  "code": "sy",
+  "level": 4,
+  "ko": "시리아",
+  "en": "Syria",
+  "capKo": "다마스쿠스",
+  "capEn": "Damascus",
+  "note": ""
+ },
+ {
+  "code": "tj",
+  "level": 4,
+  "ko": "타지키스탄",
+  "en": "Tajikistan",
+  "capKo": "두샨베",
+  "capEn": "Dushanbe",
+  "note": ""
+ },
+ {
+  "code": "xk",
+  "level": 4,
+  "ko": "코소보",
+  "en": "Kosovo",
+  "capKo": "프리슈티나",
+  "capEn": "Pristina",
+  "note": ""
+ },
+ {
+  "code": "ye",
+  "level": 4,
+  "ko": "예멘",
+  "en": "Yemen",
+  "capKo": "사나",
+  "capEn": "Sanaa",
+  "note": "헌법상 수도는 사나, 내전 중 임시 수도는 아덴이에요."
+ },
+ {
+  "code": "zm",
+  "level": 4,
+  "ko": "잠비아",
+  "en": "Zambia",
+  "capKo": "루사카",
+  "capEn": "Lusaka",
+  "note": ""
+ },
+ {
+  "code": "ad",
+  "level": 5,
+  "ko": "안도라",
+  "en": "Andorra",
+  "capKo": "안도라라벨랴",
+  "capEn": "Andorra la Vella",
+  "note": ""
+ },
+ {
+  "code": "bf",
+  "level": 5,
+  "ko": "부르키나파소",
+  "en": "Burkina Faso",
+  "capKo": "와가두구",
+  "capEn": "Ouagadougou",
+  "note": ""
+ },
+ {
+  "code": "bh",
+  "level": 5,
+  "ko": "바레인",
+  "en": "Bahrain",
+  "capKo": "마나마",
+  "capEn": "Manama",
+  "note": ""
+ },
+ {
+  "code": "bn",
+  "level": 5,
+  "ko": "브루나이",
+  "en": "Brunei",
+  "capKo": "반다르스리브가완",
+  "capEn": "Bandar Seri Begawan",
+  "note": ""
+ },
+ {
+  "code": "bt",
+  "level": 5,
+  "ko": "부탄",
+  "en": "Bhutan",
+  "capKo": "팀부",
+  "capEn": "Thimphu",
+  "note": ""
+ },
+ {
+  "code": "bw",
+  "level": 5,
+  "ko": "보츠와나",
+  "en": "Botswana",
+  "capKo": "가보로네",
+  "capEn": "Gaborone",
+  "note": ""
+ },
+ {
+  "code": "cd",
+  "level": 5,
+  "ko": "콩고민주공화국",
+  "en": "Democratic Republic of the Congo",
+  "capKo": "킨샤사",
+  "capEn": "Kinshasa",
+  "note": ""
+ },
+ {
+  "code": "cg",
+  "level": 5,
+  "ko": "콩고공화국",
+  "en": "Republic of the Congo",
+  "capKo": "브라자빌",
+  "capEn": "Brazzaville",
+  "note": ""
+ },
+ {
+  "code": "do",
+  "level": 5,
+  "ko": "도미니카 공화국",
+  "en": "Dominican Republic",
+  "capKo": "산토도밍고",
+  "capEn": "Santo Domingo",
+  "note": ""
+ },
+ {
+  "code": "fj",
+  "level": 5,
+  "ko": "피지",
+  "en": "Fiji",
+  "capKo": "수바",
+  "capEn": "Suva",
+  "note": ""
+ },
+ {
+  "code": "ga",
+  "level": 5,
+  "ko": "가봉",
+  "en": "Gabon",
+  "capKo": "리브르빌",
+  "capEn": "Libreville",
+  "note": ""
+ },
+ {
+  "code": "hn",
+  "level": 5,
+  "ko": "온두라스",
+  "en": "Honduras",
+  "capKo": "테구시갈파",
+  "capEn": "Tegucigalpa",
+  "note": ""
+ },
+ {
+  "code": "ht",
+  "level": 5,
+  "ko": "아이티",
+  "en": "Haiti",
+  "capKo": "포르토프랭스",
+  "capEn": "Port-au-Prince",
+  "note": ""
+ },
+ {
+  "code": "jm",
+  "level": 5,
+  "ko": "자메이카",
+  "en": "Jamaica",
+  "capKo": "킹스턴",
+  "capEn": "Kingston",
+  "note": ""
+ },
+ {
+  "code": "mc",
+  "level": 5,
+  "ko": "모나코",
+  "en": "Monaco",
+  "capKo": "모나코",
+  "capEn": "Monaco",
+  "note": "도시 국가라 나라 이름이 곧 수도 이름이에요."
+ },
+ {
+  "code": "ml",
+  "level": 5,
+  "ko": "말리",
+  "en": "Mali",
+  "capKo": "바마코",
+  "capEn": "Bamako",
+  "note": ""
+ },
+ {
+  "code": "mr",
+  "level": 5,
+  "ko": "모리타니",
+  "en": "Mauritania",
+  "capKo": "누악쇼트",
+  "capEn": "Nouakchott",
+  "note": ""
+ },
+ {
+  "code": "mv",
+  "level": 5,
+  "ko": "몰디브",
+  "en": "Maldives",
+  "capKo": "말레",
+  "capEn": "Malé",
+  "note": ""
+ },
+ {
+  "code": "mw",
+  "level": 5,
+  "ko": "말라위",
+  "en": "Malawi",
+  "capKo": "릴롱궤",
+  "capEn": "Lilongwe",
+  "note": ""
+ },
+ {
+  "code": "ne",
+  "level": 5,
+  "ko": "니제르",
+  "en": "Niger",
+  "capKo": "니아메",
+  "capEn": "Niamey",
+  "note": ""
+ },
+ {
+  "code": "ni",
+  "level": 5,
+  "ko": "니카라과",
+  "en": "Nicaragua",
+  "capKo": "마나과",
+  "capEn": "Managua",
+  "note": ""
+ },
+ {
+  "code": "pg",
+  "level": 5,
+  "ko": "파푸아뉴기니",
+  "en": "Papua New Guinea",
+  "capKo": "포트모르즈비",
+  "capEn": "Port Moresby",
+  "note": ""
+ },
+ {
+  "code": "sm",
+  "level": 5,
+  "ko": "산마리노",
+  "en": "San Marino",
+  "capKo": "산마리노",
+  "capEn": "San Marino",
+  "note": "도시 국가라 나라 이름이 곧 수도 이름이에요."
+ },
+ {
+  "code": "so",
+  "level": 5,
+  "ko": "소말리아",
+  "en": "Somalia",
+  "capKo": "모가디슈",
+  "capEn": "Mogadishu",
+  "note": ""
+ },
+ {
+  "code": "ss",
+  "level": 5,
+  "ko": "남수단",
+  "en": "South Sudan",
+  "capKo": "주바",
+  "capEn": "Juba",
+  "note": ""
+ },
+ {
+  "code": "td",
+  "level": 5,
+  "ko": "차드",
+  "en": "Chad",
+  "capKo": "은자메나",
+  "capEn": "N'Djamena",
+  "note": ""
+ },
+ {
+  "code": "tl",
+  "level": 5,
+  "ko": "동티모르",
+  "en": "Timor-Leste",
+  "capKo": "딜리",
+  "capEn": "Dili",
+  "note": ""
+ },
+ {
+  "code": "tm",
+  "level": 5,
+  "ko": "투르크메니스탄",
+  "en": "Turkmenistan",
+  "capKo": "아시가바트",
+  "capEn": "Ashgabat",
+  "note": ""
+ },
+ {
+  "code": "vu",
+  "level": 5,
+  "ko": "바누아투",
+  "en": "Vanuatu",
+  "capKo": "포트빌라",
+  "capEn": "Port Vila",
+  "note": ""
+ },
+ {
+  "code": "ws",
+  "level": 5,
+  "ko": "사모아",
+  "en": "Samoa",
+  "capKo": "아피아",
+  "capEn": "Apia",
+  "note": ""
+ },
+ {
+  "code": "ag",
+  "level": 6,
+  "ko": "앤티가 바부다",
+  "en": "Antigua and Barbuda",
+  "capKo": "세인트존스",
+  "capEn": "St. John's",
+  "note": ""
+ },
+ {
+  "code": "bb",
+  "level": 6,
+  "ko": "바베이도스",
+  "en": "Barbados",
+  "capKo": "브리지타운",
+  "capEn": "Bridgetown",
+  "note": ""
+ },
+ {
+  "code": "bi",
+  "level": 6,
+  "ko": "부룬디",
+  "en": "Burundi",
+  "capKo": "기테가",
+  "capEn": "Gitega",
+  "note": "2019년 부줌부라에서 기테가로 천도했어요."
+ },
+ {
+  "code": "bj",
+  "level": 6,
+  "ko": "베냉",
+  "en": "Benin",
+  "capKo": "포르토노보",
+  "capEn": "Porto-Novo",
+  "note": ""
+ },
+ {
+  "code": "bs",
+  "level": 6,
+  "ko": "바하마",
+  "en": "Bahamas",
+  "capKo": "나소",
+  "capEn": "Nassau",
+  "note": ""
+ },
+ {
+  "code": "bz",
+  "level": 6,
+  "ko": "벨리즈",
+  "en": "Belize",
+  "capKo": "벨모판",
+  "capEn": "Belmopan",
+  "note": ""
+ },
+ {
+  "code": "cf",
+  "level": 6,
+  "ko": "중앙아프리카공화국",
+  "en": "Central African Republic",
+  "capKo": "방기",
+  "capEn": "Bangui",
+  "note": ""
+ },
+ {
+  "code": "cv",
+  "level": 6,
+  "ko": "카보베르데",
+  "en": "Cabo Verde",
+  "capKo": "프라이아",
+  "capEn": "Praia",
+  "note": ""
+ },
+ {
+  "code": "dj",
+  "level": 6,
+  "ko": "지부티",
+  "en": "Djibouti",
+  "capKo": "지부티",
+  "capEn": "Djibouti",
+  "note": "나라 이름이 곧 수도 이름이에요."
+ },
+ {
+  "code": "dm",
+  "level": 6,
+  "ko": "도미니카 연방",
+  "en": "Dominica",
+  "capKo": "로조",
+  "capEn": "Roseau",
+  "note": ""
+ },
+ {
+  "code": "er",
+  "level": 6,
+  "ko": "에리트레아",
+  "en": "Eritrea",
+  "capKo": "아스마라",
+  "capEn": "Asmara",
+  "note": ""
+ },
+ {
+  "code": "fm",
+  "level": 6,
+  "ko": "미크로네시아",
+  "en": "Micronesia",
+  "capKo": "팔리키르",
+  "capEn": "Palikir",
+  "note": ""
+ },
+ {
+  "code": "gd",
+  "level": 6,
+  "ko": "그레나다",
+  "en": "Grenada",
+  "capKo": "세인트조지스",
+  "capEn": "St. George's",
+  "note": ""
+ },
+ {
+  "code": "gh",
+  "level": 6,
+  "ko": "가나",
+  "en": "Ghana",
+  "capKo": "아크라",
+  "capEn": "Accra",
+  "note": ""
+ },
+ {
+  "code": "gm",
+  "level": 6,
+  "ko": "감비아",
+  "en": "Gambia",
+  "capKo": "반줄",
+  "capEn": "Banjul",
+  "note": ""
+ },
+ {
+  "code": "gn",
+  "level": 6,
+  "ko": "기니",
+  "en": "Guinea",
+  "capKo": "코나크리",
+  "capEn": "Conakry",
+  "note": ""
+ },
+ {
+  "code": "gq",
+  "level": 6,
+  "ko": "적도 기니",
+  "en": "Equatorial Guinea",
+  "capKo": "시우다드데라파스",
+  "capEn": "Ciudad de la Paz",
+  "note": "2026년 1월 말라보에서 시우다드데라파스로 천도했어요. 말라보는 여전히 실질 행정 중심지예요."
+ },
+ {
+  "code": "gw",
+  "level": 6,
+  "ko": "기니비사우",
+  "en": "Guinea-Bissau",
+  "capKo": "비사우",
+  "capEn": "Bissau",
+  "note": ""
+ },
+ {
+  "code": "gy",
+  "level": 6,
+  "ko": "가이아나",
+  "en": "Guyana",
+  "capKo": "조지타운",
+  "capEn": "Georgetown",
+  "note": ""
+ },
+ {
+  "code": "ki",
+  "level": 6,
+  "ko": "키리바시",
+  "en": "Kiribati",
+  "capKo": "사우스타라와",
+  "capEn": "South Tarawa",
+  "note": ""
+ },
+ {
+  "code": "km",
+  "level": 6,
+  "ko": "코모로",
+  "en": "Comoros",
+  "capKo": "모로니",
+  "capEn": "Moroni",
+  "note": ""
+ },
+ {
+  "code": "kn",
+  "level": 6,
+  "ko": "세인트키츠 네비스",
+  "en": "Saint Kitts and Nevis",
+  "capKo": "바스테르",
+  "capEn": "Basseterre",
+  "note": ""
+ },
+ {
+  "code": "lc",
+  "level": 6,
+  "ko": "세인트루시아",
+  "en": "Saint Lucia",
+  "capKo": "캐스트리스",
+  "capEn": "Castries",
+  "note": ""
+ },
+ {
+  "code": "li",
+  "level": 6,
+  "ko": "리히텐슈타인",
+  "en": "Liechtenstein",
+  "capKo": "파두츠",
+  "capEn": "Vaduz",
+  "note": ""
+ },
+ {
+  "code": "lr",
+  "level": 6,
+  "ko": "라이베리아",
+  "en": "Liberia",
+  "capKo": "몬로비아",
+  "capEn": "Monrovia",
+  "note": ""
+ },
+ {
+  "code": "ls",
+  "level": 6,
+  "ko": "레소토",
+  "en": "Lesotho",
+  "capKo": "마세루",
+  "capEn": "Maseru",
+  "note": ""
+ },
+ {
+  "code": "mh",
+  "level": 6,
+  "ko": "마셜제도",
+  "en": "Marshall Islands",
+  "capKo": "마주로",
+  "capEn": "Majuro",
+  "note": ""
+ },
+ {
+  "code": "mu",
+  "level": 6,
+  "ko": "모리셔스",
+  "en": "Mauritius",
+  "capKo": "포트루이스",
+  "capEn": "Port Louis",
+  "note": ""
+ },
+ {
+  "code": "nr",
+  "level": 6,
+  "ko": "나우루",
+  "en": "Nauru",
+  "capKo": "야렌",
+  "capEn": "Yaren",
+  "note": "공식 수도는 없고 야렌이 사실상 수도예요."
+ },
+ {
+  "code": "ps",
+  "level": 6,
+  "ko": "팔레스타인",
+  "en": "Palestine",
+  "capKo": "라말라",
+  "capEn": "Ramallah",
+  "note": "행정 중심은 라말라이고, 팔레스타인이 표방하는 수도는 동예루살렘이에요."
+ },
+ {
+  "code": "pw",
+  "level": 6,
+  "ko": "팔라우",
+  "en": "Palau",
+  "capKo": "응게룰무드",
+  "capEn": "Ngerulmud",
+  "note": ""
+ },
+ {
+  "code": "sb",
+  "level": 6,
+  "ko": "솔로몬제도",
+  "en": "Solomon Islands",
+  "capKo": "호니아라",
+  "capEn": "Honiara",
+  "note": ""
+ },
+ {
+  "code": "sc",
+  "level": 6,
+  "ko": "세이셸",
+  "en": "Seychelles",
+  "capKo": "빅토리아",
+  "capEn": "Victoria",
+  "note": ""
+ },
+ {
+  "code": "sd",
+  "level": 6,
+  "ko": "수단",
+  "en": "Sudan",
+  "capKo": "하르툼",
+  "capEn": "Khartoum",
+  "note": ""
+ },
+ {
+  "code": "sl",
+  "level": 6,
+  "ko": "시에라리온",
+  "en": "Sierra Leone",
+  "capKo": "프리타운",
+  "capEn": "Freetown",
+  "note": ""
+ },
+ {
+  "code": "sr",
+  "level": 6,
+  "ko": "수리남",
+  "en": "Suriname",
+  "capKo": "파라마리보",
+  "capEn": "Paramaribo",
+  "note": ""
+ },
+ {
+  "code": "st",
+  "level": 6,
+  "ko": "상투메 프린시페",
+  "en": "São Tomé and Príncipe",
+  "capKo": "상투메",
+  "capEn": "São Tomé",
+  "note": ""
+ },
+ {
+  "code": "sv",
+  "level": 6,
+  "ko": "엘살바도르",
+  "en": "El Salvador",
+  "capKo": "산살바도르",
+  "capEn": "San Salvador",
+  "note": ""
+ },
+ {
+  "code": "sz",
+  "level": 6,
+  "ko": "에스와티니",
+  "en": "Eswatini",
+  "capKo": "음바바네",
+  "capEn": "Mbabane",
+  "note": "행정 수도는 음바바네, 왕실·입법 수도는 로밤바예요."
+ },
+ {
+  "code": "tg",
+  "level": 6,
+  "ko": "토고",
+  "en": "Togo",
+  "capKo": "로메",
+  "capEn": "Lomé",
+  "note": ""
+ },
+ {
+  "code": "to",
+  "level": 6,
+  "ko": "통가",
+  "en": "Tonga",
+  "capKo": "누쿠알로파",
+  "capEn": "Nuku'alofa",
+  "note": ""
+ },
+ {
+  "code": "tt",
+  "level": 6,
+  "ko": "트리니다드 토바고",
+  "en": "Trinidad and Tobago",
+  "capKo": "포트오브스페인",
+  "capEn": "Port of Spain",
+  "note": ""
+ },
+ {
+  "code": "tv",
+  "level": 6,
+  "ko": "투발루",
+  "en": "Tuvalu",
+  "capKo": "푸나푸티",
+  "capEn": "Funafuti",
+  "note": ""
+ },
+ {
+  "code": "ug",
+  "level": 6,
+  "ko": "우간다",
+  "en": "Uganda",
+  "capKo": "캄팔라",
+  "capEn": "Kampala",
+  "note": ""
+ },
+ {
+  "code": "va",
+  "level": 6,
+  "ko": "바티칸",
+  "en": "Vatican City",
+  "capKo": "바티칸",
+  "capEn": "Vatican City",
+  "note": "바티칸 시국은 도시 국가라 나라 이름이 곧 수도 이름이에요."
+ },
+ {
+  "code": "vc",
+  "level": 6,
+  "ko": "세인트빈센트 그레나딘",
+  "en": "Saint Vincent and the Grenadines",
+  "capKo": "킹스타운",
+  "capEn": "Kingstown",
+  "note": ""
+ },
+ {
+  "code": "zw",
+  "level": 6,
+  "ko": "짐바브웨",
+  "en": "Zimbabwe",
+  "capKo": "하라레",
+  "capEn": "Harare",
+  "note": ""
+ }
+]

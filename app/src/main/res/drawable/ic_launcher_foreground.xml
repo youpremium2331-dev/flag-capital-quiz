@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 지구본 -->
+    <path
+        android:fillColor="#FFC857"
+        android:pathData="M54,26C39.6,26 28,37.6 28,52C28,66.4 39.6,78 54,78C68.4,78 80,66.4 80,52C80,37.6 68.4,26 54,26Z M54,33.2C64.4,33.2 72.8,41.6 72.8,52C72.8,62.4 64.4,70.8 54,70.8C43.6,70.8 35.2,62.4 35.2,52C35.2,41.6 43.6,33.2 54,33.2Z" />
+    <path
+        android:fillColor="#FFC857"
+        android:pathData="M54,29.6C47,35 43,43 43,52C43,61 47,69 54,74.4C61,69 65,61 65,52C65,43 61,35 54,29.6Z M54,37.4C57.8,41 60,46.2 60,52C60,57.8 57.8,63 54,66.6C50.2,63 48,57.8 48,52C48,46.2 50.2,41 54,37.4Z" />
+    <path
+        android:fillColor="#FFC857"
+        android:pathData="M31.5,48.5L76.5,48.5L76.5,55.5L31.5,55.5Z" />
+    <!-- 깃대와 깃발 -->
+    <path
+        android:fillColor="#F2F4F8"
+        android:pathData="M20,18L24,18L24,86L20,86Z" />
+    <path
+        android:fillColor="#3FBF7F"
+        android:pathData="M24,20L56,20L50,32L56,44L24,44Z" />
+</vector>

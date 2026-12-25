@@ -1,0 +1,527 @@
+package com.moongyeong.flagcapitalquiz.ui
+
+import android.content.Context
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import com.moongyeong.flagcapitalquiz.data.Country
+import com.moongyeong.flagcapitalquiz.data.CountryBank
+import com.moongyeong.flagcapitalquiz.data.levelInfo
+import com.moongyeong.flagcapitalquiz.quiz.GameMode
+import com.moongyeong.flagcapitalquiz.quiz.Question
+import com.moongyeong.flagcapitalquiz.quiz.QuizRun
+
+/** 화면 4개(모드 선택 · 난이도 선택 · 문제 · 결과)를 코드로 그린다. */
+object Screens {
+
+    private enum class OptionState { NORMAL, CORRECT, WRONG, DIMMED }
+
+    // ------------------------------------------------------------ 모드 선택
+
+    fun home(context: Context, onMode: (GameMode) -> Unit): ScrollView = Ui.screen(context) { col ->
+        col.addView(Ui.spacing(context, 14f))
+        col.addView(Ui.text(context, "국기·수도 퀴즈", 30f, Ui.TEXT, bold = true))
+        col.addView(
+            Ui.text(context, "197개국 국기와 수도, 한 판에 10문제", 14f, Ui.MUTED).apply {
+                setPadding(0, Ui.dp(context, 6f), 0, Ui.dp(context, 22f))
+            }
+        )
+
+        GameMode.values().forEach { mode ->
+            val card = Ui.card(context, 18f, 18f).apply {
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { onMode(mode) }
+            }
+            val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+            row.addView(
+                Ui.text(context, mode.icon, 34f, Ui.TEXT, gravity = Gravity.CENTER).apply {
+                    setPadding(0, 0, Ui.dp(context, 14f), 0)
+                }
+            )
+            val texts = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            texts.addView(Ui.text(context, mode.title, 21f, Ui.TEXT, bold = true))
+            texts.addView(
+                Ui.text(context, mode.description, 14f, Ui.MUTED).apply {
+                    setPadding(0, Ui.dp(context, 3f), 0, 0)
+                }
+            )
+            row.addView(texts)
+            row.addView(Ui.text(context, "›", 28f, Ui.MUTED, gravity = Gravity.CENTER))
+            card.addView(row)
+            col.addView(card)
+            col.addView(Ui.spacing(context, 12f))
+        }
+
+        col.addView(
+            Ui.text(
+                context,
+                "난이도 6단계 · 초급부터 최고 난이도까지\n인터넷·광고·권한 없이 오프라인으로 동작해요",
+                12f,
+                Ui.MUTED,
+                gravity = Gravity.CENTER
+            ).apply { setPadding(0, Ui.dp(context, 12f), 0, 0) }
+        )
+    }
+
+    // ------------------------------------------------------------ 난이도 선택
+
+    fun level(
+        context: Context,
+        mode: GameMode,
+        onLevel: (Int) -> Unit,
+        onBack: () -> Unit
+    ): ScrollView = Ui.screen(context) { col ->
+        col.addView(backLink(context, "← 모드 선택", onBack))
+        col.addView(Ui.spacing(context, 10f))
+        col.addView(Ui.text(context, "${mode.icon} ${mode.title}", 28f, Ui.TEXT, bold = true))
+        col.addView(
+            Ui.text(context, mode.description, 14f, Ui.MUTED).apply {
+                setPadding(0, Ui.dp(context, 5f), 0, Ui.dp(context, 20f))
+            }
+        )
+        col.addView(Ui.text(context, "난이도를 고르세요", 16f, Ui.ACCENT, bold = true).apply {
+            setPadding(0, 0, 0, Ui.dp(context, 10f))
+        })
+
+        for (lv in 1..CountryBank.LEVEL_COUNT) {
+            val info = levelInfo(lv)
+            val count = CountryBank.level(lv).size
+            val card = Ui.card(context, 16f, 15f).apply {
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { onLevel(lv) }
+            }
+            val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+            row.addView(
+                Ui.text(context, "${lv}단계", 20f, Ui.ACCENT, bold = true).apply {
+                    minWidth = Ui.dp(context, 64f)
+                }
+            )
+            val texts = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            texts.addView(Ui.text(context, info.name, 17f, Ui.TEXT, bold = true))
+            texts.addView(
+                Ui.text(context, info.hint, 13f, Ui.MUTED).apply {
+                    setPadding(0, Ui.dp(context, 2f), 0, 0)
+                }
+            )
+            row.addView(texts)
+            row.addView(
+                Ui.text(context, "${count}개국", 13f, Ui.MUTED, gravity = Gravity.CENTER_VERTICAL).apply {
+                    setPadding(Ui.dp(context, 8f), 0, 0, 0)
+                }
+            )
+            row.addView(Ui.text(context, " ›", 22f, Ui.MUTED, gravity = Gravity.CENTER))
+            card.addView(row)
+            col.addView(card)
+            col.addView(Ui.spacing(context, 10f))
+        }
+    }
+
+    private fun backLink(context: Context, label: String, onClick: () -> Unit): TextView =
+        Ui.text(context, label, 14f, Ui.MUTED).apply {
+            setPadding(0, Ui.dp(context, 6f), 0, Ui.dp(context, 6f))
+            isClickable = true
+            isFocusable = true
+            setOnClickListener { onClick() }
+        }
+
+    // ------------------------------------------------------------ 문제
+
+    fun quiz(
+        context: Context,
+        run: QuizRun,
+        onChoose: (Int) -> Unit,
+        onNext: () -> Unit
+    ): ScrollView {
+        val mode = run.mode
+        val q = run.question
+        val answered = run.answered
+        val useEmoji = Flags.emojiSupported(context)
+
+        val scroll = Ui.screen(context) { col ->
+            // 머리줄
+            val header = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            header.addView(Ui.text(context, "${mode.icon} ${mode.title} · ${run.level}단계", 13f, Ui.MUTED))
+            header.addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
+            header.addView(Ui.text(context, "${run.current + 1} / ${run.total}", 14f, Ui.TEXT, bold = true))
+            col.addView(header)
+            col.addView(Ui.spacing(context, 8f))
+
+            // 진행 막대
+            val bar = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                background = Ui.rounded(Ui.CARD2, 5f, context)
+                clipToOutline = true
+            }
+            val done = run.current + 1
+            bar.addView(View(context).apply {
+                setBackgroundColor(Ui.ACCENT)
+                layoutParams = LinearLayout.LayoutParams(0, Ui.dp(context, 6f), done.toFloat())
+            })
+            if (run.total - done > 0) {
+                bar.addView(View(context).apply {
+                    layoutParams = LinearLayout.LayoutParams(0, Ui.dp(context, 6f), (run.total - done).toFloat())
+                })
+            }
+            col.addView(bar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, Ui.dp(context, 6f)))
+            col.addView(Ui.spacing(context, 14f))
+
+            // 문제 카드
+            val card = Ui.card(context, 16f, 16f)
+            card.addView(
+                Ui.text(context, mode.prompt, 14f, Ui.MUTED, gravity = Gravity.CENTER).apply {
+                    setPadding(0, 0, 0, Ui.dp(context, 10f))
+                }
+            )
+            when (mode) {
+                GameMode.FLAG_TO_COUNTRY -> {
+                    card.addView(Flags.box(context, q.country.code, 112f, 168f, imageHeightDp = 112f, useEmoji = useEmoji))
+                }
+                GameMode.COUNTRY_TO_FLAG -> {
+                    card.addView(
+                        Ui.text(context, q.country.ko, 42f, Ui.TEXT, bold = true, gravity = Gravity.CENTER).apply {
+                            setPadding(0, Ui.dp(context, 12f), 0, Ui.dp(context, 26f))
+                        }
+                    )
+                }
+                GameMode.FLAG_TO_CAPITAL -> {
+                    card.addView(Flags.box(context, q.country.code, 78f, 118f, imageHeightDp = 76f, useEmoji = useEmoji))
+                    card.addView(
+                        Ui.text(context, q.country.ko, 32f, Ui.TEXT, bold = true, gravity = Gravity.CENTER).apply {
+                            setPadding(0, Ui.dp(context, 4f), 0, Ui.dp(context, 6f))
+                        }
+                    )
+                }
+            }
+            col.addView(card)
+            col.addView(Ui.spacing(context, 14f))
+
+            // 보기
+            if (mode == GameMode.COUNTRY_TO_FLAG) {
+                for (rowStart in 0 until 4 step 2) {
+                    val row = LinearLayout(context).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        gravity = Gravity.CENTER
+                    }
+                    for (i in rowStart until minOf(rowStart + 2, q.options.size)) {
+                        if (i > rowStart) row.addView(View(context).apply {
+                            layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 10f), 1)
+                        })
+                        row.addView(flagOption(context, q, i, run, useEmoji, onChoose))
+                    }
+                    col.addView(row)
+                    col.addView(Ui.spacing(context, 10f))
+                }
+            } else {
+                q.options.forEachIndexed { i, country ->
+                    col.addView(textOption(context, mode.optionText(country) ?: "", q, i, run, onChoose))
+                    col.addView(Ui.spacing(context, 10f))
+                }
+            }
+
+            // 정답 표시
+            if (answered) {
+                col.addView(Ui.spacing(context, 4f))
+                col.addView(feedbackCard(context, run, useEmoji))
+                col.addView(Ui.spacing(context, 14f))
+                col.addView(
+                    Ui.actionButton(
+                        context,
+                        if (run.isLast) "결과 보기" else "다음 문제 →",
+                        filled = true,
+                        onClick = onNext
+                    ).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        )
+                    }
+                )
+            }
+        }
+        if (answered) {
+            scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        }
+        return scroll
+    }
+
+    private fun stateOf(q: Question, i: Int, run: QuizRun): OptionState = when {
+        !run.answered -> OptionState.NORMAL
+        i == q.answerIndex -> OptionState.CORRECT
+        i == run.chosenIndex -> OptionState.WRONG
+        else -> OptionState.DIMMED
+    }
+
+    private fun optionBackground(context: Context, state: OptionState): GradientDrawable = when (state) {
+        OptionState.NORMAL -> Ui.rounded(Ui.CARD2, 14f, context, Ui.BORDER, 1.5f)
+        OptionState.CORRECT -> Ui.rounded(Ui.OK_BG, 14f, context, Ui.OK, 2f)
+        OptionState.WRONG -> Ui.rounded(Ui.DANGER_BG, 14f, context, Ui.DANGER, 2f)
+        OptionState.DIMMED -> Ui.rounded(Ui.CARD2, 14f, context, Ui.CARD_BORDER, 1f)
+    }
+
+    private fun textOption(
+        context: Context,
+        label: String,
+        q: Question,
+        i: Int,
+        run: QuizRun,
+        onChoose: (Int) -> Unit
+    ): TextView {
+        val state = stateOf(q, i, run)
+        val prefix = when (state) {
+            OptionState.CORRECT -> "✓ "
+            OptionState.WRONG -> "✕ "
+            else -> ""
+        }
+        val color = when (state) {
+            OptionState.CORRECT -> Ui.OK
+            OptionState.WRONG -> Ui.DANGER_TEXT
+            OptionState.DIMMED -> Ui.MUTED
+            else -> Ui.TEXT
+        }
+        val enabled = !run.answered
+        return Ui.text(context, prefix + label, 19f, color, bold = true, gravity = Gravity.CENTER).apply {
+            contentDescription = "보기 ${i + 1}"
+            setPadding(Ui.dp(context, 14f), Ui.dp(context, 17f), Ui.dp(context, 14f), Ui.dp(context, 17f))
+            background = optionBackground(context, state)
+            if (state == OptionState.DIMMED) alpha = 0.55f
+            isClickable = enabled
+            isFocusable = enabled
+            if (enabled) setOnClickListener { onChoose(i) }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }
+    }
+
+    private fun flagOption(
+        context: Context,
+        q: Question,
+        i: Int,
+        run: QuizRun,
+        useEmoji: Boolean,
+        onChoose: (Int) -> Unit
+    ): FrameLayout {
+        val state = stateOf(q, i, run)
+        val enabled = !run.answered
+        return FrameLayout(context).apply {
+            layoutParams = LinearLayout.LayoutParams(0, Ui.dp(context, 104f), 1f)
+            background = optionBackground(context, state)
+            if (state == OptionState.DIMMED) alpha = 0.45f
+            addView(Flags.view(context, q.options[i].code, 46f, imageHeightDp = 52f, useEmoji = useEmoji))
+            contentDescription = "보기 ${i + 1}"
+            isClickable = enabled
+            isFocusable = enabled
+            if (enabled) setOnClickListener { onChoose(i) }
+        }
+    }
+
+    private fun feedbackCard(context: Context, run: QuizRun, useEmoji: Boolean): LinearLayout {
+        val q = run.question
+        val correct: Country = q.correct
+        val isRight = run.chosenIndex == q.answerIndex
+        val card = Ui.card(context, 16f, 14f).apply {
+            background = Ui.rounded(
+                if (isRight) Ui.OK_BG else Ui.CARD,
+                16f,
+                context,
+                if (isRight) Ui.OK else Ui.BORDER,
+                1.5f
+            )
+        }
+        card.addView(
+            Ui.text(
+                context,
+                if (isRight) "정답이에요! 🎉" else "아쉬워요! 정답은…",
+                18f,
+                if (isRight) Ui.OK else Ui.ACCENT,
+                bold = true
+            )
+        )
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, Ui.dp(context, 10f), 0, 0)
+        }
+        row.addView(FrameLayout(context).apply {
+            layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 56f), Ui.dp(context, 40f))
+            addView(Flags.view(context, correct.code, 30f, imageHeightDp = 28f, useEmoji = useEmoji))
+        })
+        val names = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        names.addView(Ui.text(context, correct.ko, 20f, Ui.TEXT, bold = true))
+        names.addView(Ui.text(context, correct.en, 14f, Ui.MUTED))
+        row.addView(names)
+        card.addView(row)
+        card.addView(
+            Ui.text(context, "수도  ${correct.capitalKo} · ${correct.capitalEn}", 16f, Ui.TEXT, bold = true).apply {
+                setPadding(0, Ui.dp(context, 10f), 0, 0)
+            }
+        )
+        if (correct.note.isNotBlank()) {
+            card.addView(
+                Ui.text(context, correct.note, 13f, Ui.MUTED).apply {
+                    setPadding(0, Ui.dp(context, 8f), 0, 0)
+                }
+            )
+        }
+        return card
+    }
+
+    // ------------------------------------------------------------ 결과
+
+    fun result(
+        context: Context,
+        run: QuizRun,
+        onRetry: () -> Unit,
+        onChangeLevel: () -> Unit,
+        onHome: () -> Unit
+    ): ScrollView = Ui.screen(context) { col ->
+        col.addView(Ui.spacing(context, 10f))
+        val info = levelInfo(run.level)
+        col.addView(Ui.text(context, "결과", 14f, Ui.MUTED))
+        col.addView(
+            Ui.text(context, "${run.mode.icon} ${run.mode.title} · ${run.level}단계 ${info.name}", 15f, Ui.TEXT, bold = true)
+                .apply { setPadding(0, Ui.dp(context, 4f), 0, Ui.dp(context, 14f)) }
+        )
+
+        val scoreCard = Ui.card(context, 18f, 20f).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+        }
+        scoreCard.addView(
+            Ui.text(context, "${run.score} / ${run.total}", 46f, Ui.ACCENT, bold = true, gravity = Gravity.CENTER)
+        )
+        scoreCard.addView(
+            Ui.text(context, scoreMessage(run.score, run.total), 18f, Ui.TEXT, bold = true, gravity = Gravity.CENTER)
+                .apply { setPadding(0, Ui.dp(context, 4f), 0, 0) }
+        )
+        col.addView(scoreCard)
+        col.addView(Ui.spacing(context, 14f))
+
+        col.addView(
+            Ui.actionButton(context, "같은 단계 다시 하기", filled = true, onClick = onRetry).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            }
+        )
+        col.addView(Ui.spacing(context, 10f))
+        col.addView(
+            Ui.actionButton(context, "난이도 바꾸기", onClick = onChangeLevel).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            }
+        )
+        col.addView(Ui.spacing(context, 10f))
+        col.addView(
+            Ui.actionButton(context, "처음으로", onClick = onHome).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            }
+        )
+        col.addView(Ui.spacing(context, 22f))
+
+        val wrong = run.wrongAnswers
+        if (wrong.isEmpty()) {
+            col.addView(
+                Ui.text(context, "틀린 문제가 없어요. 완벽해요! 🎉", 15f, Ui.OK, bold = true, gravity = Gravity.CENTER)
+                    .apply { setPadding(0, Ui.dp(context, 6f), 0, 0) }
+            )
+        } else {
+            col.addView(
+                Ui.text(context, "틀린 문제 다시 보기 (${wrong.size}개)", 17f, Ui.TEXT, bold = true).apply {
+                    setPadding(0, 0, 0, Ui.dp(context, 10f))
+                }
+            )
+            wrong.forEachIndexed { n, (q, chosen) ->
+                col.addView(wrongCard(context, run, q, chosen, n + 1))
+                col.addView(Ui.spacing(context, 10f))
+            }
+        }
+    }
+
+    fun scoreMessage(score: Int, total: Int): String = when {
+        score == total -> "완벽해요! 다 맞혔어요"
+        score * 10 >= total * 8 -> "훌륭해요!"
+        score * 10 >= total * 5 -> "좋아요! 조금만 더"
+        else -> "다시 도전해 봐요"
+    }
+
+    private fun wrongCard(
+        context: Context,
+        run: QuizRun,
+        q: Question,
+        chosenIndex: Int,
+        number: Int
+    ): LinearLayout {
+        val mode = run.mode
+        val correct = q.correct
+        val chosen = q.options.getOrNull(chosenIndex)
+        val card = Ui.card(context, 14f, 12f)
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        row.addView(FrameLayout(context).apply {
+            layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 56f), Ui.dp(context, 40f))
+            addView(Flags.view(context, correct.code, 30f, imageHeightDp = 28f))
+        })
+        val col = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        col.addView(Ui.text(context, "정답  ${correct.ko} · ${correct.en}", 16f, Ui.TEXT, bold = true))
+        col.addView(
+            Ui.text(context, "수도  ${correct.capitalKo} · ${correct.capitalEn}", 14f, Ui.MUTED).apply {
+                setPadding(0, Ui.dp(context, 3f), 0, 0)
+            }
+        )
+        val myAnswer = when (mode) {
+            GameMode.FLAG_TO_COUNTRY -> chosen?.ko ?: ""
+            GameMode.COUNTRY_TO_FLAG -> chosen?.let { c ->
+                if (Flags.emojiSupported(context)) "${c.flagEmoji} ${c.ko}" else c.ko
+            } ?: ""
+            GameMode.FLAG_TO_CAPITAL -> chosen?.capitalKo ?: ""
+        }
+        if (myAnswer.isNotEmpty()) {
+            col.addView(
+                Ui.text(context, "내 답  $myAnswer", 14f, Ui.DANGER_TEXT).apply {
+                    setPadding(0, Ui.dp(context, 5f), 0, 0)
+                }
+            )
+        }
+        if (correct.note.isNotBlank()) {
+            col.addView(
+                Ui.text(context, correct.note, 12f, Ui.MUTED).apply {
+                    setPadding(0, Ui.dp(context, 5f), 0, 0)
+                }
+            )
+        }
+        row.addView(col)
+        card.addView(row)
+        return card
+    }
+}
