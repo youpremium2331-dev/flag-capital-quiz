@@ -148,7 +148,6 @@ object Screens {
         val mode = run.mode
         val q = run.question
         val answered = run.answered
-        val useEmoji = Flags.emojiSupported(context)
 
         val scroll = Ui.screen(context) { col ->
             // 머리줄
@@ -190,7 +189,7 @@ object Screens {
             )
             when (mode) {
                 GameMode.FLAG_TO_COUNTRY -> {
-                    card.addView(Flags.box(context, q.country.code, 112f, 168f, imageHeightDp = 112f, useEmoji = useEmoji))
+                    card.addView(Flags.box(context, q.country.code, 112f, 168f, imageHeightDp = 112f))
                 }
                 GameMode.COUNTRY_TO_FLAG -> {
                     card.addView(
@@ -200,7 +199,7 @@ object Screens {
                     )
                 }
                 GameMode.FLAG_TO_CAPITAL -> {
-                    card.addView(Flags.box(context, q.country.code, 78f, 118f, imageHeightDp = 76f, useEmoji = useEmoji))
+                    card.addView(Flags.box(context, q.country.code, 78f, 118f, imageHeightDp = 76f))
                     card.addView(
                         Ui.text(context, q.country.ko, 32f, Ui.TEXT, bold = true, gravity = Gravity.CENTER).apply {
                             setPadding(0, Ui.dp(context, 4f), 0, Ui.dp(context, 6f))
@@ -222,7 +221,7 @@ object Screens {
                         if (i > rowStart) row.addView(View(context).apply {
                             layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 10f), 1)
                         })
-                        row.addView(flagOption(context, q, i, run, useEmoji, onChoose))
+                        row.addView(flagOption(context, q, i, run, onChoose))
                     }
                     col.addView(row)
                     col.addView(Ui.spacing(context, 10f))
@@ -237,7 +236,7 @@ object Screens {
             // 정답 표시
             if (answered) {
                 col.addView(Ui.spacing(context, 4f))
-                col.addView(feedbackCard(context, run, useEmoji))
+                col.addView(feedbackCard(context, run))
                 col.addView(Ui.spacing(context, 14f))
                 col.addView(
                     Ui.actionButton(
@@ -315,7 +314,6 @@ object Screens {
         q: Question,
         i: Int,
         run: QuizRun,
-        useEmoji: Boolean,
         onChoose: (Int) -> Unit
     ): FrameLayout {
         val state = stateOf(q, i, run)
@@ -324,7 +322,7 @@ object Screens {
             layoutParams = LinearLayout.LayoutParams(0, Ui.dp(context, 104f), 1f)
             background = optionBackground(context, state)
             if (state == OptionState.DIMMED) alpha = 0.45f
-            addView(Flags.view(context, q.options[i].code, 46f, imageHeightDp = 52f, useEmoji = useEmoji))
+            addView(Flags.view(context, q.options[i].code, 46f, imageHeightDp = 52f))
             contentDescription = "보기 ${i + 1}"
             isClickable = enabled
             isFocusable = enabled
@@ -332,7 +330,7 @@ object Screens {
         }
     }
 
-    private fun feedbackCard(context: Context, run: QuizRun, useEmoji: Boolean): LinearLayout {
+    private fun feedbackCard(context: Context, run: QuizRun): LinearLayout {
         val q = run.question
         val correct: Country = q.correct
         val isRight = run.chosenIndex == q.answerIndex
@@ -361,7 +359,7 @@ object Screens {
         }
         row.addView(FrameLayout(context).apply {
             layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 56f), Ui.dp(context, 40f))
-            addView(Flags.view(context, correct.code, 30f, imageHeightDp = 28f, useEmoji = useEmoji))
+            addView(Flags.view(context, correct.code, 30f, imageHeightDp = 28f))
         })
         val names = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -502,7 +500,7 @@ object Screens {
         val myAnswer = when (mode) {
             GameMode.FLAG_TO_COUNTRY -> chosen?.ko ?: ""
             GameMode.COUNTRY_TO_FLAG -> chosen?.let { c ->
-                if (Flags.emojiSupported(context)) "${c.flagEmoji} ${c.ko}" else c.ko
+                if (Flags.canUseEmoji(context, c.code)) "${c.flagEmoji} ${c.ko}" else c.ko
             } ?: ""
             GameMode.FLAG_TO_CAPITAL -> chosen?.capitalKo ?: ""
         }

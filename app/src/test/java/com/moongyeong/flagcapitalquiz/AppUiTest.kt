@@ -97,6 +97,12 @@ class AppUiTest {
         val pngView = Flags.view(context, "fr", 40f)
         assertTrue(pngView is ImageView)
         assertNotNull((pngView as ImageView).drawable)
+
+        // 코소보(xk)는 ISO 정식 코드가 없어 글꼴에 플래그가 없을 수 있으니 늘 번들 PNG 를 쓴다.
+        Flags.emojiOverride = true
+        assertTrue(Flags.view(context, "fr", 40f) is TextView)
+        assertTrue(Flags.view(context, "xk", 40f) is ImageView)
+        assertNotNull((Flags.view(context, "xk", 40f) as ImageView).drawable)
     }
 
     @Test

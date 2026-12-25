@@ -50,6 +50,13 @@ object Flags {
         context.resources.getIdentifier("flag_$code", "drawable", context.packageName)
 
     /**
+     * 이 나라를 이모지로 그릴 수 있는지. 기기 글꼴에 국기 이모지가 있어야 하고,
+     * ISO 3166-1 에 정식 코드가 없는 코소보(`xk`)는 글꼴에 없을 수 있어 늘 번들 PNG 를 쓴다.
+     */
+    fun canUseEmoji(context: Context, code: String): Boolean =
+        code != "xk" && (emojiOverride ?: emojiSupported(context))
+
+    /**
      * 국기 하나를 그리는 View.
      * 이모지일 때는 [sizeSp] 크기의 글자, 그림일 때는 높이 [imageHeightDp] 의 이미지.
      * 부모가 FrameLayout 이면 가운데에 놓이도록 LayoutParams 를 맞춰 준다.
@@ -59,7 +66,7 @@ object Flags {
         code: String,
         sizeSp: Float,
         imageHeightDp: Float = sizeSp * 0.62f,
-        useEmoji: Boolean = emojiSupported(context)
+        useEmoji: Boolean = canUseEmoji(context, code)
     ): View = if (useEmoji) {
         TextView(context).apply {
             text = CountryBank.flagEmoji(code)
@@ -95,7 +102,7 @@ object Flags {
         sizeSp: Float,
         boxHeightDp: Float,
         imageHeightDp: Float = boxHeightDp * 0.72f,
-        useEmoji: Boolean = emojiSupported(context)
+        useEmoji: Boolean = canUseEmoji(context, code)
     ): FrameLayout = FrameLayout(context).apply {
         layoutParams = android.widget.LinearLayout.LayoutParams(
             android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
