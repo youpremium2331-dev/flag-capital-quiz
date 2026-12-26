@@ -10,6 +10,11 @@
   6. 위키데이터에서 받은 기준표(data/wikidata_reference.json)와 대조:
      의도적으로 다듬은 표기(아래 OVERRIDE 목록)를 뺀 나머지는 위키데이터 값과 같아야 함
   7. generated Countries.kt 가 countries.json 과 같은 내용인지 확인
+  8. v0.3.0 지구본:
+     - data/regions.json 이 197개국을 대륙 6개·세부 지역 22개에 빠짐없이 겹침 없이 나누는지
+     - generated GlobeRegions.kt 가 regions.json 과 같은 내용인지 확인
+     - 내장 지구본 경계(assets/globe/countries.json)가 197개국을 모두 담고, 라벨·고리 좌표가
+       범위 안이며 기타 육지(그린란드·남극 등) 레이어와 출처/라이선스 표시가 있는지
 """
 import json
 import pathlib
@@ -20,6 +25,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "countries.json"
 REF = ROOT / "data" / "wikidata_reference.json"
 FLAGS = ROOT / "app" / "src" / "main" / "res" / "drawable-nodpi"
+REGIONS = ROOT / "data" / "regions.json"
+GLOBE = ROOT / "app" / "src" / "main" / "assets" / "globe" / "countries.json"
 
 # 유엔 회원국 193개국 (ISO 3166-1 alpha-2, 소문자)
 UN_193 = """
@@ -51,6 +58,109 @@ def check(cond, msg):
 
 def norm(s):
     return " ".join(s.lower().replace("\u2019", "'").split())
+
+
+def check_regions(codes):
+    if not REGIONS.exists():
+        errors.append("missing data/regions.json")
+        return
+    try:
+        reg = json.loads(REGIONS.read_text(encoding="utf-8"))
+    except Exception as e:
+        errors.append("regions.json parse: %s" % e)
+        return
+    continents = reg.get("continents", [])
+    subs = reg.get("subregions", [])
+    check(len(continents) == 6, "regions: continent count %d" % len(continents))
+    check([c["id"] for c in continents] == ["europe", "asia", "north-america", "south-america", "africa", "oceania"],
+          "regions: continent ids/order")
+    check(len({c["color"] for c in continents}) == 6, "regions: continent colors not distinct")
+    cont_ids = {c["id"] for c in continents}
+    sub_ids = set()
+    seen = {}
+    for c in continents:
+        for k in ("ko", "en"):
+            check(bool(c.get(k)), "regions: continent %s empty %s" % (c.get("id"), k))
+        check(isinstance(c.get("center"), list) and len(c["center"]) == 2, "regions: continent %s center" % c.get("id"))
+        check(5 <= c.get("radius", 0) <= 70, "regions: continent %s radius" % c.get("id"))
+    for s in subs:
+        sid = s["id"]
+        check(sid not in sub_ids, "regions: duplicate subregion %s" % sid)
+        sub_ids.add(sid)
+        check(s.get("continent") in cont_ids, "regions: subregion %s bad continent" % sid)
+        check(bool(s.get("ko")) and bool(s.get("en")), "regions: subregion %s names" % sid)
+        check(isinstance(s.get("color"), str) and s["color"].startswith("#") and len(s["color"]) == 7,
+              "regions: subregion %s color" % sid)
+        check(bool(s.get("codes")), "regions: subregion %s empty" % sid)
+        for code in s.get("codes", []):
+            check(code in codes, "regions: unknown code %s in %s" % (code, sid))
+            if code in seen:
+                errors.append("regions: %s in two subregions (%s, %s)" % (code, seen[code], sid))
+            seen[code] = sid
+    missing = sorted(codes - set(seen))
+    check(not missing, "regions: codes not assigned %s" % missing)
+    for c in continents:
+        sub_colors = [s["color"] for s in subs if s["continent"] == c["id"]]
+        check(len(sub_colors) == len(set(sub_colors)), "regions: %s subregion colors overlap" % c["id"])
+    gen = subprocess.run([sys.executable, str(ROOT / "tools" / "gen_regions_kt.py")], capture_output=True, text=True)
+    if gen.returncode != 0:
+        errors.append("gen_regions_kt failed: %s" % gen.stderr.strip())
+    elif "unchanged" not in gen.stdout:
+        errors.append("GlobeRegions.kt was out of sync (regenerated)")
+
+
+def check_globe(codes):
+    if not GLOBE.exists():
+        errors.append("missing %s" % GLOBE)
+        return
+    try:
+        g = json.loads(GLOBE.read_text(encoding="utf-8"))
+    except Exception as e:
+        errors.append("globe countries.json parse: %s" % e)
+        return
+    meta = g.get("meta", {})
+    check("Natural Earth" in meta.get("source", ""), "globe: missing Natural Earth source in meta")
+    check("Public Domain" in meta.get("license", ""), "globe: missing license in meta")
+    check(bool(meta.get("sourceUrl")) and "v5.1.2" in meta.get("sourceUrl", ""), "globe: source URL/tag pin")
+    rows = g.get("countries", [])
+    check(len(rows) == 197, "globe: country count %d" % len(rows))
+    got = [r["c"] for r in rows]
+    check(len(set(got)) == len(got), "globe: duplicate codes")
+    check(set(got) == codes, "globe: code set differs: missing %s extra %s" % (
+        sorted(codes - set(got)), sorted(set(got) - codes)))
+    point_only = []
+    with_poly = 0
+    for r in rows:
+        c = r["c"]
+        lab = r.get("l")
+        check(isinstance(lab, list) and len(lab) == 2, "globe: %s label" % c)
+        if isinstance(lab, list) and len(lab) == 2:
+            check(-180 <= lab[0] <= 180 and -90 <= lab[1] <= 90, "globe: %s label range %s" % (c, lab))
+        rings = r.get("p", [])
+        if rings:
+            with_poly += 1
+        else:
+            point_only.append(c)
+        for ring in rings:
+            check(len(ring) >= 6 and len(ring) % 2 == 0, "globe: %s ring size" % c)
+            xs = ring[0::2]
+            ys = ring[1::2]
+            check(all(-18000 <= v <= 18000 for v in xs), "globe: %s lon out of range" % c)
+            check(all(-9000 <= v <= 9000 for v in ys), "globe: %s lat out of range" % c)
+            for i in range(len(xs) - 1):
+                check(abs(xs[i + 1] - xs[i]) <= 18000, "globe: %s antimeridian jump" % c)
+            # 고리 첫/끝이 아니라도 0.01° 정수라 점이 3개 이상이어야 한다
+            pts = set(zip(xs, ys))
+            check(len(pts) >= 3, "globe: %s ring has <3 distinct points" % c)
+    check(with_poly >= 190, "globe: polygon mapping %d/197" % with_poly)
+    check(len(point_only) <= 8, "globe: too many point-only countries %s" % point_only)
+    other = g.get("other", [])
+    check(len(other) >= 20, "globe: other land rings %d" % len(other))
+    other_lats = [v for ring in other for v in ring[1::2]]
+    check(any(v < -7000 for v in other_lats), "globe: Antarctica missing from other land")
+    check(GLOBE.stat().st_size < 600 * 1024, "globe: asset too large %.1f KB" % (GLOBE.stat().st_size / 1024.0))
+    print("globe: 197/197 mapped, %d with polygon, point-only %s, asset %.1f KB" % (
+        with_poly, point_only, GLOBE.stat().st_size / 1024.0))
 
 
 def main():
@@ -131,6 +241,10 @@ def main():
     elif "unchanged" not in gen.stdout:
         errors.append("Countries.kt was out of sync (regenerated)")
 
+    # 8. v0.3.0 지구본 지역·경계 데이터
+    check_regions(set(codes))
+    check_globe(set(codes))
+
     for w in warnings:
         print("WARN ", w)
     if errors:
@@ -138,7 +252,7 @@ def main():
             print("ERROR", e)
         print("FAILED: %d error(s)" % len(errors))
         return 1
-    print("OK: 197 countries, levels %s, flags %d, wikidata mismatches 0" % (
+    print("OK: 197 countries, levels %s, flags %d, wikidata mismatches 0, regions 6/22" % (
         [sum(1 for r in rows if r["level"] == lv) for lv in range(1, 7)], len(files)))
     return 0
 

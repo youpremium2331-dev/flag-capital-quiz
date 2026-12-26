@@ -11,13 +11,20 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import com.moongyeong.flagcapitalquiz.data.Country
 import com.moongyeong.flagcapitalquiz.data.CountryBank
+import com.moongyeong.flagcapitalquiz.data.GlobeRegions
 import com.moongyeong.flagcapitalquiz.data.ProgressStore
 import com.moongyeong.flagcapitalquiz.quiz.CollectionOrder
 import com.moongyeong.flagcapitalquiz.quiz.GameMode
+import com.moongyeong.flagcapitalquiz.quiz.GlobeQuestion
+import com.moongyeong.flagcapitalquiz.quiz.GlobeQuizEngine
+import com.moongyeong.flagcapitalquiz.quiz.GlobeQuizKind
+import com.moongyeong.flagcapitalquiz.quiz.GlobeQuizRun
 import com.moongyeong.flagcapitalquiz.quiz.QuizCollection
 import com.moongyeong.flagcapitalquiz.quiz.QuizEngine
 import com.moongyeong.flagcapitalquiz.quiz.QuizRun
 import com.moongyeong.flagcapitalquiz.ui.CodexScreens
+import com.moongyeong.flagcapitalquiz.ui.GlobeScreens
+import com.moongyeong.flagcapitalquiz.ui.GlobeView
 import com.moongyeong.flagcapitalquiz.ui.Screens
 import com.moongyeong.flagcapitalquiz.ui.Sfx
 import com.moongyeong.flagcapitalquiz.ui.StudyScreens
@@ -36,7 +43,9 @@ class MainActivity : ComponentActivity() {
     private enum class Screen {
         HOME, LEVEL, QUIZ, RESULT,
         FAVORITES, WRONG_NOTES, COLLECTION_SETUP,
-        CODEX, CODEX_DETAIL
+        CODEX, CODEX_DETAIL,
+        GLOBE_MENU, GLOBE_VIEW, GLOBE_CONTINENT_PICK, GLOBE_SUBREGION_PICK,
+        GLOBE_QUIZ, GLOBE_RESULT
     }
 
     private lateinit var content: FrameLayout
@@ -50,6 +59,13 @@ class MainActivity : ComponentActivity() {
     private var codexGrid: Boolean = false
     private var codexPage: Int = 0
     private var codexDetailCountry: Country? = null
+
+    // v0.3.0 지구본 상태(화면을 다시 그려도 카메라·퀴즈가 이어지도록 Activity 에 둔다)
+    private var globeLon: Float = GlobeView.DEFAULT_LON
+    private var globeLat: Float = GlobeView.DEFAULT_LAT
+    private var globeZoom: Float = 1f
+    private var globeScheme: GlobeView.ColorScheme = GlobeView.ColorScheme.CONTINENT
+    private var globeRun: GlobeQuizRun? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,6 +97,12 @@ class MainActivity : ComponentActivity() {
                     Screen.FAVORITES, Screen.WRONG_NOTES, Screen.CODEX -> showHome()
                     Screen.COLLECTION_SETUP -> showCollection(setupCollection)
                     Screen.CODEX_DETAIL -> showCodex()
+                    Screen.GLOBE_MENU -> showHome()
+                    Screen.GLOBE_VIEW -> showGlobeMenu()
+                    Screen.GLOBE_CONTINENT_PICK -> showGlobeMenu()
+                    Screen.GLOBE_SUBREGION_PICK -> showGlobeContinentPick()
+                    Screen.GLOBE_QUIZ -> leaveGlobeQuiz()
+                    Screen.GLOBE_RESULT -> leaveGlobeQuiz()
                 }
             }
         })
@@ -116,7 +138,8 @@ class MainActivity : ComponentActivity() {
                 wrongCount = store.wrongNotes.size,
                 onFavorites = { showFavorites() },
                 onWrongNotes = { showWrongNotes() },
-                onCodex = { showCodex() }
+                onCodex = { showCodex() },
+                onGlobe = { showGlobeMenu() }
             ) { selected ->
                 mode = selected
                 showLevel(selected)
@@ -364,5 +387,144 @@ class MainActivity : ComponentActivity() {
         val country = codexDetailCountry ?: return showCodex()
         screen = Screen.CODEX_DETAIL
         render(CodexScreens.detail(this, country) { showCodex() })
+    }
+
+    // ------------------------------------------------------------ 지구본 (v0.3.0)
+
+    private fun showGlobeMenu() {
+        screen = Screen.GLOBE_MENU
+        run = null
+        globeRun = null
+        render(
+            GlobeScreens.menu(
+                context = this,
+                onView = { showGlobeView() },
+                onRegionQuiz = { showGlobeContinentPick() },
+                onRandomQuiz = { startGlobeRandomQuiz() },
+                onBack = { showHome() }
+            )
+        )
+    }
+
+    private fun showGlobeView() {
+        screen = Screen.GLOBE_VIEW
+        run = null
+        render(
+            GlobeScreens.viewer(
+                context = this,
+                initialLon = globeLon,
+                initialLat = globeLat,
+                initialZoom = globeZoom,
+                initialScheme = globeScheme,
+                onCameraChanged = { lon, lat, zoom ->
+                    globeLon = lon
+                    globeLat = lat
+                    globeZoom = zoom
+                },
+                onBack = { showGlobeMenu() }
+            )
+        )
+    }
+
+    private fun showGlobeContinentPick() {
+        screen = Screen.GLOBE_CONTINENT_PICK
+        run = null
+        globeRun = null
+        render(
+            GlobeScreens.continentPick(
+                context = this,
+                onContinent = { cont -> showGlobeSubregionPick(cont.id) },
+                onBack = { showGlobeMenu() }
+            )
+        )
+    }
+
+    private fun showGlobeSubregionPick(continentId: String) {
+        val cont = GlobeRegions.continent(continentId) ?: return showGlobeContinentPick()
+        screen = Screen.GLOBE_SUBREGION_PICK
+        run = null
+        globeRun = null
+        render(
+            GlobeScreens.subregionPick(
+                context = this,
+                continent = cont,
+                onSubregion = { sub -> startGlobeRegionQuiz(sub.id) },
+                onBack = { showGlobeContinentPick() }
+            )
+        )
+    }
+
+    private fun startGlobeRegionQuiz(subregionId: String) {
+        globeRun = GlobeQuizEngine.buildRegionRun(subregionId, Random.Default)
+        showGlobeQuiz()
+    }
+
+    private fun startGlobeRandomQuiz() {
+        globeRun = GlobeQuizEngine.buildRandomRun(Random.Default)
+        showGlobeQuiz()
+    }
+
+    private fun showGlobeQuiz() {
+        val current = globeRun ?: return showGlobeMenu()
+        screen = Screen.GLOBE_QUIZ
+        render(
+            GlobeScreens.quiz(
+                context = this,
+                run = current,
+                combo = store.combo,
+                onChoose = { option -> handleGlobeChoose(current, option) },
+                onNext = {
+                    if (!current.advance()) showGlobeResult() else showGlobeQuiz()
+                },
+                onBack = { leaveGlobeQuiz() }
+            )
+        )
+    }
+
+    private fun handleGlobeChoose(current: GlobeQuizRun, option: Int) {
+        val correct = current.choose(option) ?: return
+        when (val q = current.question) {
+            is GlobeQuestion.CountryQ -> store.recordAnswer(q.country.code, correct, removeWrongOnCorrect = false)
+            is GlobeQuestion.ContinentQ -> store.recordCombo(correct)
+        }
+        if (correct) Sfx.correct() else Sfx.wrong()
+        showGlobeQuiz()
+    }
+
+    /** 퀴즈·결과에서 뒤로: 지역 퀴즈면 그 대륙의 세부 지역 선택으로, 랜덤 퀴즈면 지구본 메뉴로. */
+    private fun leaveGlobeQuiz() {
+        val current = globeRun
+        if (current != null && current.kind == GlobeQuizKind.REGION) {
+            val continentId = GlobeRegions.subregion(current.subregionId ?: "")?.continentId
+            if (continentId != null) {
+                showGlobeSubregionPick(continentId)
+                return
+            }
+        }
+        showGlobeMenu()
+    }
+
+    private fun showGlobeResult() {
+        val current = globeRun ?: return showGlobeMenu()
+        screen = Screen.GLOBE_RESULT
+        render(
+            GlobeScreens.result(
+                context = this,
+                run = current,
+                onRetry = {
+                    if (current.kind == GlobeQuizKind.REGION) startGlobeRegionQuiz(current.subregionId ?: "")
+                    else startGlobeRandomQuiz()
+                },
+                onChangeScope = {
+                    if (current.kind == GlobeQuizKind.REGION) {
+                        val cid = GlobeRegions.subregion(current.subregionId ?: "")?.continentId
+                        if (cid != null) showGlobeSubregionPick(cid) else showGlobeContinentPick()
+                    } else {
+                        showGlobeMenu()
+                    }
+                },
+                onHome = { showHome() }
+            )
+        )
     }
 }

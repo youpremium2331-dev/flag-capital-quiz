@@ -43,6 +43,13 @@ data class StudyState(
         } else {
             copy(combo = 0).withWrongNote(code)
         }
+
+    /**
+     * 나라가 아닌 문제(지구본 랜덤 퀴즈의 대륙 맞히기)의 정답/오답을 콤보에만 반영한다.
+     * 정답이면 +1, 오답일 때만 0으로 돌아간다. 오답 노트는 그대로 둔다.
+     */
+    fun recordCombo(correct: Boolean): StudyState =
+        if (correct) copy(combo = combo + 1) else copy(combo = 0)
 }
 
 /**
@@ -89,6 +96,13 @@ class ProgressStore(private val prefs: SharedPreferences) {
     /** 답 하나를 저장하고 새 콤보 값을 돌려준다. */
     fun recordAnswer(code: String, correct: Boolean, removeWrongOnCorrect: Boolean = false): Int {
         val next = state.recordAnswer(code, correct, removeWrongOnCorrect)
+        state = next
+        return next.combo
+    }
+
+    /** 대륙 맞히기처럼 나라 코드가 없는 문제의 정답/오답을 콤보에 반영하고 새 콤보 값을 돌려준다. */
+    fun recordCombo(correct: Boolean): Int {
+        val next = state.recordCombo(correct)
         state = next
         return next.combo
     }

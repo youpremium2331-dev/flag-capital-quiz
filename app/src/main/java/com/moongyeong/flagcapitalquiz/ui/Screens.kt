@@ -31,6 +31,7 @@ object Screens {
         onFavorites: () -> Unit = {},
         onWrongNotes: () -> Unit = {},
         onCodex: () -> Unit = {},
+        onGlobe: () -> Unit = {},
         onMode: (GameMode) -> Unit
     ): ScrollView = Ui.screen(context) { col ->
         col.addView(Ui.spacing(context, 14f))
@@ -70,8 +71,11 @@ object Screens {
             col.addView(Ui.spacing(context, 12f))
         }
 
+        // v0.3.0: 3D 지구본 메뉴
+        col.addView(globeCard(context, onGlobe))
+        col.addView(Ui.spacing(context, 16f))
+
         // 내 학습: 즐겨찾기 모음 · 오답 노트 · 도감
-        col.addView(Ui.spacing(context, 6f))
         col.addView(Ui.text(context, "내 학습", 16f, Ui.ACCENT, bold = true).apply {
             setPadding(0, 0, 0, Ui.dp(context, 10f))
         })
@@ -115,6 +119,42 @@ object Screens {
                 gravity = Gravity.CENTER
             ).apply { setPadding(0, Ui.dp(context, 12f), 0, 0) }
         )
+    }
+
+    /** 홈의 지구본 메뉴 카드(강조 테두리). */
+    private fun globeCard(context: Context, onClick: () -> Unit): LinearLayout {
+        val card = Ui.card(context, 16f, 15f).apply {
+            background = Ui.rounded(Ui.CARD, 16f, context, Ui.ACCENT, 1.5f)
+            isClickable = true
+            isFocusable = true
+            setOnClickListener {
+                Sfx.button()
+                onClick()
+            }
+        }
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        row.addView(
+            Ui.text(context, "🌍", 28f, Ui.TEXT, gravity = Gravity.CENTER).apply {
+                setPadding(0, 0, Ui.dp(context, 12f), 0)
+            }
+        )
+        val texts = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        texts.addView(Ui.text(context, "지구본", 19f, Ui.TEXT, bold = true))
+        texts.addView(
+            Ui.text(context, "지구본 돌리기 · 대륙·지역 퀴즈 · 랜덤 퀴즈", 12.5f, Ui.MUTED).apply {
+                setPadding(0, Ui.dp(context, 2f), 0, 0)
+            }
+        )
+        row.addView(texts)
+        row.addView(Ui.text(context, "›", 26f, Ui.MUTED, gravity = Gravity.CENTER))
+        card.addView(row)
+        return card
     }
 
     private fun studyCard(

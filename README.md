@@ -1,20 +1,84 @@
-# 국기수도퀴즈 (flag-capital-quiz) v0.2.1
+# 국기수도퀴즈 (flag-capital-quiz) v0.3.0
 
 안드로이드용 오프라인 국기·수도 4지선다 퀴즈 앱. 세계 **197개국**(유엔 회원국 193 + 바티칸·팔레스타인 옵서버 2 + 대만·코소보)을
-**6단계 난이도**로 나눠 세 가지 게임 모드로 푼다.
+**6단계 난이도**로 나눠 세 가지 게임 모드로 풀고, **3D 지구본**을 돌리고 확대하며 대륙·세부 지역 퀴즈도 풀 수 있다.
 
 - 패키지: `com.moongyeong.flagcapitalquiz`
 - 앱 이름: 국기수도퀴즈
-- minSdk 26 / compileSdk 35 / targetSdk 35, versionCode 3, versionName 0.2.1
-- v0.2.1: 30연속 정답 멘트 오타 수정(`훈륭해요!` → `훌륭해요!`), 기능 변화 없음
+- minSdk 26 / compileSdk 35 / targetSdk 35, versionCode 4, versionName 0.3.0
+- v0.3.0: **3D 지구본 메뉴**(자유 회전·확대/축소·줌 단계별 표기·대륙/세부 지역 색·탭 팝업·대륙·지역 퀴즈·랜덤 퀴즈) 추가
 - Kotlin + Android Views(프로그래매틱 UI), 인터넷·광고·계정·분석·권한 없음 (완전 오프라인)
 
-## v0.2.1 변경
+## v0.3.0에서 더해진 것
 
-- 30연속 정답 마일스톤 멘트의 오타 수정: `훈륭해요!` → **`훌륭해요!`** (v0.2.0에서 잘못 들어감)
-- 그 밖의 기능·데이터·화면은 v0.2.0과 동일
+### 🌍 지구본 메뉴
+- 홈에 **지구본** 카드 추가 → 지구본 메뉴: **지구본 둘러보기 · 대륙·지역 퀴즈 · 랜덤 퀴즈**
+- 같은 앱·같은 패키지의 새 메뉴이며, 기존 기능(3모드·6단계·즐겨찾기·오답 노트·콤보·도감·SFX·튀르키예 표기)은 그대로다.
 
-## v0.2.0에서 더해진 것
+### 🧭 지구본 둘러보기
+- 실제 3D 구체를 정사(orthographic) 투영으로 직접 그린다. 추가 라이브러리·인터넷 없이 `Canvas` + `Path`.
+- **한 손가락으로 자유 회전**(경도·위도), **두 손가락 핀치 확대/축소**, 오른쪽 **+ − ⟲** 버튼.
+- **줌 단계별 표기**
+  - 멀리서(`zoom < 1.9`) → **대륙 이름**
+  - 확대(`1.9 ≤ zoom < 3.4`) → **대륙 이름 + 나라 이름(국기 포함)**
+  - 더 확대(`zoom ≥ 3.4`) → **나라 이름 + 수도 이름(국기·대륙 이름 포함)**
+- **색 구분 전환**: `대륙 색` / `세부 지역 색` 칩.
+- 나라를 누르면 **국기와 이름만** 표시되는 카드 팝업(수도·메모·영어 이름 없음). 빈 곳을 누르면 닫힘.
+- 초소형 섬나라·도시국가는 점 마커로 표시하고 마커 근처를 눌러도 선택된다(31개국).
+  폴리곤이 0.01° 양자화에서 사라지는 5개국(모나코·몰디브·나우루·투발루·바티칸)은 점 마커만으로 그려진다.
+
+### 🧩 지구본 퀴즈 (두 진입 경로)
+1. **대륙 → 세부 지역 → 퀴즈**: 대륙(유럽·아시아·북아메리카·남아메리카·아프리카·오세아니아) 선택 →
+   해당 대륙이 확대된 지구본에서 세부 지역 색 구분 + 세부 지역 버튼 → 그 지역 나라가 색칠된 지구본에서
+   강조된 나라 이름을 4지선다로 맞히기(최대 10문제).
+2. **랜덤 퀴즈**: 대륙 **모양(실루엣)**만 보고 어느 대륙인지 6지선다로 맞히기 →
+   그 대륙 나라를 한 나라씩 색으로 강조하며 이름을 연속으로 맞히기(10문제). 한 판 = 대륙 1 + 나라 10 = 11문제.
+- 기존 **효과음 3종**(버튼·정답·오답), **연속 정답 콤보**(15 `대단해요!` · 30 `훌륭해요!` · 50 `천재신가요?`),
+  **오답 노트** 연동. 오답 노트에 쌓인 나라는 지구본 퀴즈에서 틀리면 추가되고, 맞혀도 자동 제거하지 않는다(모음 퀴즈 전용 규칙 유지).
+  랜덤 퀴즈의 대륙 문제는 콤보에만 반영된다.
+- 결과 화면: 점수, 틀린 문제 다시 보기(대륙/나라), 같은 범위 다시 풀기 · 범위 바꾸기 · 처음으로.
+
+### 🗺️ 지역 분류 (`data/regions.json`, UN M49 geoscheme)
+- 대륙 6개 · 세부 지역 22개. 197개국을 겹침·누락 없이 배정한다.
+
+| 대륙 | 국가 수 | 세부 지역 |
+| --- | --- | --- |
+| 유럽 | 45 | 북유럽 10 · 서유럽 9 · 동유럽 10 · 남유럽 16 |
+| 아시아 | 49 | 동아시아 6 · 동남아시아 11 · 남아시아 9 · 중앙아시아 5 · 서아시아 18 |
+| 북아메리카 | 23 | 북아메리카 2 · 중앙아메리카 8 · 카리브해 13 |
+| 남아메리카 | 12 | 남아메리카 12 |
+| 아프리카 | 54 | 북아프리카 6 · 서아프리카 16 · 중아프리카 9 · 동아프리카 18 · 남아프리카 5 |
+| 오세아니아 | 14 | 오스트레일리아·뉴질랜드 2 · 멜라네시아 4 · 미크로네시아 5 · 폴리네시아 3 |
+
+- 러시아는 UN geoscheme 대로 유럽(동유럽), 튀르키예·키프로스는 서아시아, 이집트는 북아프리카로 분류한다.
+- `data/regions.json` 이 원본이고 `tools/gen_regions_kt.py` 가
+  [`GlobeRegions.kt`](app/src/main/java/com/moongyeong/flagcapitalquiz/data/GlobeRegions.kt) 를 생성한다.
+
+### 📦 3D 지구본 경계 데이터
+- 원본: **Natural Earth 1:50m Admin 0 – Countries** (공개 도메인 / Public Domain, 태그 `v5.1.2` 고정)
+  - 저장소: https://github.com/nvkelso/natural-earth-vector — `geojson/ne_50m_admin_0_countries.geojson`
+  - 라이선스: https://www.naturalearthdata.com/about/terms-of-use/ (저작권 없음 · 자유 사용·수정·배포)
+- `tools/build_globe_data.py` 가 원본을 내려받아(없으면 `data/source/` 에 저장, git 제외) 변환한다.
+  - `ISO_A2_EH` 값으로 197개국과 맞춘다. 프랑스·노르웨이 등 `ISO_A2` 가 `-99` 인 나라도 들어 있다.
+  - 코드가 같은 조각(AU: Australia · Ashmore and Cartier Is. · Indian Ocean Ter.)은 면적이 가장 큰 조각을 쓴다.
+  - 코드가 없는 Natural Earth 조각은 Somaliland→소말리아(`so`), N. Cyprus→키프로스(`cy`), Siachen Glacier→인도(`in`)로 합친다(지도 구멍 방지).
+  - **매핑률 197 / 197 (100%)** — 폴리곤 보유 192개국, 점 마커만 5개국
+    (`mc` 모나코 · `mv` 몰디브 · `nr` 나우루 · `tv` 투발루 · `va` 바티칸).
+  - 폴리곤은 Douglas–Peucker(큰 고리 0.12° · 작은 고리 0.05° · 남극 0.25°)로 단순화하고 0.01° 정수로 양자화한다.
+  - 197개국에 없는 육지(그린란드·남극·서사하라·푸에르토리코 등)는 중립 색 '기타 육지' 레이어로 함께 넣는다.
+  - 출력: `app/src/main/assets/globe/countries.json` **약 206 KB** (17,189개 나라 점 + 기타 육지 1,205개 점)
+- 구현: [`GlobeView.kt`](app/src/main/java/com/moongyeong/flagcapitalquiz/ui/GlobeView.kt) — Android Views + 커스텀 Canvas.
+  Compose·GL 의존성은 추가하지 않았다. 투영·역투영·림 자르기·점 포함 판정은
+  [`GlobeMath.kt`](app/src/main/java/com/moongyeong/flagcapitalquiz/globe/GlobeMath.kt) 의 순수 Kotlin에 있다.
+- 지구본 화면: [`GlobeScreens.kt`](app/src/main/java/com/moongyeong/flagcapitalquiz/ui/GlobeScreens.kt),
+  데이터 로더: [`GlobeData.kt`](app/src/main/java/com/moongyeong/flagcapitalquiz/data/GlobeData.kt),
+  퀴즈 엔진: [`GlobeQuiz.kt`](app/src/main/java/com/moongyeong/flagcapitalquiz/quiz/GlobeQuiz.kt).
+
+## v0.2.1 변경 (그대로 유지)
+
+- 30연속 정답 마일스톤 멘트 오타 수정: `훈륭해요!` → **`훌륭해요!`**
+
+## v0.2.0에서 더해진 것 (그대로 유지)
 
 ### 🔔 효과음 (SFX)
 - **버튼 탭** `res/raw/sfx_button.wav` — `button4_soft_02` 원본 그대로
@@ -49,7 +113,6 @@
 
 ### 표기 수정
 - `tr` — **터키 / Turkey → 튀르키예 / Türkiye**, 메모 **`옛 명칭: 터키`** 추가.
-  `data/countries.json` 원본을 고쳐 `tools/gen_countries_kt.py` 로 `Countries.kt` 를 다시 생성했다.
 
 ## 게임 모드 3가지
 
@@ -77,8 +140,7 @@
 | 5단계 | 아주 어려움 | 30 | 안도라·부탄·피지·바누아투 등 |
 | 6단계 | 최고 난이도 | 47 | 투발루·나우루·세이셸·바티칸 |
 
-1단계 30개국은 기존 모닝콜에서 쓰던 목록 그대로다. 4·5·6단계에는 잘 알려진 나라가 일부 섞여 있을 수 있지만
-전체적으로 위로 갈수록 낯설어지도록 나눴다. 정확한 197개국 목록은 [`data/countries.json`](data/countries.json)에 있고
+1단계 30개국은 기존 모닝콜에서 쓰던 목록 그대로다. 정확한 197개국 목록은 [`data/countries.json`](data/countries.json)에 있고
 아래 "국가 목록"에도 단계별로 적어 두었다.
 
 ## 데이터와 정확성
@@ -87,10 +149,15 @@
   한국어/영어 나라 이름, 한국어/영어 수도, 참고 메모.
 - 위키데이터(2026-12-25 조회)의 나라·수도 한국어/영어 표기를 받아 내려 두고([`data/wikidata_reference.json`](data/wikidata_reference.json)),
   널리 쓰는 이름으로 다듬었다(중국·한국·북한·대만·튀르키예·호주·체코 등).
+- 지역 분류: [`data/regions.json`](data/regions.json) — UN M49 geoscheme 기반 대륙 6·세부 지역 22.
+- 지구본 경계: [`app/src/main/assets/globe/countries.json`](app/src/main/assets/globe/countries.json) — Natural Earth 1:50m(Public Domain) 변환본.
 - [`tools/verify_data.py`](tools/verify_data.py) 가 구조(197개국·단계별 인원·중복), 국기 PNG 197장, 위키데이터 대조,
-  Kotlin 생성 파일 동기화를 검사한다.
-- `tools/gen_countries_kt.py` 가 JSON → [`Countries.kt`](app/src/main/java/com/moongyeong/flagcapitalquiz/data/Countries.kt)
-  를 생성한다. 데이터를 고칠 때는 JSON을 고친 뒤 이 스크립트를 다시 돌린다.
+  Kotlin 생성 파일 동기화, 지역 분류(197개국 배정·색), 지구본 경계(197개국 매핑·좌표 범위·출처/라이선스)를 검사한다.
+- `tools/gen_countries_kt.py` 가 `countries.json` → [`Countries.kt`](app/src/main/java/com/moongyeong/flagcapitalquiz/data/Countries.kt),
+  `tools/gen_regions_kt.py` 가 `regions.json` → [`GlobeRegions.kt`](app/src/main/java/com/moongyeong/flagcapitalquiz/data/GlobeRegions.kt) 를 생성한다.
+  데이터를 고칠 때는 JSON을 고친 뒤 스크립트를 다시 돌린다.
+- `tools/build_globe_data.py` 가 Natural Earth 원본을 내려받아(없으면) `assets/globe/countries.json` 을 다시 만든다.
+  원본은 `data/source/` 에 받으며 git 에는 넣지 않는다.
 
 ### 표기가 갈리거나 수도가 여러 개인 나라 (앱 정답 화면에 한 줄 메모로 표시)
 
@@ -117,7 +184,7 @@
 - 기본은 **국기 이모지**(유니코드 지역지표 문자 2개, 예: 🇯🇵)다.
 - 앱을 시작할 때 `Paint.hasGlyph()` 로 기기 글꼴에 국기 이모지가 있는지 확인하고, 없으면 앱에 넣어 둔
   **국기 PNG**(`app/src/main/res/drawable-nodpi/flag_<code>.png`, 640px 폭, flagcdn.com)로 그린다.
-  도감 격자에는 160px 썸네일(`flag_thumb_<code>.png`)을 따로 쓴다.
+  도감 격자·지구본 라벨에는 160px 썸네일(`flag_thumb_<code>.png`)을 쓴다.
 - 정식 ISO 코드가 없는 코소보(`xk`)는 이모지가 글꼴에 없을 수 있어 늘 번들 PNG로 그린다.
 - 실제 기기에서 이모지가 어떻게 보이는지는 실기기 확인이 필요하다(README 아래 "확인 필요").
 
@@ -125,6 +192,7 @@
 
 - `ProgressStore` — SharedPreferences(`study_progress`)에 즐겨찾기(추가한 순서), 오답 노트(추가한 순서), 연속 정답 콤보를 저장한다.
 - 순수 규칙은 `StudyState`(`data/ProgressStore.kt`)에 있어 JVM 단위 테스트로 검사한다.
+- 지구본 보기의 마지막 카메라(경도·위도·배율)는 Activity 가 들고 있어 화면을 오가도 이어진다(앱을 끄면 초기 위치로).
 
 ## 빌드
 
@@ -133,24 +201,47 @@ export JAVA_HOME=/workspace/.android-env/jdk17
 export GRADLE_USER_HOME=/workspace/.gradle-home
 export PATH=$JAVA_HOME/bin:$PATH
 
+python3 tools/verify_data.py              # 데이터 검증(지역·지구본 경계 포함)
+python3 tools/build_globe_data.py         # (필요할 때) Natural Earth 내려받아 지구본 경계 다시 만들기
 ./gradlew --offline testDebugUnitTest     # 단위·UI(Robolectric)·스크린샷 테스트
 ./gradlew --offline assembleRelease       # 서명 릴리스 APK
-python3 tools/verify_data.py              # 데이터 검증
 ```
 
 - 서명: 저장소에 올리지 않은 `keystore/release.keystore` + `keystore/keystore.properties`(로컬 비밀).
   v0.1.0과 같은 키로 서명해 기존 설치 위에 덮어쓰기 업데이트가 된다.
 - 릴리스 APK: `app/build/outputs/apk/release/app-release.apk`
 
-## 테스트 (66건)
+## 테스트 (121건)
 
 - `CountryDataTest` (9) — 197개국·6단계 구성, 필드, 단계 안 중복, 국기 이모지 계산, 1단계 30개국, 197개국 코드 집합, 튀르키예 개명·옛 명칭 메모
 - `QuizEngineTest` (10) — 3모드×6단계 문제 생성(10문제, 중복 없음, 보기 4개, 같은 단계 오답), 채점, 틀린 문제, 시드 재현성
-- `StudyTest` (12) — 즐겨찾기 순서·중복, 오답 노트 누적·제거 규칙, 콤보 증가·초기화·15/30/50 멘트, 저장 인코딩,
-  모음 퀴즈(즐겨찾기 4개 이상/미만, 1개국, 순서대로/랜덤, 범위 라벨)
-- `AppUiTest` (Robolectric, 24) — 국기 197장 로드, 이모지/PNG 전환, 홈의 새 진입점, 문제 화면 콤보·별·마일스톤,
-  즐겨찾기 모음·오답 노트·모음 퀴즈 설정, 도감(필터·한 장씩·격자·상세), 별 확인 다이얼로그, 모음 퀴즈 Activity 흐름
-- `ScreenshotTest` (11) — 화면 PNG를 `docs/screens/` 에 저장(홈·퀴즈·결과 + v0.2.0 새 화면)
+- `StudyTest` (12) — 즐겨찾기 순서·중복, 오답 노트 누적·제거 규칙, 콤보 증가·초기화·15/30/50 멘트, 저장 인코딩, 모음 퀴즈
+- `AppUiTest` (Robolectric, 24) — 국기 197장 로드, 이모지/PNG 전환, 홈 진입점, 문제 화면 콤보·별·마일스톤, 즐겨찾기·오답 노트·모음 퀴즈, 도감, Activity 흐름
+- `ScreenshotTest` (11) — 기존 화면 PNG를 `docs/screens/` 에 저장
+- `GlobeRegionsTest` (6) — 대륙 6·세부 지역 22, 197개국 배정·인원, UN geoscheme 분류, 색 구분
+- `GlobeMathTest` (8) — 정사 투영·역투영 왕복, 가림선(림) 자르기·호 채우기, 점 포함 판정, 구면 각거리
+- `GlobeDataTest` (6) — 내장 경계 197/197 매핑, 폴리곤 192·점 마커 5개국, 고리 좌표·점 수, 기타 육지, 대륙 맞춤 배율
+- `GlobeQuizTest` (10) — 세부 지역 22개·대륙 6개 퀴즈 생성(보기 4개·같은 범위 오답), 랜덤 퀴즈 구조, 채점·오답 기록, 시드 재현성
+- `GlobeViewTest` (Robolectric, 7) — 탭 판정(중앙·바다·원반 밖), 초소형 마커 탭, 드래그 회전·줌 알림, 모든 모드 렌더링, 보기 화면 버튼·팝업(국기+이름만)·색 전환
+- `GlobeAppUiTest` (Robolectric, 6) — 홈 지구본 → 메뉴 → 보기(줌 단계·색·팝업·카메라 유지), 대륙 → 세부 지역 → 퀴즈 → 결과, 랜덤 퀴즈 11문제, 뒤로 가기
+- `GlobeScreenshotTest` (12) — 지구본 화면 PNG를 `docs/screens/` 에 저장(메뉴·원거리/중거리/근거리·팝업·대륙/세부 지역 선택·퀴즈·랜덤·결과)
+
+### 지구본 스크린샷 (`docs/screens/`)
+
+| 파일 | 화면 |
+| --- | --- |
+| `20-globe-menu.png` | 지구본 메뉴 |
+| `21-globe-view-far.png` | 보기 — 멀리서(대륙 이름) |
+| `22-globe-view-mid.png` | 보기 — 확대(대륙 + 나라 이름·국기) |
+| `23-globe-view-near.png` | 보기 — 더 확대(나라 + 수도 + 국기·대륙) |
+| `24-globe-view-subregion-colors.png` | 보기 — 세부 지역 색 구분 |
+| `25-globe-tap-popup.png` | 나라 탭 팝업(국기 + 이름만) |
+| `26-globe-continent-pick.png` | 대륙·지역 퀴즈 — 대륙 선택 |
+| `27-globe-subregion-pick.png`, `27b-globe-subregion-pick-oceania.png` | 세부 지역 선택(확대 지구본 + 세부 지역 색) |
+| `28-globe-quiz-country.png`, `29-globe-quiz-country-answer.png`, `29b-globe-quiz-wrong.png` | 지구본 퀴즈(문제·정답·오답) |
+| `30-globe-random-continent.png`, `31-globe-random-country.png` | 랜덤 퀴즈(대륙 모양 → 나라) |
+| `32-globe-quiz-result.png` | 지구본 퀴즈 결과 |
+| `33-globe-quiz-sea.png` | 동남아시아 퀴즈(작은 나라 강조) |
 
 ## 국가 목록 (단계별)
 
@@ -165,7 +256,10 @@ python3 tools/verify_data.py              # 데이터 검증
 
 ## 확인 필요 (실기기)
 
+- 지구본을 손가락으로 돌리고 두 손가락으로 확대할 때의 부드러움(프레임)과 터치 반응.
 - 국기 이모지가 실제 안드로이드 기기(경록님 폰)에서 어떻게 그려지는지 — 이모지가 지원되면 이모지로,
-  아니면 자동으로 번들 PNG로 그린다. 어느 쪽으로 그려지는지 실기기에서 확인이 필요하다.
+  아니면 자동으로 번들 PNG로 그린다. 지구본 라벨의 작은 국기(11~12dp)도 실기기에서 읽히는지 확인이 필요하다.
+- 줌 단계별 라벨(대륙/나라/수도)이 실제 화면 크기에서 겹치지 않고 잘 읽히는지, 라벨 글자 크기가 적절한지.
+- 소국 점 마커(지름 4~9dp)가 손가락으로 누르기 편한지.
 - 효과음 3종이 실기기에서 지연 없이, 적절한 크기로 들리는지(오답 소리는 원본의 55%로 줄인 파일).
 - 동작은 세로 고정(manifest). 오프라인이라 인터넷 연결 상태와 무관하게 동작한다.

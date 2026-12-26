@@ -1,0 +1,469 @@
+{
+ "source": "UN M49 geoscheme(Standard Country or Area Codes for Statistical Use) 기반 지역 분류",
+ "note": "대륙 6개 · 세부 지역 22개. 코드는 data/countries.json 과 같은 ISO 3166-1 alpha-2 소문자(코소보 xk 포함). center=[경도,위도], radius=대륙을 다 담는 각반지름(도).",
+ "continents": [
+  {
+   "id": "europe",
+   "ko": "유럽",
+   "en": "Europe",
+   "color": "#4F7DF0",
+   "center": [
+    15.0,
+    50.0
+   ],
+   "radius": 22.0
+  },
+  {
+   "id": "asia",
+   "ko": "아시아",
+   "en": "Asia",
+   "color": "#E89B3C",
+   "center": [
+    85.0,
+    35.0
+   ],
+   "radius": 42.0
+  },
+  {
+   "id": "north-america",
+   "ko": "북아메리카",
+   "en": "North America",
+   "color": "#8D6FE8",
+   "center": [
+    -100.0,
+    45.0
+   ],
+   "radius": 34.0
+  },
+  {
+   "id": "south-america",
+   "ko": "남아메리카",
+   "en": "South America",
+   "color": "#E2607F",
+   "center": [
+    -58.0,
+    -15.0
+   ],
+   "radius": 24.0
+  },
+  {
+   "id": "africa",
+   "ko": "아프리카",
+   "en": "Africa",
+   "color": "#46A56A",
+   "center": [
+    20.0,
+    3.0
+   ],
+   "radius": 34.0
+  },
+  {
+   "id": "oceania",
+   "ko": "오세아니아",
+   "en": "Oceania",
+   "color": "#32A9C4",
+   "center": [
+    134.0,
+    -25.0
+   ],
+   "radius": 34.0
+  }
+ ],
+ "subregions": [
+  {
+   "id": "northern-europe",
+   "continent": "europe",
+   "ko": "북유럽",
+   "en": "Northern Europe",
+   "color": "#5C93F2",
+   "codes": [
+    "dk",
+    "ee",
+    "fi",
+    "gb",
+    "ie",
+    "is",
+    "lt",
+    "lv",
+    "no",
+    "se"
+   ]
+  },
+  {
+   "id": "western-europe",
+   "continent": "europe",
+   "ko": "서유럽",
+   "en": "Western Europe",
+   "color": "#7C6BF2",
+   "codes": [
+    "at",
+    "be",
+    "ch",
+    "de",
+    "fr",
+    "li",
+    "lu",
+    "mc",
+    "nl"
+   ]
+  },
+  {
+   "id": "eastern-europe",
+   "continent": "europe",
+   "ko": "동유럽",
+   "en": "Eastern Europe",
+   "color": "#3E9BD6",
+   "codes": [
+    "bg",
+    "by",
+    "cz",
+    "hu",
+    "md",
+    "pl",
+    "ro",
+    "ru",
+    "sk",
+    "ua"
+   ]
+  },
+  {
+   "id": "southern-europe",
+   "continent": "europe",
+   "ko": "남유럽",
+   "en": "Southern Europe",
+   "color": "#4EB8C9",
+   "codes": [
+    "ad",
+    "al",
+    "ba",
+    "es",
+    "gr",
+    "hr",
+    "it",
+    "me",
+    "mk",
+    "mt",
+    "pt",
+    "rs",
+    "si",
+    "sm",
+    "va",
+    "xk"
+   ]
+  },
+  {
+   "id": "eastern-asia",
+   "continent": "asia",
+   "ko": "동아시아",
+   "en": "Eastern Asia",
+   "color": "#F5C542",
+   "codes": [
+    "cn",
+    "jp",
+    "kp",
+    "kr",
+    "mn",
+    "tw"
+   ]
+  },
+  {
+   "id": "south-eastern-asia",
+   "continent": "asia",
+   "ko": "동남아시아",
+   "en": "South-Eastern Asia",
+   "color": "#F08A3E",
+   "codes": [
+    "bn",
+    "id",
+    "kh",
+    "la",
+    "mm",
+    "my",
+    "ph",
+    "sg",
+    "th",
+    "tl",
+    "vn"
+   ]
+  },
+  {
+   "id": "southern-asia",
+   "continent": "asia",
+   "ko": "남아시아",
+   "en": "Southern Asia",
+   "color": "#E0603F",
+   "codes": [
+    "af",
+    "bd",
+    "bt",
+    "in",
+    "ir",
+    "lk",
+    "mv",
+    "np",
+    "pk"
+   ]
+  },
+  {
+   "id": "central-asia",
+   "continent": "asia",
+   "ko": "중앙아시아",
+   "en": "Central Asia",
+   "color": "#B99A5B",
+   "codes": [
+    "kg",
+    "kz",
+    "tj",
+    "tm",
+    "uz"
+   ]
+  },
+  {
+   "id": "western-asia",
+   "continent": "asia",
+   "ko": "서아시아",
+   "en": "Western Asia",
+   "color": "#E9A23B",
+   "codes": [
+    "ae",
+    "am",
+    "az",
+    "bh",
+    "cy",
+    "ge",
+    "il",
+    "iq",
+    "jo",
+    "kw",
+    "lb",
+    "om",
+    "ps",
+    "qa",
+    "sa",
+    "sy",
+    "tr",
+    "ye"
+   ]
+  },
+  {
+   "id": "northern-america",
+   "continent": "north-america",
+   "ko": "북아메리카",
+   "en": "Northern America",
+   "color": "#9B7BF0",
+   "codes": [
+    "ca",
+    "us"
+   ]
+  },
+  {
+   "id": "central-america",
+   "continent": "north-america",
+   "ko": "중앙아메리카",
+   "en": "Central America",
+   "color": "#B56BE0",
+   "codes": [
+    "bz",
+    "cr",
+    "gt",
+    "hn",
+    "mx",
+    "ni",
+    "pa",
+    "sv"
+   ]
+  },
+  {
+   "id": "caribbean",
+   "continent": "north-america",
+   "ko": "카리브해",
+   "en": "Caribbean",
+   "color": "#7D8BF2",
+   "codes": [
+    "ag",
+    "bb",
+    "bs",
+    "cu",
+    "dm",
+    "do",
+    "gd",
+    "ht",
+    "jm",
+    "kn",
+    "lc",
+    "tt",
+    "vc"
+   ]
+  },
+  {
+   "id": "south-america",
+   "continent": "south-america",
+   "ko": "남아메리카",
+   "en": "South America",
+   "color": "#E86A8A",
+   "codes": [
+    "ar",
+    "bo",
+    "br",
+    "cl",
+    "co",
+    "ec",
+    "gy",
+    "pe",
+    "py",
+    "sr",
+    "uy",
+    "ve"
+   ]
+  },
+  {
+   "id": "northern-africa",
+   "continent": "africa",
+   "ko": "북아프리카",
+   "en": "Northern Africa",
+   "color": "#57B36A",
+   "codes": [
+    "dz",
+    "eg",
+    "ly",
+    "ma",
+    "sd",
+    "tn"
+   ]
+  },
+  {
+   "id": "western-africa",
+   "continent": "africa",
+   "ko": "서아프리카",
+   "en": "Western Africa",
+   "color": "#3E9E5B",
+   "codes": [
+    "bf",
+    "bj",
+    "ci",
+    "cv",
+    "gh",
+    "gm",
+    "gn",
+    "gw",
+    "lr",
+    "ml",
+    "mr",
+    "ne",
+    "ng",
+    "sn",
+    "sl",
+    "tg"
+   ]
+  },
+  {
+   "id": "middle-africa",
+   "continent": "africa",
+   "ko": "중아프리카",
+   "en": "Middle Africa",
+   "color": "#2F8C6E",
+   "codes": [
+    "ao",
+    "cd",
+    "cf",
+    "cg",
+    "cm",
+    "ga",
+    "gq",
+    "st",
+    "td"
+   ]
+  },
+  {
+   "id": "eastern-africa",
+   "continent": "africa",
+   "ko": "동아프리카",
+   "en": "Eastern Africa",
+   "color": "#6FC46A",
+   "codes": [
+    "bi",
+    "dj",
+    "er",
+    "et",
+    "ke",
+    "km",
+    "mg",
+    "mu",
+    "mw",
+    "mz",
+    "rw",
+    "sc",
+    "so",
+    "ss",
+    "tz",
+    "ug",
+    "zm",
+    "zw"
+   ]
+  },
+  {
+   "id": "southern-africa",
+   "continent": "africa",
+   "ko": "남아프리카",
+   "en": "Southern Africa",
+   "color": "#8BBF4E",
+   "codes": [
+    "bw",
+    "ls",
+    "na",
+    "sz",
+    "za"
+   ]
+  },
+  {
+   "id": "australia-new-zealand",
+   "continent": "oceania",
+   "ko": "오스트레일리아·뉴질랜드",
+   "en": "Australia and New Zealand",
+   "color": "#3FB7D9",
+   "codes": [
+    "au",
+    "nz"
+   ]
+  },
+  {
+   "id": "melanesia",
+   "continent": "oceania",
+   "ko": "멜라네시아",
+   "en": "Melanesia",
+   "color": "#2FA7B5",
+   "codes": [
+    "fj",
+    "pg",
+    "sb",
+    "vu"
+   ]
+  },
+  {
+   "id": "micronesia",
+   "continent": "oceania",
+   "ko": "미크로네시아",
+   "en": "Micronesia",
+   "color": "#5CC9E0",
+   "codes": [
+    "fm",
+    "ki",
+    "mh",
+    "nr",
+    "pw"
+   ]
+  },
+  {
+   "id": "polynesia",
+   "continent": "oceania",
+   "ko": "폴리네시아",
+   "en": "Polynesia",
+   "color": "#48A8C9",
+   "codes": [
+    "to",
+    "tv",
+    "ws"
+   ]
+  }
+ ]
+}
