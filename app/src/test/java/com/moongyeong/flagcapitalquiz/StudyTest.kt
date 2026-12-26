@@ -86,7 +86,7 @@ class StudyTest {
     @Test
     fun comboMilestonesUseExactMessages() {
         assertEquals("대단해요!", Combo.milestoneMessage(15))
-        assertEquals("훈륭해요!", Combo.milestoneMessage(30))
+        assertEquals("훌륭해요!", Combo.milestoneMessage(30))
         assertEquals("천재신가요?", Combo.milestoneMessage(50))
         listOf(0, 1, 14, 16, 29, 31, 49, 51, 100).forEach { n ->
             assertNull("no milestone at $n", Combo.milestoneMessage(n))

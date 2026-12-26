@@ -397,7 +397,7 @@ class AppUiTest {
         assertEquals(1, starTaps)
 
         // 15 · 30 · 50연속 정확한 멘트
-        listOf(15 to "대단해요!", 30 to "훈륭해요!", 50 to "천재신가요?").forEach { (combo, msg) ->
+        listOf(15 to "대단해요!", 30 to "훌륭해요!", 50 to "천재신가요?").forEach { (combo, msg) ->
             val run = QuizRun(GameMode.FLAG_TO_COUNTRY, 1, listOf(q))
             run.choose(q.answerIndex)
             val t = texts(Screens.quiz(context, run, {}, {}, combo = combo))
@@ -409,7 +409,7 @@ class AppUiTest {
         run16.choose(q.answerIndex)
         val t16 = texts(Screens.quiz(context, run16, {}, {}, combo = 16))
         assertTrue(t16.contains("🔥 16연속 정답!"))
-        assertTrue(t16.none { it.contains("대단해요!") || it.contains("훈륭해요!") || it.contains("천재신가요?") })
+        assertTrue(t16.none { it.contains("대단해요!") || it.contains("훌륭해요!") || it.contains("천재신가요?") })
     }
 
     @Test

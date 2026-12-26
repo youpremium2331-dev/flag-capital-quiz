@@ -24,7 +24,7 @@ object Combo {
     /** 정확히 15·30·50연속일 때만 축하 멘트를 준다. 그 밖에는 null. */
     fun milestoneMessage(combo: Int): String? = when (combo) {
         MILESTONE_15 -> "대단해요!"
-        MILESTONE_30 -> "훈륭해요!"
+        MILESTONE_30 -> "훌륭해요!"
         MILESTONE_50 -> "천재신가요?"
         else -> null
     }
