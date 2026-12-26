@@ -89,14 +89,21 @@ def main():
         vals = [norm(r["capEn"]) for r in pool]
         check(len(vals) == len(set(vals)), "level %d duplicate capEn" % lv)
 
-    # 5. 국기 PNG
-    files = sorted(p.name for p in FLAGS.glob("flag_*.png"))
+    # 5. 국기 PNG (원본 640px) + 도감 격자용 썸네일 160px
+    files = sorted(p.name for p in FLAGS.glob("flag_*.png") if not p.name.startswith("flag_thumb_"))
     check(len(files) == 197, "flag png count %d" % len(files))
     for r in rows:
         p = FLAGS / ("flag_%s.png" % r["code"])
         check(p.exists() and p.stat().st_size > 100, "missing flag png %s" % r["code"])
     extra_png = set(f[5:-4] for f in files) - set(codes)
     check(not extra_png, "extra flag pngs %s" % sorted(extra_png))
+    thumbs = sorted(p.name for p in FLAGS.glob("flag_thumb_*.png"))
+    check(len(thumbs) == 197, "flag thumb count %d" % len(thumbs))
+    for r in rows:
+        p = FLAGS / ("flag_thumb_%s.png" % r["code"])
+        check(p.exists() and p.stat().st_size > 100, "missing flag thumb %s" % r["code"])
+    extra_thumbs = set(f[11:-4] for f in thumbs) - set(codes)
+    check(not extra_thumbs, "extra flag thumbs %s" % sorted(extra_thumbs))
 
     # 6. 위키데이터 대조
     for r in rows:
