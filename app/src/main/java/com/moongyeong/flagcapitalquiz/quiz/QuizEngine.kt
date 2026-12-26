@@ -84,6 +84,60 @@ object QuizEngine {
         check(distractors.size == OPTION_COUNT - 1) {
             "not enough distractors for ${target.code} in level ${target.level}"
         }
+        return questionFrom(target, distractors, random)
+    }
+
+    /**
+     * 즐겨찾기·오답 노트처럼 모아 둔 나라만으로 한 판을 만든다.
+     * - [order] 가 순서대로면 [targets] 에 담긴 순서 그대로, 랜덤이면 섞어서 낸다.
+     * - 한 판은 최대 [count]문제(모아 둔 나라가 그보다 적으면 전부).
+     * - 오답 보기는 먼저 [targets] 안에서 뽑고, 4개 미만이라 모자라면 [fallbackPool](전체 197개국)에서
+     *   같은 정답 표기가 겹치지 않는 나라로 채운다.
+     */
+    fun buildCollectionQuiz(
+        mode: GameMode,
+        targets: List<Country>,
+        order: CollectionOrder,
+        random: Random,
+        fallbackPool: List<Country> = CountryBank.countries,
+        count: Int = QUESTION_COUNT
+    ): List<Question> {
+        require(targets.isNotEmpty()) { "collection is empty" }
+        val ordered = when (order) {
+            CollectionOrder.SEQUENTIAL -> targets
+            CollectionOrder.RANDOM -> targets.shuffled(random)
+        }
+        return ordered
+            .take(minOf(count, ordered.size))
+            .map { buildCollectionQuestion(mode, it, targets, fallbackPool, random) }
+    }
+
+    /** 모아 둔 목록 [collection] 에서 오답 보기를 채우고, 모자라면 [fallbackPool] 에서 보충한다. */
+    fun buildCollectionQuestion(
+        mode: GameMode,
+        target: Country,
+        collection: List<Country>,
+        fallbackPool: List<Country>,
+        random: Random
+    ): Question {
+        val usedKeys = mutableSetOf(mode.answerKey(target))
+        val distractors = mutableListOf<Country>()
+        fun fillFrom(pool: List<Country>) {
+            for (c in pool.shuffled(random)) {
+                if (distractors.size >= OPTION_COUNT - 1) return
+                if (c.code == target.code) continue
+                if (usedKeys.add(mode.answerKey(c))) distractors += c
+            }
+        }
+        fillFrom(collection)
+        if (distractors.size < OPTION_COUNT - 1) fillFrom(fallbackPool)
+        check(distractors.size == OPTION_COUNT - 1) {
+            "not enough distractors for ${target.code} in collection"
+        }
+        return questionFrom(target, distractors, random)
+    }
+
+    private fun questionFrom(target: Country, distractors: List<Country>, random: Random): Question {
         val options = (listOf(target) + distractors).shuffled(random)
         return Question(
             country = target,
@@ -97,8 +151,13 @@ object QuizEngine {
 class QuizRun(
     val mode: GameMode,
     val level: Int,
-    val questions: List<Question>
+    val questions: List<Question>,
+    /** null 이면 난이도 퀴즈, 값이 있으면 즐겨찾기·오답 노트 퀴즈. */
+    val collection: QuizCollection? = null
 ) {
+    /** 문제 화면·결과 화면에 붙는 범위 이름. 난이도 퀴즈는 "3단계", 모음 퀴즈는 "즐겨찾기" 등. */
+    val scopeLabel: String get() = collection?.label ?: "${level}단계"
+
     private val chosen = IntArray(questions.size) { -1 }
 
     var current: Int = 0

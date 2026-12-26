@@ -54,7 +54,7 @@ object CountryBank {
         Country("ru", 1, "러시아", "Russia", "모스크바", "Moscow"),
         Country("se", 1, "스웨덴", "Sweden", "스톡홀름", "Stockholm"),
         Country("th", 1, "태국", "Thailand", "방콕", "Bangkok"),
-        Country("tr", 1, "터키", "Turkey", "앙카라", "Ankara"),
+        Country("tr", 1, "튀르키예", "Türkiye", "앙카라", "Ankara", note = "옛 명칭: 터키"),
         Country("us", 1, "미국", "United States", "워싱턴 D.C.", "Washington, D.C."),
         Country("vn", 1, "베트남", "Vietnam", "하노이", "Hanoi"),
         Country("ae", 2, "아랍에미리트", "United Arab Emirates", "아부다비", "Abu Dhabi"),

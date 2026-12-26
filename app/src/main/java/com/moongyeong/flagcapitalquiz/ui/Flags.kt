@@ -49,6 +49,10 @@ object Flags {
     fun resId(context: Context, code: String): Int =
         context.resources.getIdentifier("flag_$code", "drawable", context.packageName)
 
+    /** 도감 격자용 작은 국기 그림(160px 폭, `flag_thumb_<code>.png`). */
+    fun thumbResId(context: Context, code: String): Int =
+        context.resources.getIdentifier("flag_thumb_$code", "drawable", context.packageName)
+
     /**
      * 이 나라를 이모지로 그릴 수 있는지. 기기 글꼴에 국기 이모지가 있어야 하고,
      * ISO 3166-1 에 정식 코드가 없는 코소보(`xk`)는 글꼴에 없을 수 있어 늘 번들 PNG 를 쓴다.
@@ -85,6 +89,45 @@ object Flags {
         ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_CENTER
             val id = resId(context, code)
+            if (id != 0) setImageResource(id)
+            contentDescription = "국기"
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                Ui.dp(context, imageHeightDp),
+                Gravity.CENTER
+            )
+        }
+    }
+
+    /**
+     * 도감 격자처럼 작은 칸에 쓰는 국기 View. 이모지를 못 쓰면 160px 썸네일 PNG 로 그린다.
+     * 197장을 한 화면에 펼쳐도 메모리를 아끼도록 원본 640px 대신 썸네일을 읽는다.
+     */
+    fun thumb(
+        context: Context,
+        code: String,
+        sizeSp: Float,
+        imageHeightDp: Float = sizeSp * 0.62f,
+        useEmoji: Boolean = canUseEmoji(context, code)
+    ): View = if (useEmoji) {
+        TextView(context).apply {
+            text = CountryBank.flagEmoji(code)
+            textSize = sizeSp
+            setTextColor(Color.WHITE)
+            includeFontPadding = false
+            gravity = Gravity.CENTER
+            contentDescription = "국기"
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER
+            )
+        }
+    } else {
+        ImageView(context).apply {
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            val thumbId = thumbResId(context, code)
+            val id = if (thumbId != 0) thumbId else resId(context, code)
             if (id != 0) setImageResource(id)
             contentDescription = "국기"
             layoutParams = FrameLayout.LayoutParams(

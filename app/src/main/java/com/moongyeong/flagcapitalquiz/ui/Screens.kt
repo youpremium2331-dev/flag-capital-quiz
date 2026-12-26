@@ -12,18 +12,27 @@ import android.widget.TextView
 import com.moongyeong.flagcapitalquiz.data.Country
 import com.moongyeong.flagcapitalquiz.data.CountryBank
 import com.moongyeong.flagcapitalquiz.data.levelInfo
+import com.moongyeong.flagcapitalquiz.quiz.Combo
 import com.moongyeong.flagcapitalquiz.quiz.GameMode
 import com.moongyeong.flagcapitalquiz.quiz.Question
 import com.moongyeong.flagcapitalquiz.quiz.QuizRun
 
-/** 화면 4개(모드 선택 · 난이도 선택 · 문제 · 결과)를 코드로 그린다. */
+/** 난이도 퀴즈 화면(모드 선택 · 난이도 선택 · 문제 · 결과)을 코드로 그린다. */
 object Screens {
 
     private enum class OptionState { NORMAL, CORRECT, WRONG, DIMMED }
 
     // ------------------------------------------------------------ 모드 선택
 
-    fun home(context: Context, onMode: (GameMode) -> Unit): ScrollView = Ui.screen(context) { col ->
+    fun home(
+        context: Context,
+        favoriteCount: Int = 0,
+        wrongCount: Int = 0,
+        onFavorites: () -> Unit = {},
+        onWrongNotes: () -> Unit = {},
+        onCodex: () -> Unit = {},
+        onMode: (GameMode) -> Unit
+    ): ScrollView = Ui.screen(context) { col ->
         col.addView(Ui.spacing(context, 14f))
         col.addView(Ui.text(context, "국기·수도 퀴즈", 30f, Ui.TEXT, bold = true))
         col.addView(
@@ -61,6 +70,42 @@ object Screens {
             col.addView(Ui.spacing(context, 12f))
         }
 
+        // 내 학습: 즐겨찾기 모음 · 오답 노트 · 도감
+        col.addView(Ui.spacing(context, 6f))
+        col.addView(Ui.text(context, "내 학습", 16f, Ui.ACCENT, bold = true).apply {
+            setPadding(0, 0, 0, Ui.dp(context, 10f))
+        })
+        col.addView(
+            studyCard(
+                context,
+                icon = "⭐",
+                title = "즐겨찾기 모음",
+                subtitle = if (favoriteCount > 0) "저장한 나라 ${favoriteCount}개국" else "문제 화면의 ☆로 나라를 모아 보세요",
+                onClick = onFavorites
+            )
+        )
+        col.addView(Ui.spacing(context, 10f))
+        col.addView(
+            studyCard(
+                context,
+                icon = "📝",
+                title = "오답 노트",
+                subtitle = if (wrongCount > 0) "틀린 나라 ${wrongCount}개국" else "틀린 나라가 여기에 쌓여요",
+                onClick = onWrongNotes
+            )
+        )
+        col.addView(Ui.spacing(context, 10f))
+        col.addView(
+            studyCard(
+                context,
+                icon = "📖",
+                title = "도감",
+                subtitle = "197개국 국기·이름·수도를 한눈에",
+                onClick = onCodex
+            )
+        )
+        col.addView(Ui.spacing(context, 14f))
+
         col.addView(
             Ui.text(
                 context,
@@ -70,6 +115,46 @@ object Screens {
                 gravity = Gravity.CENTER
             ).apply { setPadding(0, Ui.dp(context, 12f), 0, 0) }
         )
+    }
+
+    private fun studyCard(
+        context: Context,
+        icon: String,
+        title: String,
+        subtitle: String,
+        onClick: () -> Unit
+    ): LinearLayout {
+        val card = Ui.card(context, 16f, 14f).apply {
+            isClickable = true
+            isFocusable = true
+            setOnClickListener {
+                Sfx.button()
+                onClick()
+            }
+        }
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        row.addView(
+            Ui.text(context, icon, 26f, Ui.TEXT, gravity = Gravity.CENTER).apply {
+                setPadding(0, 0, Ui.dp(context, 12f), 0)
+            }
+        )
+        val texts = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        texts.addView(Ui.text(context, title, 18f, Ui.TEXT, bold = true))
+        texts.addView(
+            Ui.text(context, subtitle, 13f, Ui.MUTED).apply {
+                setPadding(0, Ui.dp(context, 2f), 0, 0)
+            }
+        )
+        row.addView(texts)
+        row.addView(Ui.text(context, "›", 26f, Ui.MUTED, gravity = Gravity.CENTER))
+        card.addView(row)
+        return card
     }
 
     // ------------------------------------------------------------ 난이도 선택
@@ -143,7 +228,10 @@ object Screens {
         context: Context,
         run: QuizRun,
         onChoose: (Int) -> Unit,
-        onNext: () -> Unit
+        onNext: () -> Unit,
+        combo: Int = 0,
+        favorite: Boolean = false,
+        onFavorite: () -> Unit = {}
     ): ScrollView {
         val mode = run.mode
         val q = run.question
@@ -155,10 +243,42 @@ object Screens {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
             }
-            header.addView(Ui.text(context, "${mode.icon} ${mode.title} · ${run.level}단계", 13f, Ui.MUTED))
+            header.addView(Ui.text(context, "${mode.icon} ${mode.title} · ${run.scopeLabel}", 13f, Ui.MUTED))
             header.addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
             header.addView(Ui.text(context, "${run.current + 1} / ${run.total}", 14f, Ui.TEXT, bold = true))
+            // 우상단 즐겨찾기 별 버튼
+            header.addView(
+                Ui.text(context, if (favorite) "★" else "☆", 26f, if (favorite) Ui.ACCENT else Ui.MUTED, gravity = Gravity.CENTER).apply {
+                    contentDescription = "즐겨찾기"
+                    minWidth = Ui.dp(context, 42f)
+                    minHeight = Ui.dp(context, 42f)
+                    gravity = Gravity.CENTER
+                    setPadding(Ui.dp(context, 10f), 0, Ui.dp(context, 2f), 0)
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener {
+                        Sfx.button()
+                        onFavorite()
+                    }
+                }
+            )
             col.addView(header)
+            col.addView(Ui.spacing(context, 4f))
+
+            // 연속 정답 콤보
+            val comboRow = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+            comboRow.addView(
+                Ui.text(context, Combo.label(combo), 15f, if (combo > 0) Ui.ACCENT else Ui.MUTED, bold = combo > 0)
+            )
+            Combo.milestoneMessage(combo)?.let { msg ->
+                comboRow.addView(
+                    Ui.text(context, "  🎉 $msg", 15f, Ui.ACCENT, bold = true)
+                )
+            }
+            col.addView(comboRow)
             col.addView(Ui.spacing(context, 8f))
 
             // 진행 막대
@@ -236,7 +356,7 @@ object Screens {
             // 정답 표시
             if (answered) {
                 col.addView(Ui.spacing(context, 4f))
-                col.addView(feedbackCard(context, run))
+                col.addView(feedbackCard(context, run, combo))
                 col.addView(Ui.spacing(context, 14f))
                 col.addView(
                     Ui.actionButton(
@@ -330,7 +450,7 @@ object Screens {
         }
     }
 
-    private fun feedbackCard(context: Context, run: QuizRun): LinearLayout {
+    private fun feedbackCard(context: Context, run: QuizRun, combo: Int): LinearLayout {
         val q = run.question
         val correct: Country = q.correct
         val isRight = run.chosenIndex == q.answerIndex
@@ -342,6 +462,15 @@ object Screens {
                 if (isRight) Ui.OK else Ui.BORDER,
                 1.5f
             )
+        }
+        if (isRight) {
+            Combo.milestoneMessage(combo)?.let { msg ->
+                card.addView(
+                    Ui.text(context, "🎉 ${combo}연속 정답! $msg", 20f, Ui.ACCENT, bold = true, gravity = Gravity.CENTER).apply {
+                        setPadding(0, 0, 0, Ui.dp(context, 10f))
+                    }
+                )
+            }
         }
         card.addView(
             Ui.text(
@@ -394,10 +523,14 @@ object Screens {
         onHome: () -> Unit
     ): ScrollView = Ui.screen(context) { col ->
         col.addView(Ui.spacing(context, 10f))
-        val info = levelInfo(run.level)
+        val subtitle = if (run.collection == null) {
+            "${run.mode.icon} ${run.mode.title} · ${run.level}단계 ${levelInfo(run.level).name}"
+        } else {
+            "${run.mode.icon} ${run.mode.title} · ${run.scopeLabel}"
+        }
         col.addView(Ui.text(context, "결과", 14f, Ui.MUTED))
         col.addView(
-            Ui.text(context, "${run.mode.icon} ${run.mode.title} · ${run.level}단계 ${info.name}", 15f, Ui.TEXT, bold = true)
+            Ui.text(context, subtitle, 15f, Ui.TEXT, bold = true)
                 .apply { setPadding(0, Ui.dp(context, 4f), 0, Ui.dp(context, 14f)) }
         )
 
@@ -415,7 +548,12 @@ object Screens {
         col.addView(Ui.spacing(context, 14f))
 
         col.addView(
-            Ui.actionButton(context, "같은 단계 다시 하기", filled = true, onClick = onRetry).apply {
+            Ui.actionButton(
+                context,
+                if (run.collection == null) "같은 단계 다시 하기" else "같은 범위 다시 풀기",
+                filled = true,
+                onClick = onRetry
+            ).apply {
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -424,7 +562,11 @@ object Screens {
         )
         col.addView(Ui.spacing(context, 10f))
         col.addView(
-            Ui.actionButton(context, "난이도 바꾸기", onClick = onChangeLevel).apply {
+            Ui.actionButton(
+                context,
+                if (run.collection == null) "난이도 바꾸기" else "모드 바꾸기",
+                onClick = onChangeLevel
+            ).apply {
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT

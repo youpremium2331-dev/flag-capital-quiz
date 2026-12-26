@@ -65,7 +65,7 @@ class CountryDataTest {
     fun levelOneIsTheMorningCallThirty() {
         val expected = mapOf(
             "일본" to "도쿄", "중국" to "베이징", "인도" to "뉴델리", "태국" to "방콕",
-            "베트남" to "하노이", "터키" to "앙카라", "프랑스" to "파리", "영국" to "런던",
+            "베트남" to "하노이", "튀르키예" to "앙카라", "프랑스" to "파리", "영국" to "런던",
             "독일" to "베를린", "이탈리아" to "로마", "스페인" to "마드리드", "스위스" to "베른",
             "러시아" to "모스크바", "네덜란드" to "암스테르담", "벨기에" to "브뤼셀", "그리스" to "아테네",
             "포르투갈" to "리스본", "오스트리아" to "빈", "폴란드" to "바르샤바", "스웨덴" to "스톡홀름",
@@ -98,7 +98,7 @@ class CountryDataTest {
         val checks = mapOf(
             "jp" to ("일본" to "도쿄"), "kr" to ("한국" to "서울"), "kp" to ("북한" to "평양"),
             "tw" to ("대만" to "타이베이"), "cn" to ("중국" to "베이징"), "us" to ("미국" to "워싱턴 D.C."),
-            "ch" to ("스위스" to "베른"), "au" to ("호주" to "캔버라"), "tr" to ("터키" to "앙카라"),
+            "ch" to ("스위스" to "베른"), "au" to ("호주" to "캔버라"), "tr" to ("튀르키예" to "앙카라"),
             "xk" to ("코소보" to "프리슈티나"), "ps" to ("팔레스타인" to "라말라"),
             "va" to ("바티칸" to "바티칸"), "gq" to ("적도 기니" to "시우다드데라파스"),
             "za" to ("남아프리카공화국" to "프리토리아"), "lk" to ("스리랑카" to "스리자야와르데네푸라코테")
@@ -114,6 +114,18 @@ class CountryDataTest {
         assertEquals("North Korea", CountryBank.byCode.getValue("kp").en)
         assertEquals("Taiwan", CountryBank.byCode.getValue("tw").en)
         assertEquals("Kosovo", CountryBank.byCode.getValue("xk").en)
+        assertEquals("Türkiye", CountryBank.byCode.getValue("tr").en)
+    }
+
+    @Test
+    fun turkeyIsRenamedToTuirkiyeWithOldNameNote() {
+        val tr = CountryBank.byCode.getValue("tr")
+        assertEquals("튀르키예", tr.ko)
+        assertEquals("Türkiye", tr.en)
+        assertEquals("옛 명칭: 터키", tr.note)
+        // 옛 이름은 어느 나라의 이름·메모에도 남아 있지 않고, 메모로만 알려 준다.
+        assertTrue(CountryBank.countries.none { it.ko == "터키" })
+        assertTrue(CountryBank.countries.none { it.en == "Turkey" })
     }
 
     @Test

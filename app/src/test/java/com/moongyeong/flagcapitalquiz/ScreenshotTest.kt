@@ -8,11 +8,15 @@ import android.view.ViewGroup
 import android.widget.ScrollView
 import androidx.test.core.app.ApplicationProvider
 import com.moongyeong.flagcapitalquiz.data.CountryBank
+import com.moongyeong.flagcapitalquiz.quiz.CollectionOrder
 import com.moongyeong.flagcapitalquiz.quiz.GameMode
+import com.moongyeong.flagcapitalquiz.quiz.QuizCollection
 import com.moongyeong.flagcapitalquiz.quiz.QuizEngine
 import com.moongyeong.flagcapitalquiz.quiz.QuizRun
+import com.moongyeong.flagcapitalquiz.ui.CodexScreens
 import com.moongyeong.flagcapitalquiz.ui.Flags
 import com.moongyeong.flagcapitalquiz.ui.Screens
+import com.moongyeong.flagcapitalquiz.ui.StudyScreens
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -90,7 +94,7 @@ class ScreenshotTest {
     @Test
     fun captureHome() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        captureScroll(Screens.home(context) {}, "01-home.png")
+        captureScroll(Screens.home(context, favoriteCount = 3, wrongCount = 2) {}, "01-home.png")
     }
 
     @Test
@@ -140,5 +144,70 @@ class ScreenshotTest {
             if (i < 9) run.advance()
         }
         captureScroll(Screens.result(context, run, {}, {}, {}), "09-result.png")
+    }
+
+    // ------------------------------------------------------------ v0.2.0
+
+    @Test
+    fun captureFavorites() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val list = listOf("fr", "jp", "tr", "br").map { CountryBank.byCode.getValue(it) }
+        captureScroll(StudyScreens.favorites(context, list, {}, {}) {}, "10-favorites.png")
+        captureScroll(StudyScreens.favorites(context, emptyList(), {}, {}) {}, "10b-favorites-empty.png")
+    }
+
+    @Test
+    fun captureCollectionSetup() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        captureScroll(
+            StudyScreens.collectionSetup(
+                context, QuizCollection.FAVORITES, 6, CollectionOrder.RANDOM, {}, {}, {}
+            ),
+            "11-collection-setup.png"
+        )
+    }
+
+    @Test
+    fun captureWrongNotes() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val list = listOf("tr", "kr", "br").map { CountryBank.byCode.getValue(it) }
+        captureScroll(StudyScreens.wrongNotes(context, list, {}) {}, "12-wrong-notes.png")
+    }
+
+    @Test
+    fun captureCodex() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        // 튀르키예 쪽을 넘겨서 메모까지 한 화면에 담는다.
+        val trIndex = CountryBank.countries.indexOfFirst { it.code == "tr" }
+        captureScroll(
+            CodexScreens.codex(
+                context, CountryBank.countries, filter = 0, grid = false, page = trIndex,
+                onFilter = {}, onToggleView = {}, onPage = {}, onOpen = {}, onBack = {}
+            ),
+            "13-codex-pager.png"
+        )
+        captureScroll(
+            CodexScreens.codex(
+                context, CountryBank.level(1), filter = 1, grid = true, page = 0,
+                onFilter = {}, onToggleView = {}, onPage = {}, onOpen = {}, onBack = {}
+            ),
+            "14-codex-grid.png"
+        )
+        captureScroll(
+            CodexScreens.detail(context, CountryBank.byCode.getValue("tr")) {},
+            "15-codex-detail.png"
+        )
+    }
+
+    @Test
+    fun captureQuizWithComboMilestone() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val q = question(GameMode.FLAG_TO_COUNTRY, "fr", 4)
+        val run = QuizRun(GameMode.FLAG_TO_COUNTRY, 1, listOf(q))
+        run.choose(q.answerIndex)
+        captureScroll(
+            Screens.quiz(context, run, {}, {}, combo = 15, favorite = true),
+            "16-quiz-combo-15.png"
+        )
     }
 }

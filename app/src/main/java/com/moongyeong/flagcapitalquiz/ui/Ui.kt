@@ -88,8 +88,17 @@ object Ui {
             rounded(Color.TRANSPARENT, 14f, context, strokeColor = BORDER, strokeDp = 1.5f)
         isClickable = true
         isFocusable = true
-        setOnClickListener { onClick() }
+        setOnClickListener {
+            Sfx.button()
+            onClick()
+        }
     }
+
+    fun matchWidth(): LinearLayout.LayoutParams =
+        LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
 
     /** 스크롤되는 화면 전체. [fill] 이 세로로 꽉 차는 화면에서도 배경이 맞도록 한다. */
     fun screen(context: Context, fill: (LinearLayout) -> Unit): ScrollView = ScrollView(context).apply {
