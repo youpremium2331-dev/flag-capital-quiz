@@ -89,6 +89,81 @@ object GlobeMath {
         return acos(c.coerceIn(-1f, 1f)) * RAD_TO_DEG
     }
 
+    /** 경도 차(도)를 -180..180 으로 감는다(±180 은 -180 으로). */
+    fun wrapLonDelta(delta: Float): Float {
+        var v = delta
+        while (v > 180f) v -= 360f
+        while (v < -180f) v += 360f
+        return v
+    }
+
+    /** 경도(도)를 -180..180 으로 감는다. */
+    fun wrapLon(lon: Float): Float = wrapLonDelta(lon)
+
+    /**
+     * 평면 지도(정적원통/Equirectangular)용: 고리(경도·위도 도)를 경도 창 [left, right] 안으로 자른다.
+     * [lonOffset] 은 고리에 더할 경도 이동량(±360 의 배수)이다. 잘린 결과는 [out] 에
+     * `[lon, lat, lon, lat, ...]` 로 쓰고 점 개수를 돌려준다. 점이 3개 미만이면 0.
+     *
+     * 날짜변경선(±180°)을 지나는 고리는 창 경계에서 세로로 닫히므로 화면을 가로지르는
+     * 가로줄이 생기지 않는다. 남극 고리처럼 극점(±90°)을 따라 경도가 180→-180 으로
+     * 건너뛰는 변은 그대로 두어도 아래쪽 극선을 따라 자연스럽게 닫힌다.
+     * [out] 과 [tmp] 는 (고리 점 수 * 2 + 8) 이상의 크기여야 한다.
+     */
+    fun clipRingToLonWindow(
+        ring: FloatArray,
+        lonOffset: Float,
+        left: Float,
+        right: Float,
+        out: FloatArray,
+        tmp: FloatArray
+    ): Int {
+        if (ring.size < 6) return 0
+        val first = clipHalfPlane(ring, ring.size, lonOffset, left, true, tmp)
+        if (first < 6) return 0
+        val second = clipHalfPlane(tmp, first, 0f, right, false, out)
+        if (second < 6) return 0
+        return second / 2
+    }
+
+    /** 고리를 경도 반평면(x >= bound 또는 x <= bound)으로 자른다(Sutherland–Hodgman). */
+    private fun clipHalfPlane(
+        src: FloatArray,
+        count: Int,
+        xOffset: Float,
+        bound: Float,
+        keepGreater: Boolean,
+        dst: FloatArray
+    ): Int {
+        val n = count / 2
+        if (n < 3) return 0
+        var out = 0
+        var px = src[(n - 1) * 2] + xOffset
+        var py = src[(n - 1) * 2 + 1]
+        var prevIn = if (keepGreater) px >= bound else px <= bound
+        for (i in 0 until n) {
+            val cx = src[i * 2] + xOffset
+            val cy = src[i * 2 + 1]
+            val curIn = if (keepGreater) cx >= bound else cx <= bound
+            if (curIn != prevIn) {
+                // 한쪽은 안, 한쪽은 밖이므로 cx != px 가 보장된다.
+                val t = (bound - px) / (cx - px)
+                if (out + 2 <= dst.size) {
+                    dst[out++] = bound
+                    dst[out++] = py + (cy - py) * t
+                }
+            }
+            if (curIn && out + 2 <= dst.size) {
+                dst[out++] = cx
+                dst[out++] = cy
+            }
+            px = cx
+            py = cy
+            prevIn = curIn
+        }
+        return out
+    }
+
     /** 닫힌 고리 [lon,lat,lon,lat,...](도) 안에 점이 있는지(광선 교차). */
     fun pointInRing(lon: Float, lat: Float, ring: FloatArray): Boolean {
         var inside = false

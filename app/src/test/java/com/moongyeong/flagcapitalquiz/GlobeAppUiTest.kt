@@ -352,4 +352,63 @@ class GlobeAppUiTest {
         val t = texts(decor)
         assertTrue(t.any { it == "정답이에요! 🎉" || it == "아쉬워요! 정답은…" })
     }
+
+    @Test
+    fun activityViewerSwitchesToFlatMapAndRemembersMode() {
+        val a = launch()
+        val decor = a.window.decorView
+        clickText(decor, "지구본")
+        clickText(decor, "지구본 둘러보기")
+        layoutActivity(a)
+        var globe = allViews(decor).filterIsInstance<GlobeView>().single()
+        assertFalse(globe.flatMode)
+        assertTrue(texts(decor).contains("🌍 지구본"))
+
+        // 🌐 지구본 → 🗺️ 펼쳐보기
+        clickByDesc(decor, "보기 방식: 펼쳐보기")
+        globe = allViews(decor).filterIsInstance<GlobeView>().single()
+        assertTrue(globe.flatMode)
+        assertTrue(texts(decor).contains("🗺️ 펼쳐보기"))
+        assertTrue(texts(decor).contains("멀리서 · 대륙 이름"))
+
+        // 평면에서도 + − 버튼과 색 구분이 동작한다
+        val z0 = globe.zoom
+        clickByDesc(decor, "확대")
+        assertTrue("flat zoom in: ${globe.zoom}", globe.zoom > z0)
+        clickByDesc(decor, "색 구분: 세부 지역")
+        assertEquals(GlobeView.ColorScheme.SUBREGION, globe.colorScheme)
+
+        // 나라를 누르면 국기와 이름만 뜨는 카드 (확대 상태라 작은 점 마커에 가려지지 않는다)
+        layoutActivity(a)
+        val pos = globe.labelScreenPosition("in")!!
+        assertTrue("india visible in flat world: $pos", pos[2] > 0f && pos[0] in 0f..globe.width.toFloat())
+        tap(globe, pos[0], pos[1])
+        val card = allViews(decor).firstOrNull { it.contentDescription?.toString() == "나라 카드" }
+        assertNotNull("country popup card in flat mode", card)
+        assertEquals(View.VISIBLE, card!!.visibility)
+        val cardTexts = allViews(card).filterIsInstance<TextView>().map { it.text.toString() }
+        assertTrue("popup name: $cardTexts", cardTexts.contains("인도"))
+        assertFalse("popup has no capital", cardTexts.any { it.contains("뉴델리") || it.contains("New Delhi") })
+        clickByDesc(decor, "축소")
+
+        // 다른 화면에 갔다 돌아와도 펼쳐보기·카메라·색 구분 유지
+        val lon = globe.lon0
+        val zoom = globe.zoom
+        a.onBackPressedDispatcher.onBackPressed(); idle()
+        clickText(decor, "지구본 둘러보기")
+        layoutActivity(a)
+        globe = allViews(decor).filterIsInstance<GlobeView>().single()
+        assertTrue(globe.flatMode)
+        assertEquals(lon, globe.lon0, 0.01f)
+        assertEquals(zoom, globe.zoom, 0.001f)
+        assertEquals(GlobeView.ColorScheme.SUBREGION, globe.colorScheme)
+        layoutActivity(a)
+        assertEquals("camera kept after relayout", lon, globe.lon0, 0.01f)
+
+        // 다시 🌐 지구본으로
+        clickByDesc(decor, "보기 방식: 지구본")
+        globe = allViews(decor).filterIsInstance<GlobeView>().single()
+        assertFalse(globe.flatMode)
+        assertTrue(texts(decor).contains("🌍 지구본"))
+    }
 }

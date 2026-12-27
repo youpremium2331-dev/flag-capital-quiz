@@ -127,4 +127,75 @@ class GlobeMathTest {
         // 림을 따라 호 점들이 채워져야 한다
         assertTrue("limb arc points: $onLimb", onLimb >= 4)
     }
+
+    // ------------------------------------------------------------ v0.4.0 평면 지도(펼쳐보기)
+
+    @Test
+    fun wrapLonDeltaWrapsAcrossDateLine() {
+        assertEquals(-10f, GlobeMath.wrapLonDelta(350f), 0.001f)
+        assertEquals(10f, GlobeMath.wrapLonDelta(-350f), 0.001f)
+        assertEquals(170f, GlobeMath.wrapLonDelta(170f), 0.001f)
+        assertEquals(-170f, GlobeMath.wrapLonDelta(-170f), 0.001f)
+    }
+
+    @Test
+    fun clipRingToLonWindowKeepsInsideAndSplitsAtSeam() {
+        // 경도 160..200(날짜변경선을 넘는 연속 좌표) 고리
+        val ring = floatArrayOf(160f, 20f, 200f, 20f, 200f, 30f, 160f, 30f)
+        val out = FloatArray(64)
+        val tmp = FloatArray(64)
+
+        // 창 [0, 360](lon0 = 180) 에서는 160..200 그대로
+        val n = GlobeMath.clipRingToLonWindow(ring, 0f, 0f, 360f, out, tmp)
+        assertTrue("kept points: $n", n >= 4)
+        var minLon = 999f
+        var maxLon = -999f
+        for (i in 0 until n) {
+            val lon = out[i * 2]
+            assertTrue("in window: $lon", lon in -0.001f..360.001f)
+            minLon = minOf(minLon, lon)
+            maxLon = maxOf(maxLon, lon)
+        }
+        assertEquals(160f, minLon, 0.01f)
+        assertEquals(200f, maxLon, 0.01f)
+
+        // 창 [-180, 180] 에서는 180 에서 잘리고, -360 옮긴 복사본과 합쳐야 양쪽에 그려진다
+        val right = GlobeMath.clipRingToLonWindow(ring, 0f, -180f, 180f, out, tmp)
+        assertTrue("right piece: $right", right >= 3)
+        for (i in 0 until right) {
+            val lon = out[i * 2]
+            assertTrue("right inside: $lon", lon in 159.99f..180.001f)
+        }
+        val left = GlobeMath.clipRingToLonWindow(ring, -360f, -180f, 180f, out, tmp)
+        assertTrue("left piece: $left", left >= 3)
+        for (i in 0 until left) {
+            val lon = out[i * 2]
+            assertTrue("left inside: $lon", lon in -180.001f..-159.99f)
+        }
+    }
+
+    @Test
+    fun clipRingAtPoleEdgeStaysAtBottomWithoutCrossingLine() {
+        // 남극 고리처럼 극선(위도 -90)을 따라 180 → -180 을 건너뛰는 고리.
+        val ring = floatArrayOf(
+            -60f, -65f, 0f, -70f, 90f, -75f, 180f, -80f,
+            180f, -90f, -180f, -90f, -180f, -75f, -90f, -70f
+        )
+        val out = FloatArray(128)
+        val tmp = FloatArray(128)
+        val n = GlobeMath.clipRingToLonWindow(ring, 0f, -180f, 180f, out, tmp)
+        assertTrue("antarctica points: $n", n >= 6)
+        for (i in 0 until n) {
+            val lon = out[i * 2]
+            val lat = out[i * 2 + 1]
+            assertTrue("lon in window: $lon", lon in -180.001f..180.001f)
+            assertTrue("no line across the map: lat=$lat", lat <= -64.9f)
+            val j = (i + 1) % n
+            val dLon = abs(out[j * 2] - lon)
+            if (dLon > 180f) {
+                // 경도를 건너뛰는 변은 극선(위도 ±90)에서만 허용
+                assertTrue("jump only at pole: $lat, ${out[j * 2 + 1]}", lat <= -89.9f && out[j * 2 + 1] <= -89.9f)
+            }
+        }
+    }
 }

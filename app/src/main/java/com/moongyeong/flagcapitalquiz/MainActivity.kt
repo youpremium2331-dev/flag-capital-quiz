@@ -65,6 +65,7 @@ class MainActivity : ComponentActivity() {
     private var globeLat: Float = GlobeView.DEFAULT_LAT
     private var globeZoom: Float = 1f
     private var globeScheme: GlobeView.ColorScheme = GlobeView.ColorScheme.CONTINENT
+    private var globeFlat: Boolean = false
     private var globeRun: GlobeQuizRun? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -416,11 +417,14 @@ class MainActivity : ComponentActivity() {
                 initialLat = globeLat,
                 initialZoom = globeZoom,
                 initialScheme = globeScheme,
+                initialFlat = globeFlat,
                 onCameraChanged = { lon, lat, zoom ->
                     globeLon = lon
                     globeLat = lat
                     globeZoom = zoom
                 },
+                onModeChanged = { flat -> globeFlat = flat },
+                onSchemeChanged = { scheme -> globeScheme = scheme },
                 onBack = { showGlobeMenu() }
             )
         )

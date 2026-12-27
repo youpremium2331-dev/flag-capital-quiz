@@ -54,7 +54,7 @@ object GlobeScreens {
                 context,
                 icon = "🌍",
                 title = "지구본 둘러보기",
-                subtitle = "돌리기 · 확대/축소 · 대륙/나라/수도 이름 · 나라를 누르면 국기와 이름",
+                subtitle = "돌리기 · 확대/축소 · 🌐 지구본 ↔ 🗺️ 펼쳐보기 · 대륙/나라/수도 이름 · 나라를 누르면 국기와 이름",
                 accent = true,
                 onClick = onView
             )
@@ -142,7 +142,10 @@ object GlobeScreens {
         initialLat: Float,
         initialZoom: Float,
         initialScheme: GlobeView.ColorScheme = GlobeView.ColorScheme.CONTINENT,
+        initialFlat: Boolean = false,
         onCameraChanged: (Float, Float, Float) -> Unit = { _, _, _ -> },
+        onModeChanged: (Boolean) -> Unit = {},
+        onSchemeChanged: (GlobeView.ColorScheme) -> Unit = {},
         onBack: () -> Unit
     ): View {
         val root = LinearLayout(context).apply {
@@ -150,16 +153,44 @@ object GlobeScreens {
             setBackgroundColor(Ui.BG)
             setPadding(Ui.dp(context, 14f), Ui.dp(context, 6f), Ui.dp(context, 14f), Ui.dp(context, 10f))
         }
+        var flat = initialFlat
+        var switchMode: (Boolean) -> Unit = {}
+
         val topRow = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
         topRow.addView(StudyScreens.backLink(context, "← 지구본", onBack))
         topRow.addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
-        topRow.addView(Ui.text(context, "🌍 지구본", 20f, Ui.TEXT, bold = true))
+        val titleText = Ui.text(context, if (flat) "🗺️ 펼쳐보기" else "🌍 지구본", 20f, Ui.TEXT, bold = true)
+        topRow.addView(titleText)
         root.addView(topRow)
 
-        val levelText = Ui.text(context, "", 12f, Ui.ACCENT, bold = true)
+        // 보기 방식 토글: 🌐 지구본 ↔ 🗺️ 펼쳐보기(평면 세계 지도)
+        val modeRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val globeChip = segChip(context, "🌐 지구본", !flat, "보기 방식: 지구본") { switchMode(false) }
+        val flatChip = segChip(context, "🗺️ 펼쳐보기", flat, "보기 방식: 펼쳐보기") { switchMode(true) }
+        globeChip.setOnClickListener {
+            Sfx.button()
+            switchMode(false)
+        }
+        flatChip.setOnClickListener {
+            Sfx.button()
+            switchMode(true)
+        }
+        modeRow.addView(globeChip, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        modeRow.addView(View(context).apply { layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 8f), 1) })
+        modeRow.addView(flatChip, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        root.addView(modeRow, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+            topMargin = Ui.dp(context, 6f)
+        })
+
+        val levelText = Ui.text(context, "", 12f, Ui.ACCENT, bold = true).apply {
+            setPadding(0, Ui.dp(context, 6f), 0, 0)
+        }
         root.addView(levelText)
 
         // 지구본 + 덮이는 버튼/팝업
@@ -176,6 +207,7 @@ object GlobeScreens {
                 FrameLayout.LayoutParams.MATCH_PARENT
             )
             contentDescription = "지구본"
+            flatMode = initialFlat
             setCamera(initialLon, initialLat, initialZoom)
             colorScheme = initialScheme
         }
@@ -199,8 +231,9 @@ object GlobeScreens {
             layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 48f), Ui.dp(context, 8f))
         })
         controls.addView(zoomButton(context, "⟲", "처음 위치로") {
-            globe.setCamera(GlobeView.DEFAULT_LON, GlobeView.DEFAULT_LAT, 1f)
-            onCameraChanged(GlobeView.DEFAULT_LON, GlobeView.DEFAULT_LAT, 1f)
+            val resetLat = if (globe.flatMode) 0f else GlobeView.DEFAULT_LAT
+            globe.setCamera(GlobeView.DEFAULT_LON, resetLat, 1f)
+            onCameraChanged(globe.lon0, globe.lat0, globe.zoom)
         }, btnLp)
         holder.addView(controls)
 
@@ -244,7 +277,7 @@ object GlobeScreens {
         }
 
         fun updateLevel() {
-            levelText.text = when (GlobeView.tierFor(globe.zoom)) {
+            levelText.text = when (globe.currentTier()) {
                 GlobeView.LabelTier.FAR -> "멀리서 · 대륙 이름"
                 GlobeView.LabelTier.MID -> "확대 · 대륙 이름 + 나라 이름(국기)"
                 GlobeView.LabelTier.NEAR -> "더 확대 · 나라 이름 + 수도 이름(국기·대륙 포함)"
@@ -253,6 +286,36 @@ object GlobeScreens {
         globe.onCameraChanged = { lon, lat, z ->
             onCameraChanged(lon, lat, z)
             updateLevel()
+        }
+
+        val hintText = Ui.text(
+            context,
+            if (flat) "한 손가락으로 밀어 이동하고, 두 손가락(또는 + −)으로 확대·축소해요. 나라를 누르면 국기와 이름이 떠요."
+            else "한 손가락으로 돌리고, 두 손가락(또는 + −)으로 확대·축소해요. 나라를 누르면 국기와 이름이 떠요.",
+            11.5f,
+            Ui.MUTED,
+            gravity = Gravity.CENTER
+        ).apply { setPadding(0, Ui.dp(context, 6f), 0, 0) }
+
+        switchMode = { toFlat ->
+            if (toFlat != flat) {
+                flat = toFlat
+                globe.flatMode = toFlat
+                popup.visibility = View.GONE
+                titleText.text = if (toFlat) "🗺️ 펼쳐보기" else "🌍 지구본"
+                hintText.text = if (toFlat) {
+                    "한 손가락으로 밀어 이동하고, 두 손가락(또는 + −)으로 확대·축소해요. 나라를 누르면 국기와 이름이 떠요."
+                } else {
+                    "한 손가락으로 돌리고, 두 손가락(또는 + −)으로 확대·축소해요. 나라를 누르면 국기와 이름이 떠요."
+                }
+                styleSegChip(context, globeChip, !toFlat)
+                styleSegChip(context, flatChip, toFlat)
+                updateLevel()
+                onCameraChanged(globe.lon0, globe.lat0, globe.zoom)
+                onModeChanged(toFlat)
+            }
+            styleSegChip(context, globeChip, !flat)
+            styleSegChip(context, flatChip, flat)
         }
         updateLevel()
         root.addView(holder)
@@ -280,12 +343,14 @@ object GlobeScreens {
             scheme = GlobeView.ColorScheme.CONTINENT
             globe.colorScheme = scheme
             refreshChips()
+            onSchemeChanged(scheme)
         }
         subChip.setOnClickListener {
             Sfx.button()
             scheme = GlobeView.ColorScheme.SUBREGION
             globe.colorScheme = scheme
             refreshChips()
+            onSchemeChanged(scheme)
         }
         schemeRow.addView(contChip, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         schemeRow.addView(View(context).apply { layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 8f), 1) })
@@ -293,15 +358,7 @@ object GlobeScreens {
         root.addView(schemeRow, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
             topMargin = Ui.dp(context, 8f)
         })
-        root.addView(
-            Ui.text(
-                context,
-                "한 손가락으로 돌리고, 두 손가락(또는 + −)으로 확대·축소해요. 나라를 누르면 국기와 이름이 떠요.",
-                11.5f,
-                Ui.MUTED,
-                gravity = Gravity.CENTER
-            ).apply { setPadding(0, Ui.dp(context, 6f), 0, 0) }
-        )
+        root.addView(hintText)
         return root
     }
 

@@ -244,4 +244,120 @@ class GlobeScreenshotTest {
         val run = GlobeQuizEngine.buildRegionRun("south-eastern-asia", Random(9))
         captureScroll(GlobeScreens.quiz(context, run, combo = 0, onChoose = {}, onNext = {}, onBack = {}), "33-globe-quiz-sea.png")
     }
+
+    // ------------------------------------------------------------ v0.4.0 펼쳐보기(평면 지도)
+
+    @Test
+    fun captureFlatWorld() {
+        val view = GlobeScreens.viewer(
+            context,
+            initialLon = 80f,
+            initialLat = 0f,
+            initialZoom = 1f,
+            initialFlat = true,
+            onBack = {}
+        )
+        capture(view, "40-flat-world.png")
+    }
+
+    @Test
+    fun captureFlatWorldSubregion() {
+        val view = GlobeScreens.viewer(
+            context,
+            initialLon = 80f,
+            initialLat = 0f,
+            initialZoom = 1f,
+            initialScheme = GlobeView.ColorScheme.SUBREGION,
+            initialFlat = true,
+            onBack = {}
+        )
+        capture(view, "41-flat-world-subregion.png")
+    }
+
+    @Test
+    fun captureFlatEuropeNear() {
+        val view = GlobeScreens.viewer(
+            context,
+            initialLon = 12f,
+            initialLat = 50f,
+            initialZoom = 7f,
+            initialFlat = true,
+            onBack = {}
+        )
+        capture(view, "42-flat-europe-near.png")
+    }
+
+    @Test
+    fun captureFlatAsiaMidAndNear() {
+        val mid = GlobeScreens.viewer(
+            context,
+            initialLon = 100f,
+            initialLat = 25f,
+            initialZoom = 5f,
+            initialFlat = true,
+            onBack = {}
+        )
+        capture(mid, "43-flat-asia-near.png")
+
+        val worldMid = GlobeScreens.viewer(
+            context,
+            initialLon = 15f,
+            initialLat = 20f,
+            initialZoom = 2.3f,
+            initialFlat = true,
+            onBack = {}
+        )
+        capture(worldMid, "44-flat-world-mid.png")
+    }
+
+    @Test
+    fun captureFlatDateLine() {
+        val world = GlobeScreens.viewer(
+            context,
+            initialLon = 180f,
+            initialLat = 0f,
+            initialZoom = 1.6f,
+            initialFlat = true,
+            onBack = {}
+        )
+        capture(world, "45-flat-antimeridian.png")
+
+        val zoom = GlobeScreens.viewer(
+            context,
+            initialLon = 178f,
+            initialLat = 15f,
+            initialZoom = 5.5f,
+            initialFlat = true,
+            onBack = {}
+        )
+        capture(zoom, "46-flat-dateline-zoom.png")
+    }
+
+    @Test
+    fun captureFlatTapPopup() {
+        val view = GlobeScreens.viewer(
+            context,
+            initialLon = 12f,
+            initialLat = 50f,
+            initialZoom = 7f,
+            initialFlat = true,
+            onBack = {}
+        )
+        val w = 1080
+        val h = 2160
+        view.measure(
+            View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
+        )
+        view.layout(0, 0, w, h)
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+        val globe = findGlobe(view)!!
+        val pos = globe.labelScreenPosition("fr")!!
+        val loc = IntArray(2)
+        globe.getLocationInWindow(loc)
+        val rootLoc = IntArray(2)
+        view.getLocationInWindow(rootLoc)
+        tapAt(globe, pos[0] + (loc[0] - rootLoc[0]), pos[1] + (loc[1] - rootLoc[1]))
+        capture(view, "47-flat-tap-popup.png")
+    }
 }

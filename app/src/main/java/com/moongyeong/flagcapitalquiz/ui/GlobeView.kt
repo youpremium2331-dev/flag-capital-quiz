@@ -42,6 +42,13 @@ import kotlin.math.sin
  * - 색 구분: 대륙 색([ColorScheme.CONTINENT]) · 세부 지역 색([ColorScheme.SUBREGION]).
  * - 퀴즈: [highlightCode] 나라를 밝게 강조, [focusSubregionId]/[focusContinentId] 범위만 밝게,
  *   [silhouetteContinentId] 가 있으면 그 대륙 모양만 그린다(랜덤 퀴즈 첫 문제).
+ *
+ * v0.4.0:
+ * - [flatMode] = true 이면 같은 나라 경계 데이터를 정적원통(Equirectangular) 평면 지도로 펼쳐 그린다.
+ *   경도는 ±180° 를 넘어 끊김 없이 이어지고(고리를 창 밖으로 ±360° 옮겨 겹쳐 그림),
+ *   줌 1 에서 세계 전체가 화면 가로폭에 꽉 차며, 카메라(경도·위도·배율)와 색 구분을 그대로 공유한다.
+ * - 멀티터치(핀치)에서 손가락 하나를 떼는 순간의 카메라 튐을 막았다(활성 포인터 추적·기준점 재설정).
+ *   회전 감도는 위도와 무관하게 완만하고 일관되게 바뀐다(1/cos 을 0.45 바닥으로 부드럽게 제한).
  */
 class GlobeView(context: Context) : View(context) {
 
@@ -55,6 +62,12 @@ class GlobeView(context: Context) : View(context) {
         const val MAX_ZOOM = 8f
         const val FAR_ZOOM = 1.9f
         const val NEAR_ZOOM = 3.4f
+
+        /** 회전 감도 보정: 1 / (DRAG_LAT_FLOOR + (1 - DRAG_LAT_FLOOR) * cos(lat)). 0°에서 1배, 극 근처에서 약 2배. */
+        const val DRAG_LAT_FLOOR = 0.45f
+
+        /** 평면 지도에서 한 화면에 담는 경도 폭(도). zoom 1 이면 360° = 세계 전체. */
+        const val FLAT_LON_SPAN = 360f
 
         // 바다·육지 색
         val OCEAN_CENTER = 0xFF3B7CC7.toInt()
@@ -91,7 +104,19 @@ class GlobeView(context: Context) : View(context) {
     var lat0: Float = DEFAULT_LAT
     var zoom: Float = MIN_ZOOM
         set(value) {
-            field = value.coerceIn(MIN_ZOOM, MAX_ZOOM)
+            val clamped = value.coerceIn(MIN_ZOOM, MAX_ZOOM)
+            if (field == clamped) return
+            field = clamped
+            if (flatMode) lat0 = clampFlatLat(lat0)
+            invalidate()
+        }
+
+    /** true 면 3D 지구본 대신 펼쳐진 평면 세계 지도(정적원통)로 그린다. 카메라·색 구분은 그대로 공유한다. */
+    var flatMode: Boolean = false
+        set(value) {
+            if (field == value) return
+            field = value
+            lat0 = if (value) clampFlatLat(lat0) else lat0.coerceIn(-85f, 85f)
             invalidate()
         }
 
@@ -138,6 +163,10 @@ class GlobeView(context: Context) : View(context) {
     private val fillColors = ArrayList<Int>()
     private var catList = IntArray(0)
     private var otherPaths = ArrayList<Path>()
+    /** 나라별 고리 경도 경계: [ring0.min, ring0.max, ring1.min, ring1.max, ...] */
+    private var countryRingBounds: Array<FloatArray> = emptyArray()
+    /** 197개국 밖 육지 고리 경계: [min0, max0, min1, max1, ...] */
+    private var otherRingBounds: FloatArray = FloatArray(0)
 
     private var oceanPaint: Paint? = null
     private var oceanGradR = -1f
@@ -179,8 +208,8 @@ class GlobeView(context: Context) : View(context) {
 
     fun setCamera(lon: Float, lat: Float, zoomValue: Float, notify: Boolean = false) {
         lon0 = wrapLon(lon)
-        lat0 = lat.coerceIn(-85f, 85f)
         zoom = zoomValue
+        lat0 = if (flatMode) clampFlatLat(lat) else lat.coerceIn(-85f, 85f)
         if (notify) onCameraChanged?.invoke(lon0, lat0, this.zoom)
         invalidate()
     }
@@ -203,8 +232,43 @@ class GlobeView(context: Context) : View(context) {
         return v
     }
 
+    /** 평면 지도 배율: 경도 1도가 화면에서 차지하는 픽셀. zoom 1 이면 360° 가 화면 가로폭과 같다. */
+    private fun flatPxPerDeg(): Float = width.toFloat() / FLAT_LON_SPAN * zoom
+
+    /**
+     * 평면 지도에서 세로 가운데 위도의 허용 범위(도).
+     * 확대했을 때는 화면이 위도 [-90, 90] 밖으로 나가지 않게 하고,
+     * 축소해 세계 전체가 세로로 다 들어올 때는 지도가 화면 안에 머물도록 잡는다.
+     */
+    private fun flatLatLimit(): Float {
+        val w = width.toFloat()
+        val h = height.toFloat()
+        if (w <= 0f || h <= 0f) return 85f
+        val px = w / FLAT_LON_SPAN * zoom
+        if (px <= 0f) return 85f
+        val halfVisibleLat = (h / 2f) / px
+        return kotlin.math.abs(halfVisibleLat - 90f).coerceAtMost(85f)
+    }
+
+    private fun clampFlatLat(lat: Float): Float {
+        val limit = flatLatLimit()
+        return lat.coerceIn(-limit, limit)
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        // 크기가 바뀌어도 카메라는 그대로 둔다. 평면 지도에서만 위도 범위를 다시 맞춘다.
+        if (flatMode && width > 0 && height > 0) {
+            lat0 = clampFlatLat(lat0)
+        }
+    }
+
+    /** 현재 보기 방식에 맞는 라벨 단계. */
+    fun currentTier(): LabelTier = tierFor(zoom)
+
     // ------------------------------------------------------------ 터치
 
+    private var activePointerId = MotionEvent.INVALID_POINTER_ID
     private var downX = 0f
     private var downY = 0f
     private var lastX = 0f
@@ -231,43 +295,89 @@ class GlobeView(context: Context) : View(context) {
                 scaling = false
             }
         }
-    )
+    ).apply {
+        // 두 번 탭한 채 끄는 '빠른 확대'는 나라를 연달아 누를 때 카메라를 예고 없이 움직이므로 끈다.
+        isQuickScaleEnabled = false
+    }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         scaleDetector.onTouchEvent(event)
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
+                activePointerId = event.getPointerId(0)
                 downX = event.x
                 downY = event.y
                 lastX = event.x
                 lastY = event.y
                 moved = false
+                scaling = false
             }
-            MotionEvent.ACTION_POINTER_DOWN -> moved = true
-            MotionEvent.ACTION_MOVE -> {
-                if (event.pointerCount == 1 && !scaling && !scaleDetector.isInProgress) {
-                    val dx = event.x - lastX
-                    val dy = event.y - lastY
-                    if (hypot(event.x - downX, event.y - downY) > touchSlop) moved = true
-                    rotateBy(dx, dy)
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                // 두 손가락 이상이면 핀치 확대·축소만 한다(회전하지 않는다).
+                moved = true
+                val idx = event.actionIndex
+                if (idx >= 0 && idx < event.pointerCount) {
+                    activePointerId = event.getPointerId(idx)
+                    lastX = event.getX(idx)
+                    lastY = event.getY(idx)
                 }
-                lastX = event.x
-                lastY = event.y
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val idx = event.findPointerIndex(activePointerId)
+                if (idx < 0) return true
+                val x = event.getX(idx)
+                val y = event.getY(idx)
+                if (event.pointerCount == 1 && !scaling && !scaleDetector.isInProgress) {
+                    val dist = hypot(x - downX, y - downY)
+                    if (!moved && dist > touchSlop) moved = true
+                    if (moved) rotateBy(x - lastX, y - lastY)
+                    lastX = x
+                    lastY = y
+                } else {
+                    // 멀티터치 중: 다음 한 손가락 전환의 기준점이 되도록 현재 좌표를 계속 맞춰 둔다.
+                    lastX = x
+                    lastY = y
+                }
             }
             MotionEvent.ACTION_POINTER_UP -> {
-                // 두 손가락 중 하나가 떨어져도 남은 손가락으로 튀지 않게 기준점을 다시 잡는다.
-                lastX = event.x
-                lastY = event.y
+                val liftedIndex = event.actionIndex
+                if (liftedIndex < 0 || liftedIndex >= event.pointerCount) return true
+                val liftedId = event.getPointerId(liftedIndex)
+                if (liftedId == activePointerId) {
+                    // 활성 포인터가 떨어졌으면 남은 다른 포인터를 새 기준으로 삼는다.
+                    val newIndex = if (liftedIndex == 0) 1 else 0
+                    if (newIndex < event.pointerCount) {
+                        activePointerId = event.getPointerId(newIndex)
+                        lastX = event.getX(newIndex)
+                        lastY = event.getY(newIndex)
+                    } else {
+                        activePointerId = MotionEvent.INVALID_POINTER_ID
+                    }
+                } else {
+                    val idx = event.findPointerIndex(activePointerId)
+                    if (idx >= 0) {
+                        lastX = event.getX(idx)
+                        lastY = event.getY(idx)
+                    }
+                }
+                moved = true
             }
             MotionEvent.ACTION_UP -> {
-                if (!moved) {
+                val idx = event.findPointerIndex(activePointerId)
+                if (!moved && idx >= 0) {
                     performClick()
-                    val code = countryAtScreen(event.x, event.y)
+                    val code = countryAtScreen(event.getX(idx), event.getY(idx))
                     onCountryTapped?.invoke(code)
                 }
+                activePointerId = MotionEvent.INVALID_POINTER_ID
+                moved = false
             }
-            MotionEvent.ACTION_CANCEL -> moved = false
+            MotionEvent.ACTION_CANCEL -> {
+                activePointerId = MotionEvent.INVALID_POINTER_ID
+                moved = false
+                scaling = false
+            }
         }
         return true
     }
@@ -278,13 +388,25 @@ class GlobeView(context: Context) : View(context) {
     }
 
     private fun rotateBy(dx: Float, dy: Float) {
+        if (dx == 0f && dy == 0f) return
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
+        if (flatMode) {
+            val px = flatPxPerDeg()
+            if (px <= 0f) return
+            lon0 = wrapLon(lon0 - dx / px)
+            lat0 = clampFlatLat(lat0 + dy / px)
+            onCameraChanged?.invoke(lon0, lat0, zoom)
+            invalidate()
+            return
+        }
         val radius = min(w, h) * 0.46f * zoom
         if (radius <= 0f) return
-        val cosLat = cos(lat0 * GlobeMath.DEG_TO_RAD).coerceAtLeast(0.25f)
-        lon0 = wrapLon(lon0 - dx / radius * GlobeMath.RAD_TO_DEG / cosLat)
+        // 위도가 높을수록 경도 회전이 급해지던 1/cos(바닥 0.25 → 최대 4배)을 없애고
+        // 0°에서 1배, 극 근처에서도 약 2배를 넘지 않도록 부드럽게 눌러 감도를 일관되게 한다.
+        val lonFactor = 1f / (DRAG_LAT_FLOOR + (1f - DRAG_LAT_FLOOR) * cos(lat0 * GlobeMath.DEG_TO_RAD))
+        lon0 = wrapLon(lon0 - dx / radius * GlobeMath.RAD_TO_DEG * lonFactor)
         lat0 = (lat0 + dy / radius * GlobeMath.RAD_TO_DEG).coerceIn(-85f, 85f)
         onCameraChanged?.invoke(lon0, lat0, zoom)
         invalidate()
@@ -294,16 +416,30 @@ class GlobeView(context: Context) : View(context) {
 
     private fun radiusPx(): Float = min(width, height) * 0.46f * zoom
 
-    /** 나라 라벨 기준점의 화면 위치 [x, y, z]. z < 0 이면 지구 뒤쪽. */
+    /** 나라 라벨 기준점의 화면 위치 [x, y, z]. 지구본에서 z < 0 이면 지구 뒤쪽, 평면에서는 보이면 1. */
     fun labelScreenPosition(code: String): FloatArray? {
         val map = mapRef ?: GlobeData.get(context)
         val c = map.country(code) ?: return null
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return null
+        if (flatMode) {
+            val p = flatScreenPosition(c.labelLon, c.labelLat, w, h)
+            val z = if (c.labelLat >= -90f && c.labelLat <= 90f) 1f else -1f
+            return floatArrayOf(p[0], p[1], z)
+        }
         val r = radiusPx()
         GlobeMath.project(c.labelLon, c.labelLat, lon0, lat0, viewVec)
         return floatArrayOf(w / 2f + r * viewVec[0], h / 2f - r * viewVec[1], viewVec[2])
+    }
+
+    /** 평면 지도에서 경도·위도를 화면 좌표 [x, y] 로. */
+    private fun flatScreenPosition(lon: Float, lat: Float, w: Float, h: Float): FloatArray {
+        val px = w / FLAT_LON_SPAN * zoom
+        val dLon = GlobeMath.wrapLonDelta(lon - lon0)
+        val x = w / 2f + dLon * px
+        val y = h / 2f - (lat - lat0) * px
+        return floatArrayOf(x, y)
     }
 
     /** 화면 좌표 [x],[y] 에 있는 나라 코드. 없으면 null. */
@@ -314,23 +450,42 @@ class GlobeView(context: Context) : View(context) {
         val cx = w / 2f
         val cy = h / 2f
         val r = radiusPx()
-        val nx = (x - cx) / r
-        val ny = -(y - cy) / r
-        if (nx * nx + ny * ny > 1f) return null
         val map = mapRef ?: GlobeData.get(context)
-        if (!GlobeMath.unproject(nx, ny, lon0, lat0, geoVec)) return null
-        val lon = geoVec[0]
-        val lat = geoVec[1]
+        var lon: Float
+        var lat: Float
+        if (flatMode) {
+            val px = w / FLAT_LON_SPAN * zoom
+            if (px <= 0f) return null
+            lon = wrapLon(lon0 + (x - cx) / px)
+            lat = lat0 - (y - cy) / px
+            // 지도 띠(위도 ±90°) 밖은 바다가 아니라 지도 밖 → 선택 없음
+            if (lat < -90f || lat > 90f) return null
+        } else {
+            val nx = (x - cx) / r
+            val ny = -(y - cy) / r
+            if (nx * nx + ny * ny > 1f) return null
+            if (!GlobeMath.unproject(nx, ny, lon0, lat0, geoVec)) return null
+            lon = geoVec[0]
+            lat = geoVec[1]
+        }
 
         // 1) 초소형 나라 점 마커 우선(마커가 이웃 나라 위에 그려지므로)
         var markerCode: String? = null
         var markerDist = Float.MAX_VALUE
         for (c in map.countries) {
             if (!isSmall(c)) continue
-            GlobeMath.project(c.labelLon, c.labelLat, lon0, lat0, viewVec)
-            if (viewVec[2] < 0f) continue
-            val sx = cx + r * viewVec[0]
-            val sy = cy - r * viewVec[1]
+            val sx: Float
+            val sy: Float
+            if (flatMode) {
+                val p = flatScreenPosition(c.labelLon, c.labelLat, w, h)
+                sx = p[0]
+                sy = p[1]
+            } else {
+                GlobeMath.project(c.labelLon, c.labelLat, lon0, lat0, viewVec)
+                if (viewVec[2] < 0f) continue
+                sx = cx + r * viewVec[0]
+                sy = cy - r * viewVec[1]
+            }
             val d = hypot(x - sx, y - sy)
             val hitRadius = max(dp(18f), dp(markerRadiusDp(c) + 8f))
             if (d <= hitRadius && d < markerDist) {
@@ -366,23 +521,27 @@ class GlobeView(context: Context) : View(context) {
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
         val map = GlobeData.get(context).also { ensureBuffers(it) }
-        val cx = w / 2f
-        val cy = h / 2f
-        val r = min(w, h) * 0.46f * zoom
 
         canvas.save()
         canvas.clipRect(0f, 0f, w, h)
 
-        drawBackdropAndOcean(canvas, cx, cy, r)
-        drawGraticule(canvas, cx, cy, r)
-        drawOtherLand(canvas, map, cx, cy, r)
-        buildCountryPaths(map, cx, cy, r)
-        drawCountryPass(canvas, 1)
-        drawCountryPass(canvas, 2)
-        if (silhouetteContinentId == null) drawMarkers(canvas, map, cx, cy, r)
-        drawCountryPass(canvas, 3)
-        if (labelsEnabled && silhouetteContinentId == null) drawLabels(canvas, map, cx, cy, r, w, h)
-        drawRim(canvas, cx, cy, r)
+        if (flatMode) {
+            drawFlat(canvas, map, w, h)
+        } else {
+            val cx = w / 2f
+            val cy = h / 2f
+            val r = min(w, h) * 0.46f * zoom
+            drawBackdropAndOcean(canvas, cx, cy, r)
+            drawGraticule(canvas, cx, cy, r)
+            drawOtherLand(canvas, map, cx, cy, r)
+            buildCountryPaths(map, cx, cy, r)
+            drawCountryPass(canvas, 1)
+            drawCountryPass(canvas, 2)
+            if (silhouetteContinentId == null) drawMarkers(canvas, map, cx, cy, r, w, h)
+            drawCountryPass(canvas, 3)
+            if (labelsEnabled && silhouetteContinentId == null) drawLabels(canvas, map, cx, cy, r, w, h)
+            drawRim(canvas, cx, cy, r)
+        }
 
         canvas.restore()
     }
@@ -406,6 +565,197 @@ class GlobeView(context: Context) : View(context) {
         catList = IntArray(map.countries.size)
         otherPaths = ArrayList(map.otherRings.size)
         for (i in map.otherRings.indices) otherPaths.add(Path())
+        countryRingBounds = Array(map.countries.size) { i -> ringBoundsOf(map.countries[i].rings) }
+        otherRingBounds = ringBoundsOf(map.otherRings)
+    }
+
+    private fun ringBoundsOf(rings: List<FloatArray>): FloatArray {
+        val b = FloatArray(rings.size * 2)
+        for (j in rings.indices) {
+            val ring = rings[j]
+            var mn = Float.MAX_VALUE
+            var mx = -Float.MAX_VALUE
+            var q = 0
+            while (q + 1 < ring.size) {
+                val lon = ring[q]
+                if (lon < mn) mn = lon
+                if (lon > mx) mx = lon
+                q += 2
+            }
+            b[j * 2] = mn
+            b[j * 2 + 1] = mx
+        }
+        return b
+    }
+
+    // ------------------------------------------------------------ 평면 지도(펼쳐보기) 그리기
+
+    private fun drawFlat(canvas: Canvas, map: GlobeMap, w: Float, h: Float) {
+        val cx = w / 2f
+        val cy = h / 2f
+        val px = w / FLAT_LON_SPAN * zoom
+        // 지도 띠(위도 -90..90)의 화면 세로 범위
+        val topY = cy - (90f - lat0) * px
+        val bottomY = cy + (90f + lat0) * px
+        val leftX = cx - 180f * px
+        val rightX = cx + 180f * px
+
+        // 지도 바깥은 더 어두운 바다색, 지도 띠는 밝은 바다색
+        canvas.drawColor(OCEAN_EDGE)
+        fillPaint.shader = null
+        fillPaint.color = OCEAN_MID
+        canvas.drawRect(max(0f, leftX), max(0f, topY), min(w, rightX), min(h, bottomY), fillPaint)
+
+        drawFlatGraticule(canvas, cx, cy, px, w, h, topY, bottomY, leftX, rightX)
+        drawOtherLandFlat(canvas, map, cx, cy, px)
+        buildCountryPathsFlat(map, cx, cy, px)
+        drawCountryPass(canvas, 1)
+        drawCountryPass(canvas, 2)
+        if (silhouetteContinentId == null) drawMarkers(canvas, map, cx, cy, 0f, w, h)
+        drawCountryPass(canvas, 3)
+
+        // 지도 테두리(극선·날짜변경선 위치)
+        strokePaint.shader = null
+        strokePaint.color = 0x808FC6FF.toInt()
+        strokePaint.strokeWidth = dp(1.2f)
+        val x0 = max(0f, leftX)
+        val x1 = min(w, rightX)
+        if (topY in 0f..h) canvas.drawLine(x0, topY, x1, topY, strokePaint)
+        if (bottomY in 0f..h) canvas.drawLine(x0, bottomY, x1, bottomY, strokePaint)
+        val y0 = max(0f, topY)
+        val y1 = min(h, bottomY)
+        if (leftX in 0f..w) canvas.drawLine(leftX, y0, leftX, y1, strokePaint)
+        if (rightX in 0f..w) canvas.drawLine(rightX, y0, rightX, y1, strokePaint)
+
+        if (labelsEnabled && silhouetteContinentId == null) drawLabels(canvas, map, cx, cy, 0f, w, h)
+    }
+
+    private fun drawFlatGraticule(
+        canvas: Canvas,
+        cx: Float,
+        cy: Float,
+        px: Float,
+        w: Float,
+        h: Float,
+        topY: Float,
+        bottomY: Float,
+        leftX: Float,
+        rightX: Float
+    ) {
+        strokePaint.shader = null
+        strokePaint.color = 0x18FFFFFF
+        strokePaint.strokeWidth = max(0.8f * density, 0.8f)
+        val y0 = max(0f, topY)
+        val y1 = min(h, bottomY)
+        if (y1 <= y0) return
+        val x0 = max(0f, leftX)
+        val x1 = min(w, rightX)
+        if (x1 <= x0) return
+        // 경선: 20° 간격
+        val startLon = kotlin.math.ceil((lon0 - 180f) / 20f) * 20f
+        var lon = startLon
+        while (lon <= lon0 + 180f + 0.01f) {
+            val x = cx + (lon - lon0) * px
+            if (x in x0..x1) canvas.drawLine(x, y0, x, y1, strokePaint)
+            lon += 20f
+        }
+        // 위선: 20° 간격
+        var lat = -80f
+        while (lat <= 80f) {
+            val y = cy - (lat - lat0) * px
+            if (y in y0..y1) canvas.drawLine(x0, y, x1, y, strokePaint)
+            lat += 20f
+        }
+    }
+
+    private fun drawOtherLandFlat(canvas: Canvas, map: GlobeMap, cx: Float, cy: Float, px: Float) {
+        val windowLeft = lon0 - 180f
+        val windowRight = lon0 + 180f
+        for (i in map.otherRings.indices) {
+            val path = otherPaths[i]
+            path.reset()
+            val ring = map.otherRings[i]
+            val bMin = otherRingBounds[i * 2]
+            val bMax = otherRingBounds[i * 2 + 1]
+            var k = kotlin.math.floor(((windowLeft - bMax) / 360f).toDouble()).toInt() - 1
+            val kEnd = kotlin.math.ceil(((windowRight - bMin) / 360f).toDouble()).toInt() + 1
+            while (k <= kEnd) {
+                val off = k * 360f
+                if (bMax + off > windowLeft && bMin + off < windowRight) {
+                    val pts = GlobeMath.clipRingToLonWindow(ring, off, windowLeft, windowRight, scratchOut, scratchTmp)
+                    if (pts >= 3) {
+                        path.moveTo(cx + (scratchOut[0] - lon0) * px, cy - (scratchOut[1] - lat0) * px)
+                        for (q in 1 until pts) {
+                            path.lineTo(
+                                cx + (scratchOut[2 * q] - lon0) * px,
+                                cy - (scratchOut[2 * q + 1] - lat0) * px
+                            )
+                        }
+                        path.close()
+                    }
+                }
+                k++
+            }
+        }
+        fillPaint.shader = null
+        fillPaint.color = OTHER_LAND
+        strokePaint.shader = null
+        strokePaint.color = OTHER_BORDER
+        strokePaint.strokeWidth = max(1f * density, 1f)
+        for (path in otherPaths) {
+            if (!path.isEmpty) {
+                canvas.drawPath(path, fillPaint)
+                canvas.drawPath(path, strokePaint)
+            }
+        }
+    }
+
+    private fun buildCountryPathsFlat(map: GlobeMap, cx: Float, cy: Float, px: Float) {
+        val windowLeft = lon0 - 180f
+        val windowRight = lon0 + 180f
+        val count = map.countries.size
+        for (i in 0 until count) {
+            val c = map.countries[i]
+            val path = paths[i]
+            path.reset()
+            catList[i] = 0
+            pathFlags[i] = false
+            val sub = GlobeRegions.subregionOf(c.code)
+            val cont = sub?.let { GlobeRegions.continent(it.continentId) }
+            val style = styleFor(c, sub, cont) ?: continue
+            fillColors[i] = style.fill
+            val bounds = countryRingBounds[i]
+            var any = false
+            for (r in c.rings.indices) {
+                val ring = c.rings[r]
+                val bMin = bounds[r * 2]
+                val bMax = bounds[r * 2 + 1]
+                var k = kotlin.math.floor(((windowLeft - bMax) / 360f).toDouble()).toInt() - 1
+                val kEnd = kotlin.math.ceil(((windowRight - bMin) / 360f).toDouble()).toInt() + 1
+                while (k <= kEnd) {
+                    val off = k * 360f
+                    if (bMax + off > windowLeft && bMin + off < windowRight) {
+                        val pts = GlobeMath.clipRingToLonWindow(ring, off, windowLeft, windowRight, scratchOut, scratchTmp)
+                        if (pts >= 3) {
+                            path.moveTo(cx + (scratchOut[0] - lon0) * px, cy - (scratchOut[1] - lat0) * px)
+                            for (q in 1 until pts) {
+                                path.lineTo(
+                                    cx + (scratchOut[2 * q] - lon0) * px,
+                                    cy - (scratchOut[2 * q + 1] - lat0) * px
+                                )
+                            }
+                            path.close()
+                            any = true
+                        }
+                    }
+                    k++
+                }
+            }
+            if (any) {
+                pathFlags[i] = true
+                catList[i] = style.cat
+            }
+        }
     }
 
     private fun drawBackdropAndOcean(canvas: Canvas, cx: Float, cy: Float, r: Float) {
@@ -649,16 +999,23 @@ class GlobeView(context: Context) : View(context) {
         }
     }
 
-    private fun drawMarkers(canvas: Canvas, map: GlobeMap, cx: Float, cy: Float, r: Float) {
-        val w = width.toFloat()
-        val h = height.toFloat()
+    private fun drawMarkers(canvas: Canvas, map: GlobeMap, cx: Float, cy: Float, r: Float, w: Float, h: Float) {
+        val flatPx = w / FLAT_LON_SPAN * zoom
         for (c in map.countries) {
             if (!isSmall(c)) continue
             val color = markerColorFor(c.code) ?: continue
-            GlobeMath.project(c.labelLon, c.labelLat, lon0, lat0, viewVec)
-            if (viewVec[2] <= 0.01f) continue
-            val sx = cx + r * viewVec[0]
-            val sy = cy - r * viewVec[1]
+            val sx: Float
+            val sy: Float
+            if (flatMode) {
+                if (c.labelLat < -90f || c.labelLat > 90f) continue
+                sx = cx + GlobeMath.wrapLonDelta(c.labelLon - lon0) * flatPx
+                sy = cy - (c.labelLat - lat0) * flatPx
+            } else {
+                GlobeMath.project(c.labelLon, c.labelLat, lon0, lat0, viewVec)
+                if (viewVec[2] <= 0.01f) continue
+                sx = cx + r * viewVec[0]
+                sy = cy - r * viewVec[1]
+            }
             if (sx < -40f || sx > w + 40f || sy < -40f || sy > h + 40f) continue
 
             if (highlightCode == c.code) {
@@ -699,35 +1056,85 @@ class GlobeView(context: Context) : View(context) {
     ) {
         occupied.clear()
         val tier = tierFor(zoom)
+        val flatPx = w / FLAT_LON_SPAN * zoom
 
         // 1) 대륙 이름
         val contSize = when (tier) {
-            LabelTier.FAR -> 18f
+            LabelTier.FAR -> if (flatMode) 15f else 18f
             LabelTier.MID -> 14f
             LabelTier.NEAR -> 13f
         }
         for (cont in GlobeRegions.continents) {
             // 대륙 하나를 고른 화면에서는 그 대륙 이름만 보여 준다.
             if (activeContinentId != null && cont.id != activeContinentId) continue
-            GlobeMath.project(cont.centerLon, cont.centerLat, lon0, lat0, viewVec)
-            if (viewVec[2] < 0.08f) continue
-            val sx = cx + r * viewVec[0]
-            val sy = cy - r * viewVec[1]
+            var sx: Float
+            var sy: Float
+            if (flatMode) {
+                if (cont.centerLat < -90f || cont.centerLat > 90f) continue
+                sx = cx + GlobeMath.wrapLonDelta(cont.centerLon - lon0) * flatPx
+                sy = cy - (cont.centerLat - lat0) * flatPx
+            } else {
+                GlobeMath.project(cont.centerLon, cont.centerLat, lon0, lat0, viewVec)
+                if (viewVec[2] < 0.08f) continue
+                sx = cx + r * viewVec[0]
+                sy = cy - r * viewVec[1]
+            }
             if (sx < -60f || sx > w + 60f || sy < -30f || sy > h + 30f) continue
-            drawLabelText(
-                canvas,
-                cont.ko,
-                sx,
-                sy,
-                contSize,
-                if (tier == LabelTier.FAR) 0xFFFFFFFF.toInt() else 0xF2FFFFFF.toInt(),
-                center = true,
-                outlineDp = 3.2f,
-                boxOut = tmpRect
-            )
-            if (tier != LabelTier.FAR) {
-                // 대륙 이름 자리는 비워 둔다(나라 라벨과 겹치지 않게).
-                occupied.add(RectF(tmpRect.left - dp(10f), tmpRect.top - dp(8f), tmpRect.right + dp(10f), tmpRect.bottom + dp(8f)))
+            if (flatMode) {
+                // 평면 지도: 가장자리에서 반쪽으로 잘리지 않게 안쪽으로 잡고,
+                // 다른 대륙 이름과 겹치면 위·아래로 조금씩 비켜 놓는다.
+                textPaint.textSize = sp(contSize)
+                val tw = textPaint.measureText(cont.ko)
+                val fm = textPaint.fontMetrics
+                val th = fm.descent - fm.ascent
+                val halfW = tw / 2f + dp(6f)
+                if (w <= halfW * 2f) continue
+                sx = sx.coerceIn(halfW, w - halfW)
+                val step = th + dp(10f)
+                var placed = false
+                var attempt = 0
+                var tryY = sy
+                while (attempt <= 8 && !placed) {
+                    val k = (attempt + 1) / 2
+                    val shift = if (attempt == 0) 0f else if (attempt % 2 == 1) -k * step else k * step
+                    val candY = sy + shift
+                    val rect = RectF(sx - halfW, candY - th / 2f - dp(4f), sx + halfW, candY + th / 2f + dp(4f))
+                    if (rect.top >= dp(2f) && rect.bottom <= h - dp(2f) && !overlapsOccupied(rect)) {
+                        tryY = candY
+                        occupied.add(rect)
+                        placed = true
+                    }
+                    attempt++
+                }
+                if (!placed) continue
+                sy = tryY
+                drawLabelText(
+                    canvas,
+                    cont.ko,
+                    sx,
+                    sy,
+                    contSize,
+                    0xFFFFFFFF.toInt(),
+                    center = true,
+                    outlineDp = 3.2f,
+                    boxOut = tmpRect
+                )
+            } else {
+                drawLabelText(
+                    canvas,
+                    cont.ko,
+                    sx,
+                    sy,
+                    contSize,
+                    if (tier == LabelTier.FAR) 0xFFFFFFFF.toInt() else 0xF2FFFFFF.toInt(),
+                    center = true,
+                    outlineDp = 3.2f,
+                    boxOut = tmpRect
+                )
+                if (tier != LabelTier.FAR) {
+                    // 대륙 이름 자리는 비워 둔다(나라 라벨과 겹치지 않게).
+                    occupied.add(RectF(tmpRect.left - dp(10f), tmpRect.top - dp(8f), tmpRect.right + dp(10f), tmpRect.bottom + dp(8f)))
+                }
             }
         }
 
@@ -742,10 +1149,18 @@ class GlobeView(context: Context) : View(context) {
                 val cont = GlobeRegions.continentOf(c.code)
                 if (cont?.id != activeContinentId) continue
             }
-            GlobeMath.project(c.labelLon, c.labelLat, lon0, lat0, viewVec)
-            if (viewVec[2] < 0.12f) continue
-            val sx = cx + r * viewVec[0]
-            val sy = cy - r * viewVec[1]
+            val sx: Float
+            val sy: Float
+            if (flatMode) {
+                if (c.labelLat < -90f || c.labelLat > 90f) continue
+                sx = cx + GlobeMath.wrapLonDelta(c.labelLon - lon0) * flatPx
+                sy = cy - (c.labelLat - lat0) * flatPx
+            } else {
+                GlobeMath.project(c.labelLon, c.labelLat, lon0, lat0, viewVec)
+                if (viewVec[2] < 0.12f) continue
+                sx = cx + r * viewVec[0]
+                sy = cy - r * viewVec[1]
+            }
             if (sx < -80f || sx > maxX + 80f || sy < -60f || sy > maxY + 60f) continue
             if (tier == LabelTier.MID) {
                 drawCountryLabelMid(canvas, c, sx, sy, w, h)
