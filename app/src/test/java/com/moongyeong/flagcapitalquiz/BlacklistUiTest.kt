@@ -160,12 +160,15 @@ class BlacklistUiTest {
             favorite = false, onFavorite = { favoriteTaps++ },
             blacklisted = false, onBlacklist = { blackTaps++ }
         )
-        // 왼쪽 즐겨찾기 별: 지금 그대로 검은 바탕 흰 테두리 ☆ (회색 글자)
+        // v0.5.1: 왼쪽 = 정복한 문제 별, 오른쪽 = 즐겨찾기 별(위치 맞바꿈).
         val favStar = findByDesc(plain, "즐겨찾기") as TextView
+        val blackStar = findByDesc(plain, BlacklistText.STAR_DESC_MARK) as BlacklistStarView
+        val header = blackStar.parent as ViewGroup
+        assertTrue("blacklist star must be left of favorite star", header.indexOfChild(blackStar) < header.indexOfChild(favStar))
+        // 오른쪽 즐겨찾기 별: 지금 그대로 검은 바탕 흰 테두리 ☆ (회색 글자)
         assertEquals("☆", favStar.text.toString())
         assertEquals(Ui.MUTED, favStar.currentTextColor)
-        // 오른쪽 정복한 문제 별: 미표시 = 회색 ☆ (둘 다 별이지만 서로 다른 버튼)
-        val blackStar = findByDesc(plain, BlacklistText.STAR_DESC_MARK) as BlacklistStarView
+        // 왼쪽 정복한 문제 별: 미표시 = 꽉 찬 회색 별(테두리 없음)
         assertFalse(blackStar.marked)
         assertFalse(blackStar.isSelected)
         assertTrue(blackStar.isClickable)
@@ -183,7 +186,7 @@ class BlacklistUiTest {
         val grayBlack = findByDesc(favorite, BlacklistText.STAR_DESC_MARK) as BlacklistStarView
         assertFalse(grayBlack.marked)
 
-        // 정복한 문제 표시 = 검은 별(흰 테두리), 즐겨찾기는 ☆ 그대로
+        // 정복한 문제 표시 = 꽉 찬 네이비 별, 즐겨찾기는 오른쪽 ☆ 그대로
         val marked = Screens.quiz(context, run, {}, {}, favorite = false, blacklisted = true)
         val blackMarked = findByDesc(marked, BlacklistText.STAR_DESC_UNMARK) as BlacklistStarView
         assertTrue(blackMarked.marked)
@@ -199,12 +202,12 @@ class BlacklistUiTest {
         clickText(decor, "국기 맞추기")
         clickText(decor, "1단계")
 
-        // 처음에는 회색 별(미표시)
+        // 처음에는 꽉 찬 회색 별(미표시)
         val before = findByDesc(decor, BlacklistText.STAR_DESC_MARK) as BlacklistStarView
         assertFalse(before.marked)
         assertEquals("☆", (findByDesc(decor, "즐겨찾기") as TextView).text.toString())
 
-        // 누르면 검은 별이 되고 저장된다.
+        // 누르면 꽉 찬 네이비 별이 되고 저장된다.
         before.performClick()
         idle()
         assertEquals(1, store().blacklist.size)
@@ -256,7 +259,7 @@ class BlacklistUiTest {
         assertTrue(t.contains("🖤 정복한 문제"))
         assertTrue(t.contains("정복한 문제 0개국"))
         assertTrue(t.contains("아직 정복한 문제가 없어요."))
-        assertTrue(t.any { it.contains("검은 별") && it.contains("정복한 문제") })
+        assertTrue(t.any { it.contains("왼쪽 위") && it.contains("회색 별") && it.contains("정복한 문제") })
         assertNull(findByDesc(v, BlacklistText.LIST_STAR_DESC))
     }
 

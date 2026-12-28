@@ -327,14 +327,16 @@ object Screens {
             header.addView(Ui.text(context, "${mode.icon} ${mode.title} · ${run.scopeLabel}", 13f, Ui.MUTED))
             header.addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
             header.addView(Ui.text(context, "${run.current + 1} / ${run.total}", 14f, Ui.TEXT, bold = true))
-            // 우상단 즐겨찾기 별 버튼 + 정복한 문제 별 버튼(왼쪽 즐겨찾기, 오른쪽 정복한 문제)
+            // 우상단 두 별 버튼: 왼쪽 = 정복한 문제(꽉 찬 별), 오른쪽 = 즐겨찾기(테두리 ☆/노란 ★)
+            // (v0.5.1에서 경록님 피드백으로 두 별의 위치를 맞바꿨다.)
+            header.addView(blacklistStar(context, blacklisted, onBlacklist))
             header.addView(
                 Ui.text(context, if (favorite) "★" else "☆", 26f, if (favorite) Ui.ACCENT else Ui.MUTED, gravity = Gravity.CENTER).apply {
                     contentDescription = "즐겨찾기"
                     minWidth = Ui.dp(context, 42f)
                     minHeight = Ui.dp(context, 42f)
                     gravity = Gravity.CENTER
-                    setPadding(Ui.dp(context, 10f), 0, Ui.dp(context, 2f), 0)
+                    setPadding(Ui.dp(context, 2f), 0, Ui.dp(context, 8f), 0)
                     isClickable = true
                     isFocusable = true
                     setOnClickListener {
@@ -343,7 +345,6 @@ object Screens {
                     }
                 }
             )
-            header.addView(blacklistStar(context, blacklisted, onBlacklist))
             col.addView(header)
             col.addView(Ui.spacing(context, 4f))
 
@@ -461,7 +462,7 @@ object Screens {
         return scroll
     }
 
-    /** 문제 화면 우상단 '정복한 문제' 별 버튼. 미표시 = 회색 별, 표시 = 검은 별(흰 테두리). */
+    /** 문제 화면 우상단 '정복한 문제' 별 버튼(왼쪽). 미표시 = 꽉 찬 회색 별, 표시 = 꽉 찬 네이비 별. */
     private fun blacklistStar(context: Context, marked: Boolean, onClick: () -> Unit): BlacklistStarView =
         BlacklistStarView(context).apply {
             this.marked = marked

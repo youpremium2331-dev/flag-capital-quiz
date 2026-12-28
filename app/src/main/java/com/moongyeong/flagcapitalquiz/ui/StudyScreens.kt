@@ -367,7 +367,7 @@ object StudyScreens {
             }
         }
 
-    /** '정복한 문제' 목록의 검은 별 버튼(누르면 정복 해제). */
+    /** '정복한 문제' 목록의 네이비 별 버튼(누르면 정복 해제). */
     private fun blacklistStarButton(context: Context, onClick: () -> Unit): BlacklistStarView =
         BlacklistStarView(context).apply {
             marked = true

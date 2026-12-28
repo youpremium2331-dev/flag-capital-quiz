@@ -18,7 +18,7 @@ object BlacklistText {
     const val LEVEL_ALL_DONE = "정복한 문제만 남았어요"
 
     const val EMPTY_TITLE = "아직 정복한 문제가 없어요."
-    const val EMPTY_BODY = "문제 화면 오른쪽 위의 검은 별을 눌러\n완벽하게 외운 나라를 정복한 문제로\n표시해 보세요."
+    const val EMPTY_BODY = "문제 화면 왼쪽 위의 회색 별을 눌러\n완벽하게 외운 나라를 정복한 문제로\n표시해 보세요."
     const val INTRO = "정복한 문제로 표시한 나라는 모든 퀴즈에서 빠져요.\n별을 누르면 다시 퀴즈에 나와요."
 
     const val BLOCKED_TITLE_ALL = "정복한 문제만 남았어요"
