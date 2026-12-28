@@ -421,7 +421,8 @@ object GlobeScreens {
     fun continentPick(
         context: Context,
         onContinent: (ContinentInfo) -> Unit,
-        onBack: () -> Unit
+        onBack: () -> Unit,
+        blacklist: Set<String> = emptySet()
     ): ScrollView = Ui.screen(context) { col ->
         col.addView(StudyScreens.backLink(context, "← 지구본", onBack))
         col.addView(Ui.spacing(context, 10f))
@@ -433,11 +434,14 @@ object GlobeScreens {
         )
         GlobeRegions.continents.forEach { cont ->
             val subNames = twoLineSubregions(GlobeRegions.subregionsOf(cont.id).map { it.ko })
-            val count = GlobeRegions.countriesInContinent(cont.id).size
+            val allCountries = GlobeRegions.countriesInContinent(cont.id)
+            val count = allCountries.size
+            val remaining = allCountries.count { it.code !in blacklist }
             val card = Ui.card(context, 16f, 14f).apply {
                 contentDescription = "대륙: ${cont.ko}"
                 isClickable = true
                 isFocusable = true
+                if (remaining == 0) alpha = 0.6f
                 setOnClickListener {
                     Sfx.button()
                     onContinent(cont)
@@ -458,9 +462,27 @@ object GlobeScreens {
                     setPadding(0, Ui.dp(context, 3f), 0, 0)
                 }
             )
+            if (remaining < count) {
+                texts.addView(
+                    Ui.text(
+                        context,
+                        if (remaining == 0) BlacklistText.LEVEL_ALL_DONE
+                        else BlacklistText.levelExcluded(count - remaining),
+                        11.5f,
+                        if (remaining == 0) Ui.DANGER_TEXT else Ui.MUTED,
+                        bold = remaining == 0
+                    ).apply { setPadding(0, Ui.dp(context, 2f), 0, 0) }
+                )
+            }
             row.addView(texts)
             row.addView(
-                Ui.text(context, "${count}개국", 13f, Ui.MUTED, gravity = Gravity.CENTER_VERTICAL).apply {
+                Ui.text(
+                    context,
+                    if (remaining < count) "${remaining}/${count}개국" else "${count}개국",
+                    13f,
+                    if (remaining == 0) Ui.DANGER_TEXT else Ui.MUTED,
+                    gravity = Gravity.CENTER_VERTICAL
+                ).apply {
                     setPadding(Ui.dp(context, 8f), 0, 0, 0)
                 }
             )
@@ -511,15 +533,24 @@ object GlobeScreens {
         context: Context,
         continent: ContinentInfo,
         onSubregion: (SubRegionInfo) -> Unit,
-        onBack: () -> Unit
+        onBack: () -> Unit,
+        blacklist: Set<String> = emptySet()
     ): ScrollView = Ui.screen(context) { col ->
         col.addView(StudyScreens.backLink(context, "← 대륙 선택", onBack))
         col.addView(Ui.spacing(context, 8f))
         col.addView(Ui.text(context, "🗺️ ${continent.ko}", 28f, Ui.TEXT, bold = true))
         val subs = GlobeRegions.subregionsOf(continent.id)
-        val total = GlobeRegions.countriesInContinent(continent.id).size
+        val continentCountries = GlobeRegions.countriesInContinent(continent.id)
+        val total = continentCountries.size
+        val remainingTotal = continentCountries.count { it.code !in blacklist }
         col.addView(
-            Ui.text(context, "${total}개국 · 세부 지역 ${subs.size}개", 14f, Ui.MUTED).apply {
+            Ui.text(
+                context,
+                if (remainingTotal < total) "${remainingTotal}/${total}개국 · 세부 지역 ${subs.size}개"
+                else "${total}개국 · 세부 지역 ${subs.size}개",
+                14f,
+                Ui.MUTED
+            ).apply {
                 setPadding(0, Ui.dp(context, 5f), 0, Ui.dp(context, 8f))
             }
         )
@@ -549,14 +580,21 @@ object GlobeScreens {
         )
 
         subs.forEach { sub ->
-            val pool = GlobeRegions.countriesIn(sub.id)
+            val allPool = GlobeRegions.countriesIn(sub.id)
+            val pool = if (blacklist.isEmpty()) allPool else allPool.filter { it.code !in blacklist }
             val count = pool.size
-            val examples = if (count > 3) pool.take(2).joinToString("·") { it.ko } + " 등"
-            else pool.joinToString("·") { it.ko }
+            val totalInSub = allPool.size
+            val excluded = totalInSub - count
+            val examples = when {
+                count == 0 -> BlacklistText.LEVEL_ALL_DONE
+                count > 3 -> pool.take(2).joinToString("·") { it.ko } + " 등"
+                else -> pool.joinToString("·") { it.ko }
+            }
             val card = Ui.card(context, 16f, 13f).apply {
                 contentDescription = "세부 지역: ${sub.ko}"
                 isClickable = true
                 isFocusable = true
+                if (count == 0) alpha = 0.6f
                 setOnClickListener {
                     Sfx.button()
                     onSubregion(sub)
@@ -573,9 +611,19 @@ object GlobeScreens {
             }
             texts.addView(Ui.text(context, sub.ko, 19f, Ui.TEXT, bold = true))
             texts.addView(
-                Ui.text(context, "$examples · ${count}개국", 12.5f, Ui.MUTED)
-                    .apply { setPadding(0, Ui.dp(context, 2f), 0, 0) }
+                Ui.text(
+                    context,
+                    if (excluded > 0) "$examples · ${count}/${totalInSub}개국" else "$examples · ${count}개국",
+                    12.5f,
+                    Ui.MUTED
+                ).apply { setPadding(0, Ui.dp(context, 2f), 0, 0) }
             )
+            if (excluded > 0 && count > 0) {
+                texts.addView(
+                    Ui.text(context, BlacklistText.levelExcluded(excluded), 11.5f, Ui.MUTED)
+                        .apply { setPadding(0, Ui.dp(context, 2f), 0, 0) }
+                )
+            }
             row.addView(texts)
             row.addView(Ui.text(context, " ›", 24f, Ui.MUTED, gravity = Gravity.CENTER))
             card.addView(row)

@@ -78,6 +78,58 @@ object StudyScreens {
         }
     }
 
+    // ------------------------------------------------------------ 정복한 문제(블랙리스트)
+
+    fun blacklist(
+        context: Context,
+        countries: List<Country>,
+        onRemove: (Country) -> Unit,
+        onBack: () -> Unit
+    ): ScrollView = Ui.screen(context) { col ->
+        col.addView(backLink(context, "← 처음으로", onBack))
+        col.addView(Ui.spacing(context, 10f))
+        col.addView(Ui.text(context, BlacklistText.LIST_TITLE, 28f, Ui.TEXT, bold = true))
+        col.addView(
+            Ui.text(context, BlacklistText.countLabel(countries.size), 14f, Ui.MUTED)
+                .apply { setPadding(0, Ui.dp(context, 5f), 0, Ui.dp(context, 16f)) }
+        )
+
+        if (countries.isEmpty()) {
+            val card = Ui.card(context, 16f, 18f)
+            card.addView(
+                Ui.text(context, BlacklistText.EMPTY_TITLE, 17f, Ui.TEXT, bold = true, gravity = Gravity.CENTER)
+            )
+            card.addView(
+                Ui.text(context, BlacklistText.EMPTY_BODY, 14f, Ui.MUTED, gravity = Gravity.CENTER).apply {
+                    setPadding(0, Ui.dp(context, 6f), 0, 0)
+                }
+            )
+            col.addView(card)
+            col.addView(Ui.spacing(context, 14f))
+        } else {
+            col.addView(
+                Ui.text(context, BlacklistText.INTRO, 13f, Ui.MUTED).apply {
+                    setPadding(0, 0, 0, Ui.dp(context, 16f))
+                }
+            )
+            col.addView(
+                Ui.text(context, BlacklistText.NAME, 16f, Ui.ACCENT, bold = true).apply {
+                    setPadding(0, 0, 0, Ui.dp(context, 10f))
+                }
+            )
+            countries.forEach { c ->
+                col.addView(
+                    countryCard(
+                        context = context,
+                        country = c,
+                        trailing = blacklistStarButton(context) { onRemove(c) }
+                    )
+                )
+                col.addView(Ui.spacing(context, 10f))
+            }
+        }
+    }
+
     // ------------------------------------------------------------ 오답 노트
 
     fun wrongNotes(
@@ -309,6 +361,18 @@ object StudyScreens {
             setPadding(Ui.dp(context, 8f), 0, 0, 0)
             isClickable = true
             isFocusable = true
+            setOnClickListener {
+                Sfx.button()
+                onClick()
+            }
+        }
+
+    /** '정복한 문제' 목록의 검은 별 버튼(누르면 정복 해제). */
+    private fun blacklistStarButton(context: Context, onClick: () -> Unit): BlacklistStarView =
+        BlacklistStarView(context).apply {
+            marked = true
+            contentDescription = BlacklistText.LIST_STAR_DESC
+            layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 40f), Ui.dp(context, 40f))
             setOnClickListener {
                 Sfx.button()
                 onClick()

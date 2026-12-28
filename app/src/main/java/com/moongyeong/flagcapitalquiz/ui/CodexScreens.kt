@@ -34,7 +34,8 @@ object CodexScreens {
         onToggleView: (Boolean) -> Unit,
         onPage: (Int) -> Unit,
         onOpen: (Country) -> Unit,
-        onBack: () -> Unit
+        onBack: () -> Unit,
+        blacklist: Set<String> = emptySet()
     ): ScrollView = Ui.screen(context) { col ->
         col.addView(StudyScreens.backLink(context, "← 처음으로", onBack))
         col.addView(Ui.spacing(context, 10f))
@@ -93,13 +94,13 @@ object CodexScreens {
         if (countries.isEmpty()) {
             col.addView(Ui.text(context, "이 단계에는 나라가 없어요.", 15f, Ui.MUTED, gravity = Gravity.CENTER))
         } else if (grid) {
-            col.addView(gridView(context, countries, onOpen))
+            col.addView(gridView(context, countries, blacklist, onOpen))
             col.addView(Ui.spacing(context, 12f))
             col.addView(
                 Ui.text(context, "국기를 누르면 이름·수도·메모를 볼 수 있어요.", 12f, Ui.MUTED, gravity = Gravity.CENTER)
             )
         } else {
-            col.addView(pager(context, countries, page.coerceIn(0, countries.lastIndex), onPage))
+            col.addView(pager(context, countries, page.coerceIn(0, countries.lastIndex), blacklist, onPage))
         }
     }
 
@@ -109,6 +110,7 @@ object CodexScreens {
         context: Context,
         countries: List<Country>,
         page: Int,
+        blacklist: Set<String>,
         onPage: (Int) -> Unit
     ): LinearLayout {
         val country = countries[page]
@@ -172,6 +174,12 @@ object CodexScreens {
                 gravity = Gravity.CENTER
             ).apply { setPadding(0, Ui.dp(context, 8f), 0, 0) }
         )
+        if (country.code in blacklist) {
+            card.addView(
+                Ui.text(context, BlacklistText.CODEX_BADGE, 12.5f, Ui.TEXT, bold = true, gravity = Gravity.CENTER)
+                    .apply { setPadding(0, Ui.dp(context, 8f), 0, 0) }
+            )
+        }
         if (country.note.isNotBlank()) {
             card.addView(
                 Ui.text(context, "📌 ${country.note}", 13f, Ui.TEXT).apply {
@@ -226,7 +234,12 @@ object CodexScreens {
 
     // ------------------------------------------------------------ 도감처럼 펼쳐 보기(격자)
 
-    private fun gridView(context: Context, countries: List<Country>, onOpen: (Country) -> Unit): GridLayout {
+    private fun gridView(
+        context: Context,
+        countries: List<Country>,
+        blacklist: Set<String>,
+        onOpen: (Country) -> Unit
+    ): GridLayout {
         val grid = GridLayout(context).apply {
             columnCount = 4
             alignmentMode = GridLayout.ALIGN_BOUNDS
@@ -250,6 +263,20 @@ object CodexScreens {
                 }
             }
             cell.addView(Flags.thumb(context, c.code, 28f, imageHeightDp = 32f))
+            if (c.code in blacklist) {
+                cell.addView(
+                    BlacklistStarView(context).apply {
+                        marked = true
+                        isClickable = false
+                        isFocusable = false
+                        layoutParams = FrameLayout.LayoutParams(Ui.dp(context, 20f), Ui.dp(context, 20f)).apply {
+                            gravity = Gravity.TOP or Gravity.END
+                            topMargin = Ui.dp(context, 1f)
+                            rightMargin = Ui.dp(context, 1f)
+                        }
+                    }
+                )
+            }
             grid.addView(cell)
         }
         return grid
@@ -257,7 +284,12 @@ object CodexScreens {
 
     // ------------------------------------------------------------ 상세 보기(격자에서 누르면)
 
-    fun detail(context: Context, country: Country, onBack: () -> Unit): ScrollView = Ui.screen(context) { col ->
+    fun detail(
+        context: Context,
+        country: Country,
+        blacklisted: Boolean = false,
+        onBack: () -> Unit
+    ): ScrollView = Ui.screen(context) { col ->
         col.addView(StudyScreens.backLink(context, "← 도감", onBack))
         col.addView(Ui.spacing(context, 10f))
 
@@ -284,6 +316,12 @@ object CodexScreens {
                 gravity = Gravity.CENTER
             ).apply { setPadding(0, Ui.dp(context, 10f), 0, 0) }
         )
+        if (blacklisted) {
+            card.addView(
+                Ui.text(context, BlacklistText.CODEX_BADGE, 12.5f, Ui.TEXT, bold = true, gravity = Gravity.CENTER)
+                    .apply { setPadding(0, Ui.dp(context, 8f), 0, 0) }
+            )
+        }
         col.addView(card)
         col.addView(Ui.spacing(context, 12f))
 

@@ -37,20 +37,39 @@ enum class GlobeQuizKind { REGION, RANDOM }
  *   오답 보기는 같은 세부 지역 → 같은 대륙 → 전체 197개국 순으로 채운다.
  * - 진입 방법 2(랜덤 퀴즈): 대륙 모양을 보고 대륙 이름을 먼저 맞힌 뒤(6지선다),
  *   그 대륙 나라들에서 최대 10문제를 이어서 낸다. 오답 보기는 그 대륙에서 채운다.
+ * - [blacklist]('정복한 문제')에 있는 나라는 정답 후보에서도, 오답 보기에서도 빠진다.
+ *   랜덤 퀴즈는 정복한 문제만 남아 나라가 없는 대륙을 고르지 않는다.
  */
 object GlobeQuizEngine {
     const val COUNTRY_QUESTION_COUNT = 10
     const val OPTION_COUNT = CountryBank.OPTION_COUNT
 
-    fun buildRegionRun(subregionId: String, random: Random, count: Int = COUNTRY_QUESTION_COUNT): GlobeQuizRun {
+    fun eligibleSubregionCountries(subregionId: String, blacklist: Set<String> = emptySet()): List<Country> =
+        QuizEngine.filterBlacklist(GlobeRegions.countriesIn(subregionId), blacklist)
+
+    /** [blacklist] 를 빼고도 나라가 하나 이상 남는 대륙들. */
+    fun eligibleContinents(blacklist: Set<String> = emptySet()): List<ContinentInfo> =
+        if (blacklist.isEmpty()) GlobeRegions.continents
+        else GlobeRegions.continents.filter { cont ->
+            GlobeRegions.countriesInContinent(cont.id).any { it.code !in blacklist }
+        }
+
+    fun buildRegionRun(
+        subregionId: String,
+        random: Random,
+        count: Int = COUNTRY_QUESTION_COUNT,
+        blacklist: Set<String> = emptySet()
+    ): GlobeQuizRun {
         val sub = GlobeRegions.subregion(subregionId)
         requireNotNull(sub) { "unknown subregion $subregionId" }
-        val pool = GlobeRegions.countriesIn(subregionId)
-        require(pool.isNotEmpty()) { "subregion $subregionId has no countries" }
-        val continentPool = GlobeRegions.countriesInContinent(sub.continentId)
+        val pool = eligibleSubregionCountries(subregionId, blacklist)
+        if (pool.isEmpty()) throw NotEnoughCountriesException(0)
+        val continentPool = QuizEngine.filterBlacklist(GlobeRegions.countriesInContinent(sub.continentId), blacklist)
+        val allPool = QuizEngine.filterBlacklist(CountryBank.countries, blacklist)
+        if (allPool.size < OPTION_COUNT) throw NotEnoughCountriesException(allPool.size)
         val targets = pool.shuffled(random).take(minOf(count, pool.size))
         val questions = targets.map {
-            countryQuestion(it, pool, continentPool, CountryBank.countries, random)
+            countryQuestion(it, pool, continentPool, allPool, random, blacklist)
         }
         return GlobeQuizRun(
             kind = GlobeQuizKind.REGION,
@@ -60,15 +79,22 @@ object GlobeQuizEngine {
         )
     }
 
-    fun buildRandomRun(random: Random, count: Int = COUNTRY_QUESTION_COUNT): GlobeQuizRun {
-        val continent = GlobeRegions.continents.random(random)
-        return buildRandomRun(continent, random, count)
+    fun buildRandomRun(
+        random: Random,
+        count: Int = COUNTRY_QUESTION_COUNT,
+        blacklist: Set<String> = emptySet()
+    ): GlobeQuizRun {
+        val continents = eligibleContinents(blacklist)
+        if (continents.isEmpty()) throw NotEnoughCountriesException(0)
+        val continent = continents.random(random)
+        return buildRandomRun(continent, random, count, blacklist)
     }
 
     fun buildRandomRun(
         continent: ContinentInfo,
         random: Random,
-        count: Int = COUNTRY_QUESTION_COUNT
+        count: Int = COUNTRY_QUESTION_COUNT,
+        blacklist: Set<String> = emptySet()
     ): GlobeQuizRun {
         val continentOptions = GlobeRegions.continents.shuffled(random)
         val cq = GlobeQuestion.ContinentQ(
@@ -76,13 +102,15 @@ object GlobeQuizEngine {
             continentOptions = continentOptions,
             answerIndex = continentOptions.indexOfFirst { it.id == continent.id }
         )
-        val pool = GlobeRegions.countriesInContinent(continent.id)
-        require(pool.isNotEmpty()) { "continent ${continent.id} has no countries" }
+        val pool = QuizEngine.filterBlacklist(GlobeRegions.countriesInContinent(continent.id), blacklist)
+        val allPool = QuizEngine.filterBlacklist(CountryBank.countries, blacklist)
+        if (pool.isEmpty()) throw NotEnoughCountriesException(0)
+        if (allPool.size < OPTION_COUNT) throw NotEnoughCountriesException(allPool.size)
         val targets = pool.shuffled(random).take(minOf(count, pool.size))
         val questions = ArrayList<GlobeQuestion>(1 + targets.size)
         questions.add(cq)
         targets.forEach { target ->
-            questions.add(countryQuestion(target, pool, pool, CountryBank.countries, random))
+            questions.add(countryQuestion(target, pool, pool, allPool, random, blacklist))
         }
         return GlobeQuizRun(
             kind = GlobeQuizKind.RANDOM,
@@ -98,7 +126,8 @@ object GlobeQuizEngine {
         primary: List<Country>,
         secondary: List<Country>,
         fallback: List<Country>,
-        random: Random
+        random: Random,
+        blacklist: Set<String> = emptySet()
     ): GlobeQuestion.CountryQ {
         val used = mutableSetOf(target.ko)
         val distractors = ArrayList<Country>(OPTION_COUNT - 1)
@@ -106,6 +135,7 @@ object GlobeQuizEngine {
             for (c in pool.shuffled(random)) {
                 if (distractors.size >= OPTION_COUNT - 1) return
                 if (c.code == target.code) continue
+                if (c.code in blacklist) continue
                 if (used.add(c.ko)) distractors.add(c)
             }
         }

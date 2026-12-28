@@ -44,39 +44,54 @@ data class Question(
     val correct: Country get() = options[answerIndex]
 }
 
+/** 출제 가능한 나라가 4개국 미만이라 4지선다 문제를 만들 수 없을 때. */
+class NotEnoughCountriesException(
+    val available: Int,
+    message: String = "not enough countries for a quiz: $available"
+) : IllegalArgumentException(message)
+
 /**
  * 문제 만들기. Android 클래스에 의존하지 않아 JVM 단위 테스트가 가능하다.
  * - 한 판에 [QUESTION_COUNT]문제, 같은 판에서 같은 나라는 두 번 나오지 않는다.
  * - 오답 보기 3개는 **같은 단계**의 다른 나라에서 뽑는다(수도 모드에서는 다른 나라의 수도).
+ * - [blacklist] 에 있는 나라('정복한 문제')는 정답 후보에서도, 오답 보기에서도 빠진다.
  * - 보기 순서는 섞는다.
  */
 object QuizEngine {
     const val QUESTION_COUNT = CountryBank.QUESTION_COUNT
     const val OPTION_COUNT = CountryBank.OPTION_COUNT
 
+    /** [blacklist] 를 뺀 목록. 비어 있으면 원래 목록을 그대로 돌려준다. */
+    fun filterBlacklist(countries: List<Country>, blacklist: Set<String>): List<Country> =
+        if (blacklist.isEmpty()) countries else countries.filter { it.code !in blacklist }
+
+    /** 한 단계에서 [blacklist] 를 빼고 출제할 수 있는 나라들. */
+    fun eligibleCountries(level: Int, blacklist: Set<String> = emptySet()): List<Country> =
+        filterBlacklist(CountryBank.level(level), blacklist)
+
     fun buildQuiz(
         mode: GameMode,
         level: Int,
         random: Random,
-        count: Int = QUESTION_COUNT
+        count: Int = QUESTION_COUNT,
+        blacklist: Set<String> = emptySet()
     ): List<Question> {
-        val pool = CountryBank.level(level)
-        require(pool.size >= OPTION_COUNT) {
-            "level $level has only ${pool.size} countries"
-        }
+        val pool = eligibleCountries(level, blacklist)
+        if (pool.size < OPTION_COUNT) throw NotEnoughCountriesException(pool.size)
         val targets = pool.shuffled(random).take(minOf(count, pool.size))
-        return targets.map { buildQuestion(mode, it, pool, random) }
+        return targets.map { buildQuestion(mode, it, pool, random, blacklist) }
     }
 
     fun buildQuestion(
         mode: GameMode,
         target: Country,
         pool: List<Country>,
-        random: Random
+        random: Random,
+        blacklist: Set<String> = emptySet()
     ): Question {
         val correctKey = mode.answerKey(target)
         val distractors = pool
-            .filter { it.code != target.code }
+            .filter { it.code != target.code && it.code !in blacklist }
             .filter { mode.answerKey(it) != correctKey }
             .distinctBy { mode.answerKey(it) }
             .shuffled(random)
@@ -91,8 +106,10 @@ object QuizEngine {
      * 즐겨찾기·오답 노트처럼 모아 둔 나라만으로 한 판을 만든다.
      * - [order] 가 순서대로면 [targets] 에 담긴 순서 그대로, 랜덤이면 섞어서 낸다.
      * - 한 판은 최대 [count]문제(모아 둔 나라가 그보다 적으면 전부).
+     * - [blacklist] 에 있는 나라는 정답 후보에서도, 오답 보기에서도 빠진다.
      * - 오답 보기는 먼저 [targets] 안에서 뽑고, 4개 미만이라 모자라면 [fallbackPool](전체 197개국)에서
      *   같은 정답 표기가 겹치지 않는 나라로 채운다.
+     * - 정복한 문제를 빼고 출제 가능한 나라가 4개국 미만이면 [NotEnoughCountriesException].
      */
     fun buildCollectionQuiz(
         mode: GameMode,
@@ -100,16 +117,21 @@ object QuizEngine {
         order: CollectionOrder,
         random: Random,
         fallbackPool: List<Country> = CountryBank.countries,
-        count: Int = QUESTION_COUNT
+        count: Int = QUESTION_COUNT,
+        blacklist: Set<String> = emptySet()
     ): List<Question> {
-        require(targets.isNotEmpty()) { "collection is empty" }
+        val eligible = filterBlacklist(targets, blacklist)
+        if (eligible.isEmpty()) throw NotEnoughCountriesException(0)
+        val fallback = filterBlacklist(fallbackPool, blacklist)
+        val available = (eligible + fallback).distinctBy { it.code }.size
+        if (available < OPTION_COUNT) throw NotEnoughCountriesException(available)
         val ordered = when (order) {
-            CollectionOrder.SEQUENTIAL -> targets
-            CollectionOrder.RANDOM -> targets.shuffled(random)
+            CollectionOrder.SEQUENTIAL -> eligible
+            CollectionOrder.RANDOM -> eligible.shuffled(random)
         }
         return ordered
             .take(minOf(count, ordered.size))
-            .map { buildCollectionQuestion(mode, it, targets, fallbackPool, random) }
+            .map { buildCollectionQuestion(mode, it, eligible, fallback, random, blacklist) }
     }
 
     /** 모아 둔 목록 [collection] 에서 오답 보기를 채우고, 모자라면 [fallbackPool] 에서 보충한다. */
@@ -118,7 +140,8 @@ object QuizEngine {
         target: Country,
         collection: List<Country>,
         fallbackPool: List<Country>,
-        random: Random
+        random: Random,
+        blacklist: Set<String> = emptySet()
     ): Question {
         val usedKeys = mutableSetOf(mode.answerKey(target))
         val distractors = mutableListOf<Country>()
@@ -126,6 +149,7 @@ object QuizEngine {
             for (c in pool.shuffled(random)) {
                 if (distractors.size >= OPTION_COUNT - 1) return
                 if (c.code == target.code) continue
+                if (c.code in blacklist) continue
                 if (usedKeys.add(mode.answerKey(c))) distractors += c
             }
         }

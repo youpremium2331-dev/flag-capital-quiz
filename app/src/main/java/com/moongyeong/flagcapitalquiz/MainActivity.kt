@@ -22,6 +22,7 @@ import com.moongyeong.flagcapitalquiz.quiz.GlobeQuizRun
 import com.moongyeong.flagcapitalquiz.quiz.QuizCollection
 import com.moongyeong.flagcapitalquiz.quiz.QuizEngine
 import com.moongyeong.flagcapitalquiz.quiz.QuizRun
+import com.moongyeong.flagcapitalquiz.ui.BlacklistText
 import com.moongyeong.flagcapitalquiz.ui.CodexScreens
 import com.moongyeong.flagcapitalquiz.ui.GlobeScreens
 import com.moongyeong.flagcapitalquiz.ui.GlobeView
@@ -42,7 +43,7 @@ class MainActivity : ComponentActivity() {
 
     private enum class Screen {
         HOME, LEVEL, QUIZ, RESULT,
-        FAVORITES, WRONG_NOTES, COLLECTION_SETUP,
+        FAVORITES, WRONG_NOTES, BLACKLIST, COLLECTION_SETUP,
         CODEX, CODEX_DETAIL,
         GLOBE_MENU, GLOBE_VIEW, GLOBE_CONTINENT_PICK, GLOBE_SUBREGION_PICK,
         GLOBE_QUIZ, GLOBE_RESULT
@@ -95,7 +96,7 @@ class MainActivity : ComponentActivity() {
                     Screen.LEVEL -> showHome()
                     Screen.QUIZ -> leaveQuiz()
                     Screen.RESULT -> leaveQuiz()
-                    Screen.FAVORITES, Screen.WRONG_NOTES, Screen.CODEX -> showHome()
+                    Screen.FAVORITES, Screen.WRONG_NOTES, Screen.BLACKLIST, Screen.CODEX -> showHome()
                     Screen.COLLECTION_SETUP -> showCollection(setupCollection)
                     Screen.CODEX_DETAIL -> showCodex()
                     Screen.GLOBE_MENU -> showHome()
@@ -140,7 +141,9 @@ class MainActivity : ComponentActivity() {
                 onFavorites = { showFavorites() },
                 onWrongNotes = { showWrongNotes() },
                 onCodex = { showCodex() },
-                onGlobe = { showGlobeMenu() }
+                onGlobe = { showGlobeMenu() },
+                blacklistCount = store.blacklist.size,
+                onBlacklist = { showBlacklist() }
             ) { selected ->
                 mode = selected
                 showLevel(selected)
@@ -157,17 +160,24 @@ class MainActivity : ComponentActivity() {
                 context = this,
                 mode = selected,
                 onLevel = { level -> startQuiz(selected, level) },
-                onBack = { showHome() }
+                onBack = { showHome() },
+                blacklist = store.blacklist.toSet()
             )
         )
     }
 
     private fun startQuiz(selected: GameMode, level: Int) {
         mode = selected
+        val blacklist = store.blacklist.toSet()
+        val available = QuizEngine.eligibleCountries(level, blacklist).size
+        if (available < QuizEngine.OPTION_COUNT) {
+            showBlockedDialog(available)
+            return
+        }
         run = QuizRun(
             mode = selected,
             level = level,
-            questions = QuizEngine.buildQuiz(selected, level, Random.Default)
+            questions = QuizEngine.buildQuiz(selected, level, Random.Default, blacklist = blacklist)
         )
         showQuiz()
     }
@@ -184,12 +194,32 @@ class MainActivity : ComponentActivity() {
                     if (!current.advance()) showResult() else showQuiz()
                 },
                 combo = store.combo,
+                blacklisted = store.isBlacklisted(current.question.country.code),
+                onBlacklist = {
+                    store.toggleBlacklist(current.question.country.code)
+                    showQuiz()
+                },
                 favorite = store.isFavorite(current.question.country.code),
                 onFavorite = {
                     confirmFavoriteToggle(current.question.country) { showQuiz() }
                 }
             )
         )
+    }
+
+    /** 정복한 문제만 남았거나(0개국) 빼고 나면 4개국 미만이라 퀴즈를 시작할 수 없을 때 안내한다. */
+    private fun showBlockedDialog(available: Int) {
+        val builder = AlertDialog.Builder(this)
+        if (available <= 0) {
+            builder
+                .setTitle(BlacklistText.BLOCKED_TITLE_ALL)
+                .setMessage(BlacklistText.blockedMessageAll())
+        } else {
+            builder
+                .setTitle(BlacklistText.BLOCKED_TITLE_UNDER_FOUR)
+                .setMessage(BlacklistText.blockedMessageUnderFour(available))
+        }
+        builder.setPositiveButton("확인", null).show()
     }
 
     private fun handleChoose(current: QuizRun, option: Int) {
@@ -255,6 +285,22 @@ class MainActivity : ComponentActivity() {
         )
     }
 
+    private fun showBlacklist() {
+        screen = Screen.BLACKLIST
+        run = null
+        render(
+            StudyScreens.blacklist(
+                context = this,
+                countries = store.blacklistedCountries(),
+                onRemove = { country ->
+                    store.removeBlacklist(country.code)
+                    showBlacklist()
+                },
+                onBack = { showHome() }
+            )
+        )
+    }
+
     private fun showWrongNotes() {
         screen = Screen.WRONG_NOTES
         run = null
@@ -277,9 +323,10 @@ class MainActivity : ComponentActivity() {
 
     private fun showCollectionSetup(collection: QuizCollection) {
         setupCollection = collection
+        val blacklist = store.blacklist.toSet()
         val count = when (collection) {
-            QuizCollection.FAVORITES -> store.favorites.size
-            QuizCollection.WRONG_NOTES -> store.wrongNotes.size
+            QuizCollection.FAVORITES -> store.favoriteCountries().count { it.code !in blacklist }
+            QuizCollection.WRONG_NOTES -> store.wrongCountries().count { it.code !in blacklist }
         }
         if (count == 0) {
             showCollection(collection)
@@ -304,16 +351,28 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun startCollectionQuiz(collection: QuizCollection, selected: GameMode) {
+        val blacklist = store.blacklist.toSet()
         val targets = when (collection) {
             QuizCollection.FAVORITES -> store.favoriteCountries()
             QuizCollection.WRONG_NOTES -> store.wrongCountries()
-        }
+        }.filter { it.code !in blacklist }
         if (targets.isEmpty()) return showCollection(collection)
+        val available = CountryBank.countries.count { it.code !in blacklist }
+        if (available < QuizEngine.OPTION_COUNT) {
+            showBlockedDialog(available)
+            return
+        }
         mode = selected
         run = QuizRun(
             mode = selected,
             level = 0,
-            questions = QuizEngine.buildCollectionQuiz(selected, targets, collectionOrder, Random.Default),
+            questions = QuizEngine.buildCollectionQuiz(
+                selected,
+                targets,
+                collectionOrder,
+                Random.Default,
+                blacklist = blacklist
+            ),
             collection = collection
         )
         showQuiz()
@@ -379,7 +438,8 @@ class MainActivity : ComponentActivity() {
                     codexDetailCountry = country
                     showCodexDetail()
                 },
-                onBack = { showHome() }
+                onBack = { showHome() },
+                blacklist = store.blacklist.toSet()
             )
         )
     }
@@ -387,7 +447,14 @@ class MainActivity : ComponentActivity() {
     private fun showCodexDetail() {
         val country = codexDetailCountry ?: return showCodex()
         screen = Screen.CODEX_DETAIL
-        render(CodexScreens.detail(this, country) { showCodex() })
+        render(
+            CodexScreens.detail(
+                context = this,
+                country = country,
+                blacklisted = store.isBlacklisted(country.code),
+                onBack = { showCodex() }
+            )
+        )
     }
 
     // ------------------------------------------------------------ 지구본 (v0.3.0)
@@ -438,7 +505,8 @@ class MainActivity : ComponentActivity() {
             GlobeScreens.continentPick(
                 context = this,
                 onContinent = { cont -> showGlobeSubregionPick(cont.id) },
-                onBack = { showGlobeMenu() }
+                onBack = { showGlobeMenu() },
+                blacklist = store.blacklist.toSet()
             )
         )
     }
@@ -453,18 +521,36 @@ class MainActivity : ComponentActivity() {
                 context = this,
                 continent = cont,
                 onSubregion = { sub -> startGlobeRegionQuiz(sub.id) },
-                onBack = { showGlobeContinentPick() }
+                onBack = { showGlobeContinentPick() },
+                blacklist = store.blacklist.toSet()
             )
         )
     }
 
     private fun startGlobeRegionQuiz(subregionId: String) {
-        globeRun = GlobeQuizEngine.buildRegionRun(subregionId, Random.Default)
+        val blacklist = store.blacklist.toSet()
+        val pool = GlobeQuizEngine.eligibleSubregionCountries(subregionId, blacklist)
+        val available = CountryBank.countries.count { it.code !in blacklist }
+        if (pool.isEmpty()) {
+            showBlockedDialog(0)
+            return
+        }
+        if (available < QuizEngine.OPTION_COUNT) {
+            showBlockedDialog(available)
+            return
+        }
+        globeRun = GlobeQuizEngine.buildRegionRun(subregionId, Random.Default, blacklist = blacklist)
         showGlobeQuiz()
     }
 
     private fun startGlobeRandomQuiz() {
-        globeRun = GlobeQuizEngine.buildRandomRun(Random.Default)
+        val blacklist = store.blacklist.toSet()
+        val available = CountryBank.countries.count { it.code !in blacklist }
+        if (GlobeQuizEngine.eligibleContinents(blacklist).isEmpty() || available < QuizEngine.OPTION_COUNT) {
+            showBlockedDialog(if (available < QuizEngine.OPTION_COUNT) available else 0)
+            return
+        }
+        globeRun = GlobeQuizEngine.buildRandomRun(Random.Default, blacklist = blacklist)
         showGlobeQuiz()
     }
 

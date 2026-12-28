@@ -32,6 +32,8 @@ object Screens {
         onWrongNotes: () -> Unit = {},
         onCodex: () -> Unit = {},
         onGlobe: () -> Unit = {},
+        blacklistCount: Int = 0,
+        onBlacklist: () -> Unit = {},
         onMode: (GameMode) -> Unit
     ): ScrollView = Ui.screen(context) { col ->
         col.addView(Ui.spacing(context, 14f))
@@ -96,6 +98,17 @@ object Screens {
                 title = "오답 노트",
                 subtitle = if (wrongCount > 0) "틀린 나라 ${wrongCount}개국" else "틀린 나라가 여기에 쌓여요",
                 onClick = onWrongNotes
+            )
+        )
+        col.addView(Ui.spacing(context, 10f))
+        col.addView(
+            studyCard(
+                context,
+                icon = "🖤",
+                title = BlacklistText.HOME_TITLE,
+                subtitle = if (blacklistCount > 0) BlacklistText.countLabel(blacklistCount)
+                else BlacklistText.homeSubtitleEmpty(),
+                onClick = onBlacklist
             )
         )
         col.addView(Ui.spacing(context, 10f))
@@ -203,7 +216,8 @@ object Screens {
         context: Context,
         mode: GameMode,
         onLevel: (Int) -> Unit,
-        onBack: () -> Unit
+        onBack: () -> Unit,
+        blacklist: Set<String> = emptySet()
     ): ScrollView = Ui.screen(context) { col ->
         col.addView(backLink(context, "← 모드 선택", onBack))
         col.addView(Ui.spacing(context, 10f))
@@ -219,10 +233,13 @@ object Screens {
 
         for (lv in 1..CountryBank.LEVEL_COUNT) {
             val info = levelInfo(lv)
-            val count = CountryBank.level(lv).size
+            val total = CountryBank.level(lv).size
+            val remaining = CountryBank.level(lv).count { it.code !in blacklist }
+            val excluded = total - remaining
             val card = Ui.card(context, 16f, 15f).apply {
                 isClickable = true
                 isFocusable = true
+                if (remaining < CountryBank.OPTION_COUNT) alpha = 0.6f
                 setOnClickListener { onLevel(lv) }
             }
             val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
@@ -241,9 +258,31 @@ object Screens {
                     setPadding(0, Ui.dp(context, 2f), 0, 0)
                 }
             )
+            if (excluded > 0) {
+                val note = when {
+                    remaining == 0 -> BlacklistText.LEVEL_ALL_DONE
+                    remaining < CountryBank.OPTION_COUNT -> BlacklistText.levelUnderFour(remaining)
+                    else -> BlacklistText.levelExcluded(excluded)
+                }
+                texts.addView(
+                    Ui.text(
+                        context,
+                        note,
+                        12.5f,
+                        if (remaining < CountryBank.OPTION_COUNT) Ui.DANGER_TEXT else Ui.MUTED,
+                        bold = remaining < CountryBank.OPTION_COUNT
+                    ).apply { setPadding(0, Ui.dp(context, 3f), 0, 0) }
+                )
+            }
             row.addView(texts)
             row.addView(
-                Ui.text(context, "${count}개국", 13f, Ui.MUTED, gravity = Gravity.CENTER_VERTICAL).apply {
+                Ui.text(
+                    context,
+                    if (excluded > 0) "${remaining}/${total}개국" else "${total}개국",
+                    13f,
+                    if (remaining < CountryBank.OPTION_COUNT) Ui.DANGER_TEXT else Ui.MUTED,
+                    gravity = Gravity.CENTER_VERTICAL
+                ).apply {
                     setPadding(Ui.dp(context, 8f), 0, 0, 0)
                 }
             )
@@ -270,6 +309,8 @@ object Screens {
         onChoose: (Int) -> Unit,
         onNext: () -> Unit,
         combo: Int = 0,
+        blacklisted: Boolean = false,
+        onBlacklist: () -> Unit = {},
         favorite: Boolean = false,
         onFavorite: () -> Unit = {}
     ): ScrollView {
@@ -286,7 +327,7 @@ object Screens {
             header.addView(Ui.text(context, "${mode.icon} ${mode.title} · ${run.scopeLabel}", 13f, Ui.MUTED))
             header.addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
             header.addView(Ui.text(context, "${run.current + 1} / ${run.total}", 14f, Ui.TEXT, bold = true))
-            // 우상단 즐겨찾기 별 버튼
+            // 우상단 즐겨찾기 별 버튼 + 정복한 문제 별 버튼(왼쪽 즐겨찾기, 오른쪽 정복한 문제)
             header.addView(
                 Ui.text(context, if (favorite) "★" else "☆", 26f, if (favorite) Ui.ACCENT else Ui.MUTED, gravity = Gravity.CENTER).apply {
                     contentDescription = "즐겨찾기"
@@ -302,6 +343,7 @@ object Screens {
                     }
                 }
             )
+            header.addView(blacklistStar(context, blacklisted, onBlacklist))
             col.addView(header)
             col.addView(Ui.spacing(context, 4f))
 
@@ -418,6 +460,19 @@ object Screens {
         }
         return scroll
     }
+
+    /** 문제 화면 우상단 '정복한 문제' 별 버튼. 미표시 = 회색 별, 표시 = 검은 별(흰 테두리). */
+    private fun blacklistStar(context: Context, marked: Boolean, onClick: () -> Unit): BlacklistStarView =
+        BlacklistStarView(context).apply {
+            this.marked = marked
+            contentDescription = BlacklistText.starDescription(marked)
+            layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 40f), Ui.dp(context, 42f))
+            setPadding(Ui.dp(context, 4f), 0, Ui.dp(context, 4f), 0)
+            setOnClickListener {
+                Sfx.button()
+                onClick()
+            }
+        }
 
     private fun stateOf(q: Question, i: Int, run: QuizRun): OptionState = when {
         !run.answered -> OptionState.NORMAL
